@@ -1,0 +1,987 @@
+{
+  "schemaVersion": "0.1",
+  "id": "eustia-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "eustia",
+    "title": "秽翼的尤斯蒂娅",
+    "aliases": [
+      "穢翼のユースティア",
+      "Aiyoku no Eustia",
+      "脏翅膀"
+    ]
+  },
+  "release": {
+    "id": "eustia-pc",
+    "label": "2011 PC 本篇 · 中文语义提示",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "按同一条路径从指定入口开始；本页覆盖六条结局路线，不代替全 CG、全成就或 APPENDIX 差分场景收集。",
+    "中文为自行概述的选项含义，不能保证与所有汉化逐字相同。只显示已核对的目标项。",
+    "依据公开攻略交叉核对，尚未实机通关；自动化只检查路线数据与页面，不能证明实际游戏结局。",
+    "菲奥奈、艾莉丝、莉西亚三线设有隐藏好感度计数，需按本路径累计对应选择才能看到各自的分支选项；其余分支由选项直接决定。",
+    "推荐顺序为菲奥奈 ⇒ 艾莉丝 ⇒ 柯蕾特 ⇒ 拉维莉亚 ⇒ 莉西亚 ⇒ 缇娅；缇娅为真结局。",
+    "全部结局达成后可在标题画面点击 August 徽标查看追加内容，不在本页范围。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/august/eustia.html",
+      "permission": "仅整理操作、分支与前置事实，中文自行概述，不转载攻略正文、截图或剧情。"
+    },
+    {
+      "id": "sagaoz",
+      "kind": "public_reference",
+      "reference": "https://sagaoz.net/foolmaker/game/a/eustia.html",
+      "permission": "交叉核对各路线选项顺序与结局分支；未复制正文或图片。"
+    },
+    {
+      "id": "desertrain",
+      "kind": "public_reference",
+      "reference": "http://desertrain.sakura.ne.jp/kouryaku/2011/august_aiyoku/chart.html",
+      "permission": "交叉核对好感度计数与分支条件；未复制正文或图片。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "fione",
+      "safeLabel": "菲奥奈",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "eris",
+      "safeLabel": "艾莉丝",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "collette",
+      "safeLabel": "柯蕾特",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "lavria",
+      "safeLabel": "拉维莉亚",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "risha",
+      "safeLabel": "莉西亚",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "tia",
+      "safeLabel": "缇娅",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "c01",
+      "locator": "共通篇",
+      "prompt": "与缇娅的交谈",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "想多聊几句",
+          "next": { "kind": "choice", "id": "c02" }
+        },
+        {
+          "id": "option-2",
+          "text": "先不聊了",
+          "next": { "kind": "choice", "id": "c02" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "fione",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择1（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "eris",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择1（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "collette",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择1（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "lavria",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择1（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择1（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择1（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "locator": "共通篇",
+      "prompt": "如何帮她",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "直接开口问",
+          "next": { "kind": "choice", "id": "c03" }
+        },
+        {
+          "id": "option-2",
+          "text": "另想别的办法",
+          "next": { "kind": "choice", "id": "c03" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "fione",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择2（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "eris",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择2（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "collette",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择2（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "lavria",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择2（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择2（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择2（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "locator": "共通篇",
+      "prompt": "对缇娅的信任",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "缇娅大概没有说谎",
+          "next": { "kind": "choice", "id": "c04" }
+        },
+        {
+          "id": "option-2",
+          "text": "也许还是被她骗了",
+          "next": { "kind": "choice", "id": "c04" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "fione",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择3（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "eris",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择3（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "collette",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择3（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "lavria",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择3（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择3（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择3（desertrain 编号）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "locator": "共通篇",
+      "prompt": "和菲奥奈的沟通",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "先做准备去见吉克",
+          "next": { "kind": "choice", "id": "c05" }
+        },
+        {
+          "id": "option-2",
+          "text": "在此基础上先和菲奥奈说清",
+          "next": { "kind": "choice", "id": "c05" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "fione",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择4（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "eris",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择4（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "collette",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择4（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "lavria",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择4（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择4（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择4（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "locator": "共通篇",
+      "prompt": "同行的人",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "算上艾莉丝那份，自己一个人去",
+          "next": { "kind": "choice", "id": "c06" }
+        },
+        {
+          "id": "option-2",
+          "text": "这是和菲奥奈的工作，两人一起去",
+          "next": { "kind": "choice", "id": "c06" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "fione",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择5（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "eris",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择5（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "collette",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择5（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "lavria",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择5（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择5（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择5（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "locator": "共通篇",
+      "prompt": "回应误解",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "那种解释大概不算错",
+          "next": { "kind": "choice", "id": "c07" }
+        },
+        {
+          "id": "option-2",
+          "text": "明确否认这种说法",
+          "next": { "kind": "choice", "id": "c07" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "fione",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择6（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "eris",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择6（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "collette",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择6（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "lavria",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择6（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择6（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇 选择6（菲奥奈计数）；desertrain/sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "locator": "第一章 · 菲奥奈",
+      "prompt": "菲奥奈的决意",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "不能让菲奥奈的手染上家人的血",
+          "next": { "kind": "ending", "id": "fione-end" }
+        },
+        {
+          "id": "option-2",
+          "text": "让菲奥奈自己做个了断",
+          "next": { "kind": "choice", "id": "c08" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "fione",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "菲奥奈线 · 选择7 分支；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "eris",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择7 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "collette",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择7 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "lavria",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择7 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择7 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择7 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c08",
+      "locator": "第二章 · 艾莉丝",
+      "prompt": "关于艾莉丝",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "艾莉丝该自由地活下去",
+          "next": { "kind": "choice", "id": "c09" }
+        },
+        {
+          "id": "option-2",
+          "text": "不能就这样算了",
+          "next": { "kind": "choice", "id": "c09" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "eris",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "艾莉丝线 · 选择8（艾莉丝计数）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "collette",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择8（艾莉丝计数）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "lavria",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择8（艾莉丝计数）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择8（艾莉丝计数）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择8（艾莉丝计数）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "locator": "第二章 · 艾莉丝",
+      "prompt": "面对翼人",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "即便如此也不能杀她",
+          "next": { "kind": "choice", "id": "c10" }
+        },
+        {
+          "id": "option-2",
+          "text": "还是先逃走",
+          "next": { "kind": "choice", "id": "c10" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "eris",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "艾莉丝线 · 选择9（艾莉丝计数）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "collette",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择9（艾莉丝计数）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "lavria",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择9（艾莉丝计数）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择9（艾莉丝计数）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择9（艾莉丝计数）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "locator": "第二章 · 艾莉丝",
+      "prompt": "关于艾莉丝的道路",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "想和艾莉丝一起走下去",
+          "next": { "kind": "choice", "id": "c11" }
+        },
+        {
+          "id": "option-2",
+          "text": "即便如此，艾莉丝也该走自己的路",
+          "next": { "kind": "choice", "id": "c12" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "eris",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "艾莉丝线 · 选择10 分支；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "collette",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择10 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "lavria",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择10 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择10 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择10 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c11",
+      "locator": "艾莉丝篇",
+      "prompt": "眼镜",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "把眼镜摘掉了……",
+          "next": { "kind": "ending", "id": "eris-end" }
+        },
+        {
+          "id": "option-2",
+          "text": "意外地挺合适",
+          "next": { "kind": "ending", "id": "eris-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "eris",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "艾莉丝线 · 选择11（差分选项，不影响结局）；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c12",
+      "locator": "第三章 · 柯蕾特",
+      "prompt": "柯蕾特的心愿",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "成全柯蕾特的心愿",
+          "next": { "kind": "ending", "id": "collette-end" }
+        },
+        {
+          "id": "option-2",
+          "text": "果然做不出那种事",
+          "next": { "kind": "choice", "id": "c13" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "collette",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "柯蕾特线 · 选择12 分支；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "lavria",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择12 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择12 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择12 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c13",
+      "locator": "第四章 · 拉维莉亚",
+      "prompt": "信任",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "我相信她们两人",
+          "next": { "kind": "ending", "id": "lavria-end" }
+        },
+        {
+          "id": "option-2",
+          "text": "不能完全相信",
+          "next": { "kind": "choice", "id": "c14" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "lavria",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "拉维莉亚线 · 选择13 分支；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择13 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择13 继续后续路线；sagaoz 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c14",
+      "locator": "第五章 · 莉西亚",
+      "prompt": "是否派人监视",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "派人看着",
+          "next": { "kind": "choice", "id": "c15" }
+        },
+        {
+          "id": "option-2",
+          "text": "不设监视",
+          "next": { "kind": "choice", "id": "c15" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "莉西亚线 · 选择14（莉西亚计数）；desertrain 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择14（莉西亚计数）；desertrain 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c15",
+      "locator": "第五章 · 莉西亚",
+      "prompt": "对莉西亚的歉意",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "对莉西亚感到抱歉",
+          "next": { "kind": "choice", "id": "c16" }
+        },
+        {
+          "id": "option-2",
+          "text": "希望她能冷静下来",
+          "next": { "kind": "choice", "id": "c16" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "莉西亚线 · 选择15（莉西亚计数）；desertrain 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择15（莉西亚计数）；desertrain 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c16",
+      "locator": "第五章 · 莉西亚",
+      "prompt": "莉西亚的愿望",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "连同她的脆弱一并接受",
+          "next": { "kind": "ending", "id": "risha-end" }
+        },
+        {
+          "id": "option-2",
+          "text": "不能接受莉西亚的愿望",
+          "next": { "kind": "choice", "id": "c17" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "risha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "莉西亚线 · 选择16 分支；sagaoz/desertrain 复核，见 docs/catalog-expansion/eustia.md"
+        },
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "缇娅线 · 选择16 继续；sagaoz/desertrain 复核，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    },
+    {
+      "id": "c17",
+      "locator": "终章 · 缇娅",
+      "prompt": "回答",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "如实回答",
+          "next": { "kind": "ending", "id": "tia-end" }
+        },
+        {
+          "id": "option-2",
+          "text": "说是为了吉克",
+          "next": { "kind": "unknown", "id": "off-path" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tia",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "缇娅线 · 选择17；另一选项的结局不在本页范围，见 docs/catalog-expansion/eustia.md"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "fione-end",
+      "safeLabel": "菲奥奈",
+      "hiddenTitle": "菲奥奈",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "eris-end",
+      "safeLabel": "艾莉丝",
+      "hiddenTitle": "艾莉丝",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "collette-end",
+      "safeLabel": "柯蕾特",
+      "hiddenTitle": "柯蕾特",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "lavria-end",
+      "safeLabel": "拉维莉亚",
+      "hiddenTitle": "拉维莉亚",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "risha-end",
+      "safeLabel": "莉西亚",
+      "hiddenTitle": "莉西亚",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "tia-end",
+      "safeLabel": "缇娅",
+      "hiddenTitle": "缇娅",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开攻略核对（非实机）",
+      "date": "2026-12-07",
+      "routeIds": [
+        "fione",
+        "eris",
+        "collette",
+        "lavria",
+        "risha",
+        "tia"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "对照 seiya-saiga、sagaoz 愚者の館 与 desertrain 流程图核对路线结构、选项顺序、好感度计数与分支；中文为含义概述，未实机通关。详见 docs/catalog-expansion/eustia.md。"
+    }
+  ]
+}

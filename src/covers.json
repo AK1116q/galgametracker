@@ -715,5 +715,24 @@
       "position": "50% 38%",
       "checkedAt": "2026-11-12"
     }
+  },
+  "eustia": {
+    "src": "/images/covers/eustia.jpg",
+    "width": 600,
+    "height": 984,
+    "subjectId": 12280,
+    "subjectTitle": "穢翼のユースティア",
+    "source": "https://bgm.tv/subject/12280",
+    "imageSource": "https://lain.bgm.tv/pic/cover/l/aa/e0/12280_lKDNi.jpg",
+    "checkedAt": "2026-12-07",
+    "disc": {
+      "src": "/images/discs/eustia.webp",
+      "width": 852,
+      "height": 540,
+      "source": "https://august-soft.com/eustia/",
+      "imageSource": "https://august-soft.com/eustia/img/main_img.jpg",
+      "position": "50% 50%",
+      "checkedAt": "2026-12-07"
+    }
   }
 }

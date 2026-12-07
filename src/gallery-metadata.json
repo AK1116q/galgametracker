@@ -728,5 +728,22 @@
       "source": "https://bgm.tv/subject/196255",
       "checkedAt": "2026-11-12"
     }
+  },
+  "eustia": {
+    "subjectId": 12280,
+    "title": "穢翼のユースティア",
+    "score": 8.3,
+    "votes": 8290,
+    "source": "https://api.bgm.tv/v0/subjects/12280",
+    "checkedAt": "2026-12-07",
+    "url": "https://bgm.tv/subject/12280",
+    "comment": "牢狱中的抉择与救赎，八月社的经典剧情作。",
+    "scope": "作品条目评分",
+    "production": {
+      "developer": "オーガスト (August)",
+      "year": "2011",
+      "source": "https://bgm.tv/subject/12280",
+      "checkedAt": "2026-12-07"
+    }
   }
 }
