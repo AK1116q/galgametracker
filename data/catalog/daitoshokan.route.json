@@ -1,0 +1,1985 @@
+{
+  "schemaVersion": "0.1",
+  "id": "daitoshokan-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "daitoshokan",
+    "title": "大图书馆的牧羊人",
+    "aliases": [
+      "大図書館の羊飼い",
+      "Daitoshokan no Hitsujikai",
+      "a good librarian like a good shepherd"
+    ]
+  },
+  "release": {
+    "id": "daitoshokan-pc",
+    "label": "2013 PC 本篇 · 中文语义提示",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "本页收录五位主要可攻略女主：白崎绪美、樱庭玉藻、御园千莉、铃木佳奈、小太刀凪；各路线按同一条路径从指定入口开始。",
+    "副角色（望月真帆、芹沢水结、嬉野纱弓实、多岐川葵）与四位主女主在二周目解锁的 TRUE（END2）不在本页范围。",
+    "小太刀凪为 TRUE 路线，需在二周目（完成任意一条主线结局后）解锁；本站不强制前置，请按攻略站顺序游玩。",
+    "中文为自行概述的选项含义，不能保证与所有汉化逐字相同。只显示已核对的目标项，不补写未核验的分支或好感度。",
+    "依据公开攻略交叉核对，尚未实机通关；自动化只检查路线数据与页面，不能证明实际游戏结局。",
+    "全部结局达成后可在标题画面点击 August 徽标查看追加内容，不在本页范围。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/august/daitosho.html",
+      "permission": "仅整理操作、分支与前置事实，中文自行概述，不转载攻略正文、截图或剧情。"
+    },
+    {
+      "id": "sagaoz",
+      "kind": "public_reference",
+      "reference": "https://sagaoz.net/foolmaker/game/t/daitoshokan.html",
+      "permission": "交叉核对各路线选项顺序与结局分支；未复制正文或图片。"
+    },
+    {
+      "id": "dfan",
+      "kind": "public_reference",
+      "reference": "https://2dfdf.de/topics/5674",
+      "permission": "中文攻略交叉核对选项含义与路线结构；未复制正文或图片。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "tsugumi",
+      "safeLabel": "白崎绪美",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "tamamo",
+      "safeLabel": "樱庭玉藻",
+      "entryChoiceId": "c04",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "chiri",
+      "safeLabel": "御园千莉",
+      "entryChoiceId": "c04",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "kana",
+      "safeLabel": "铃木佳奈",
+      "entryChoiceId": "c04",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "nagi",
+      "safeLabel": "小太刀凪",
+      "entryChoiceId": "c03",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "c01",
+      "locator": "共通篇",
+      "prompt": "开场的选择",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "先撤退",
+          "next": { "kind": "choice", "id": "c02" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第1步；sagaoz/2dfan 复核，见 docs/catalog-expansion/daitoshokan.md"
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "locator": "共通篇",
+      "prompt": "试着好好相处",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "试着做个好人",
+          "next": { "kind": "choice", "id": "c03" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第2步；sagaoz/2dfan 复核，见 docs/catalog-expansion/daitoshokan.md"
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "locator": "共通篇",
+      "prompt": "对待佳奈的方式",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "试着做个好人",
+          "next": { "kind": "choice", "id": "c04" }
+        },
+        {
+          "id": "option-2",
+          "text": "故意刁难一下",
+          "next": { "kind": "choice", "id": "n01" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第3步（四主线入口）；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线入口（二周目）；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "locator": "共通篇 · 图书部",
+      "prompt": "把难题交给谁",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "交给白崎",
+          "next": { "kind": "choice", "id": "c05" }
+        },
+        {
+          "id": "option-2",
+          "text": "交给樱庭",
+          "next": { "kind": "choice", "id": "c05" }
+        },
+        {
+          "id": "option-3",
+          "text": "交给御园",
+          "next": { "kind": "choice", "id": "c05" }
+        },
+        {
+          "id": "option-4",
+          "text": "交给铃木",
+          "next": { "kind": "choice", "id": "c05" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第4步（路线分歧）；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第4步（路线分歧）；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第4步（路线分歧）；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-4"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第4步（路线分歧）；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "locator": "共通篇 · 图书部",
+      "prompt": "关于女主角",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "白崎", "next": { "kind": "choice", "id": "c06" } },
+        { "id": "option-2", "text": "樱庭", "next": { "kind": "choice", "id": "c06" } },
+        { "id": "option-3", "text": "御园", "next": { "kind": "choice", "id": "c06" } },
+        { "id": "option-4", "text": "铃木", "next": { "kind": "choice", "id": "c06" } }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第5步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第5步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第5步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-4"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第5步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "locator": "共通篇 · 图书部",
+      "prompt": "选什么吉祥物",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "治愈系的羊驼",
+          "next": { "kind": "choice", "id": "c07" }
+        },
+        {
+          "id": "option-2",
+          "text": "肉食系的老虎",
+          "next": { "kind": "choice", "id": "c07" }
+        },
+        {
+          "id": "option-3",
+          "text": "吉祥物系的松鼠",
+          "next": { "kind": "choice", "id": "c07" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第6步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第6步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第6步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第6步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "locator": "共通篇 · 图书部",
+      "prompt": "选什么书",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "音乐相关的书",
+          "next": { "kind": "choice", "id": "c08" }
+        },
+        {
+          "id": "option-2",
+          "text": "美食相关的书",
+          "next": { "kind": "choice", "id": "c08" }
+        },
+        {
+          "id": "option-3",
+          "text": "男性互相纠缠的书",
+          "next": { "kind": "choice", "id": "c08" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第7步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第7步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第7步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第7步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c08",
+      "locator": "共通篇 · 图书部",
+      "prompt": "两人的关系",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "只是朋友", "next": { "kind": "choice", "id": "c09" } },
+        { "id": "option-2", "text": "并不讨厌", "next": { "kind": "choice", "id": "c09" } }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第8步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第8步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第8步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第8步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "locator": "共通篇 · 图书部",
+      "prompt": "现在做什么",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "不去在意，继续读书",
+          "next": { "kind": "choice", "id": "c10" }
+        },
+        {
+          "id": "option-2",
+          "text": "去部室看看",
+          "next": { "kind": "choice", "id": "c10" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第9步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第9步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第9步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第9步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "locator": "共通篇 · 图书部",
+      "prompt": "来图书部的理由",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "来读书的",
+          "next": { "kind": "choice", "id": "c11" }
+        },
+        {
+          "id": "option-2",
+          "text": "来看樱庭的情况",
+          "next": { "kind": "choice", "id": "c11" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第10步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第10步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第10步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第10步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c11",
+      "locator": "共通篇 · 图书部",
+      "prompt": "回应挑衅",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "无视",
+          "next": { "kind": "choice", "id": "c12" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第11步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第11步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第11步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第11步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c12",
+      "locator": "共通篇 · 图书部",
+      "prompt": "对提案的看法",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "并不讨厌白崎的理想",
+          "next": { "kind": "choice", "id": "c13" }
+        },
+        {
+          "id": "option-2",
+          "text": "学生会的说法没错",
+          "next": { "kind": "choice", "id": "c13" }
+        },
+        {
+          "id": "option-3",
+          "text": "没有巧妙的折中方案吗",
+          "next": { "kind": "choice", "id": "c13" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第12步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第12步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第12步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第12步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c13",
+      "locator": "共通篇 · 图书部",
+      "prompt": "喜欢的类型",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "白崎这种类型",
+          "next": { "kind": "choice", "id": "c14" }
+        },
+        {
+          "id": "option-2",
+          "text": "樱庭这种类型",
+          "next": { "kind": "choice", "id": "c14" }
+        },
+        {
+          "id": "option-3",
+          "text": "御园这种类型",
+          "next": { "kind": "choice", "id": "c14" }
+        },
+        {
+          "id": "option-4",
+          "text": "铃木这种类型",
+          "next": { "kind": "choice", "id": "c14" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第13步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第13步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第13步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-4"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第13步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c14",
+      "locator": "共通篇 · 图书部",
+      "prompt": "对谁上心",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "对白崎上心",
+          "next": { "kind": "choice", "id": "c15" }
+        },
+        {
+          "id": "option-2",
+          "text": "对樱庭上心",
+          "next": { "kind": "choice", "id": "c15" }
+        },
+        {
+          "id": "option-3",
+          "text": "对御园上心",
+          "next": { "kind": "choice", "id": "c15" }
+        },
+        {
+          "id": "option-4",
+          "text": "对铃木上心",
+          "next": { "kind": "choice", "id": "c15" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第14步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第14步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第14步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-4"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第14步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c15",
+      "locator": "共通篇 · 图书部",
+      "prompt": "进一步的选择",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "白崎",
+          "next": { "kind": "choice", "id": "c16" }
+        },
+        {
+          "id": "option-2",
+          "text": "樱庭",
+          "next": { "kind": "choice", "id": "c16-tamamo" }
+        },
+        {
+          "id": "option-3",
+          "text": "御园",
+          "next": { "kind": "choice", "id": "c16" }
+        },
+        {
+          "id": "option-4",
+          "text": "一起做吧",
+          "next": { "kind": "choice", "id": "c16-kana" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第15步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第15步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第15步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-4"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第15步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c16-tamamo",
+      "locator": "共通篇 · 图书部",
+      "prompt": "对樱庭的看法",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "不想让她退部",
+          "next": { "kind": "choice", "id": "c17" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第16步（樱庭线）；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c16-kana",
+      "locator": "共通篇 · 图书部",
+      "prompt": "关于女主角",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "铃木",
+          "next": { "kind": "choice", "id": "c16" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第16步（铃木线）；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c16",
+      "locator": "共通篇 · 图书部",
+      "prompt": "对佳奈的看法",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "佳奈自己的意愿最重要",
+          "next": { "kind": "choice", "id": "c17" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第16步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第16步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第17步（铃木线）；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c17",
+      "locator": "共通篇 · 图书部",
+      "prompt": "关于佳奈的猜测",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "知道佳奈没有手机",
+          "next": { "kind": "choice", "id": "c18" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第17步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第17步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第17步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第18步（铃木线）；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c18",
+      "locator": "共通篇 · 图书部",
+      "prompt": "对生活的看法",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "那样的活法做不到",
+          "next": { "kind": "choice", "id": "c19" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第18步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第18步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第18步；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第19步（铃木线）；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "c19",
+      "locator": "共通篇",
+      "prompt": "下一步的去向",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "舞台",
+          "next": { "kind": "choice", "id": "tsg-c20" }
+        },
+        {
+          "id": "option-2",
+          "text": "本部",
+          "next": { "kind": "choice", "id": "tmm-c20" }
+        },
+        {
+          "id": "option-3",
+          "text": "入口",
+          "next": { "kind": "choice", "id": "chr-c20" }
+        },
+        {
+          "id": "option-4",
+          "text": "自助餐区",
+          "next": { "kind": "choice", "id": "kna-c20" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第19步（路线收束）；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第19步（路线收束）；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第19步（路线收束）；sagaoz/2dfan 复核"
+        },
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-4"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通篇第19步（路线收束）；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "tsg-c20",
+      "locator": "白崎绪美篇",
+      "prompt": "去本部",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "去本部",
+          "next": { "kind": "choice", "id": "tsg-c21" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "白崎绪美篇；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "tsg-c21",
+      "locator": "白崎绪美篇",
+      "prompt": "对白崎的态度",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "白崎太可怜了",
+          "next": { "kind": "choice", "id": "tsg-c22" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "白崎绪美篇；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "tsg-c22",
+      "locator": "白崎绪美篇",
+      "prompt": "对白崎的提案",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "把白崎的提案也纳入考虑",
+          "next": { "kind": "choice", "id": "tsg-c23" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "白崎绪美篇；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "tsg-c23",
+      "locator": "白崎绪美篇",
+      "prompt": "站在谁一边",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "这里应该站在白崎一边",
+          "next": { "kind": "ending", "id": "tsugumi-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsugumi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "白崎绪美篇；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "tmm-c20",
+      "locator": "樱庭玉藻篇",
+      "prompt": "去入口",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "去入口",
+          "next": { "kind": "ending", "id": "tamamo-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tamamo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "樱庭玉藻篇；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "chr-c20",
+      "locator": "御园千莉篇",
+      "prompt": "去自助餐区",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "去自助餐区",
+          "next": { "kind": "choice", "id": "chr-c21" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "御园千莉篇；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "chr-c21",
+      "locator": "御园千莉篇",
+      "prompt": "如何说明",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "应该好好说清楚",
+          "next": { "kind": "choice", "id": "chr-c22" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "御园千莉篇；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "chr-c22",
+      "locator": "御园千莉篇",
+      "prompt": "为御园努力",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "为了御园再努力一下",
+          "next": { "kind": "ending", "id": "chiri-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chiri",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "御园千莉篇；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "kna-c20",
+      "locator": "铃木佳奈篇",
+      "prompt": "去入口",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "去入口",
+          "next": { "kind": "choice", "id": "kna-c21" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "铃木佳奈篇；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "kna-c21",
+      "locator": "铃木佳奈篇",
+      "prompt": "打听对策",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "打听秘策",
+          "next": { "kind": "choice", "id": "kna-c22" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "铃木佳奈篇；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "kna-c22",
+      "locator": "铃木佳奈篇",
+      "prompt": "和谁一起行动",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "和那两人一起行动",
+          "next": { "kind": "choice", "id": "kna-c23" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "铃木佳奈篇；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "kna-c23",
+      "locator": "铃木佳奈篇",
+      "prompt": "对佳奈的印象",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "胸部较小的女性",
+          "next": { "kind": "ending", "id": "kana-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kana",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "铃木佳奈篇；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n01",
+      "locator": "小太刀凪篇",
+      "prompt": "关于指名",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "不要指名道姓",
+          "next": { "kind": "choice", "id": "n02" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第1步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "locator": "小太刀凪篇",
+      "prompt": "关于服装",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "衣服很碍事",
+          "next": { "kind": "choice", "id": "n03" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第2步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "locator": "小太刀凪篇",
+      "prompt": "选什么吉祥物",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "治愈系的羊驼",
+          "next": { "kind": "choice", "id": "n04" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第3步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "locator": "小太刀凪篇",
+      "prompt": "选什么书",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "音乐相关的书",
+          "next": { "kind": "choice", "id": "n05" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第4步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "locator": "小太刀凪篇",
+      "prompt": "关于自己的状态",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "该做的事都在做",
+          "next": { "kind": "choice", "id": "n06" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第5步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "locator": "小太刀凪篇",
+      "prompt": "现在做什么",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "不去在意，继续读书",
+          "next": { "kind": "choice", "id": "n07" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第6步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "locator": "小太刀凪篇",
+      "prompt": "来图书部的理由",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "来读书的",
+          "next": { "kind": "choice", "id": "n08" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第7步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "locator": "小太刀凪篇",
+      "prompt": "顺势而为",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "顺着形势走",
+          "next": { "kind": "choice", "id": "n09" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第8步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "locator": "小太刀凪篇",
+      "prompt": "对提案的看法",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "没有巧妙的折中方案吗",
+          "next": { "kind": "choice", "id": "n10" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第9步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "locator": "小太刀凪篇",
+      "prompt": "对大家的感觉",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "果然还是喜欢大家",
+          "next": { "kind": "choice", "id": "n11" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第10步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "locator": "小太刀凪篇",
+      "prompt": "观察情况",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "先看看情况",
+          "next": { "kind": "choice", "id": "n12" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第11步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n12",
+      "locator": "小太刀凪篇",
+      "prompt": "关于指名",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "不提具体的名字",
+          "next": { "kind": "choice", "id": "n13" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第12步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "locator": "小太刀凪篇",
+      "prompt": "对佳奈的看法",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "佳奈自己的意愿最重要",
+          "next": { "kind": "choice", "id": "n14" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第13步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n14",
+      "locator": "小太刀凪篇",
+      "prompt": "关于佳奈的猜测",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "知道我们的手机邮箱",
+          "next": { "kind": "choice", "id": "n15" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第14步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n15",
+      "locator": "小太刀凪篇",
+      "prompt": "对某人的印象",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "胸部太大了",
+          "next": { "kind": "choice", "id": "n16" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第15步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "locator": "小太刀凪篇",
+      "prompt": "关于佳奈的猜测",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "知道佳奈没有手机",
+          "next": { "kind": "choice", "id": "n17" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第16步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n17",
+      "locator": "小太刀凪篇",
+      "prompt": "对生活的看法",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "那样的活法很精彩",
+          "next": { "kind": "choice", "id": "n18" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第17步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n18",
+      "locator": "小太刀凪篇",
+      "prompt": "看整体",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "看整体",
+          "next": { "kind": "choice", "id": "n19" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第18步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n19",
+      "locator": "小太刀凪篇",
+      "prompt": "去舞台",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "去舞台",
+          "next": { "kind": "choice", "id": "n20" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第19步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n20",
+      "locator": "小太刀凪篇",
+      "prompt": "关于小太刀的邀请",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "难得小太刀来邀请",
+          "next": { "kind": "choice", "id": "n21" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第20步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n21",
+      "locator": "小太刀凪篇",
+      "prompt": "回应她的倾诉",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "随时可以找我商量",
+          "next": { "kind": "choice", "id": "n22" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第21步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "locator": "小太刀凪篇",
+      "prompt": "关于冲突",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "不想起争执",
+          "next": { "kind": "choice", "id": "n23" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第22步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n23",
+      "locator": "小太刀凪篇",
+      "prompt": "关于风波",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "不引起风波",
+          "next": { "kind": "choice", "id": "n24" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第23步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n24",
+      "locator": "小太刀凪篇",
+      "prompt": "看情况",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "看情况",
+          "next": { "kind": "choice", "id": "n25" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第24步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n25",
+      "locator": "小太刀凪篇",
+      "prompt": "对她的印象",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "不是很可爱吗",
+          "next": { "kind": "choice", "id": "n26" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第25步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n26",
+      "locator": "小太刀凪篇",
+      "prompt": "如何回应",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "笑着回应",
+          "next": { "kind": "choice", "id": "n27" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第26步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n27",
+      "locator": "小太刀凪篇",
+      "prompt": "关于发色",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "喜欢黑发",
+          "next": { "kind": "choice", "id": "n28" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第27步；sagaoz/2dfan 复核"
+        }
+      ]
+    },
+    {
+      "id": "n28",
+      "locator": "小太刀凪篇",
+      "prompt": "安慰她",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "安慰她",
+          "next": { "kind": "ending", "id": "nagi-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小太刀凪 TRUE 路线第28步；sagaoz/2dfan 复核"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "tsugumi-end",
+      "safeLabel": "白崎绪美",
+      "hiddenTitle": "白崎绪美",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "tamamo-end",
+      "safeLabel": "樱庭玉藻",
+      "hiddenTitle": "樱庭玉藻",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "chiri-end",
+      "safeLabel": "御园千莉",
+      "hiddenTitle": "御园千莉",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "kana-end",
+      "safeLabel": "铃木佳奈",
+      "hiddenTitle": "铃木佳奈",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "nagi-end",
+      "safeLabel": "小太刀凪",
+      "hiddenTitle": "小太刀凪",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开攻略核对（非实机）",
+      "date": "2026-12-08",
+      "routeIds": [
+        "tsugumi",
+        "tamamo",
+        "chiri",
+        "kana",
+        "nagi"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "对照 seiya-saiga、sagaoz 愚者の館 与 2DFan 中文攻略核对路线结构、选项顺序与分支；中文为含义概述，未实机通关。详见 docs/catalog-expansion/daitoshokan.md。"
+    }
+  ]
+}

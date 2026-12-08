@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "0.1",
+  "id": "mashiroiro-symphony-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "mashiroiro-symphony",
+    "title": "纯白交响曲",
+    "aliases": [
+      "ましろ色シンフォニー",
+      "ましろ色シンフォニー -Love is Pure White-",
+      "Mashiroiro Symphony"
+    ]
+  },
+  "release": {
+    "id": "mashiroiro-symphony-pc",
+    "label": "2009 PC 本篇 · 中文语义提示",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "按同一条路径从指定入口开始；本页覆盖四位女主角的结局路线，不代替全 CG、全成就或追加剧情收集。",
+    "中文为自行概述的选项含义，不能保证与所有汉化逐字相同。只显示已核对的目标项。",
+    "依据公开攻略交叉核对，尚未实机通关；自动化只检查路线数据与页面，不能证明实际游戏结局。",
+    "本页覆盖 2009 PC 原版四位女主角；PSP/PS2 版《*mutsu-no-hana（六出飛花）》追加的乾沙凪、小野宮結月路线不在本页范围。",
+    "推荐顺序为爱理 ⇒ 樱乃 ⇒ 安洁莉娜 ⇒ 美羽；爱理为标题女主角。",
+    "10 月 16 日的晚餐菜单选择决定进入哪位女主角的路线；其中「今晚的菜单」一项会按 10 月 10 日的分支落到爱理线或樱乃线。"
+  ],
+  "sources": [
+    {
+      "id": "sagaoz",
+      "kind": "public_reference",
+      "reference": "http://sagaoz.net/foolmaker/game/m/mashiroiro.html",
+      "permission": "仅整理操作、分支与前置事实，中文自行概述，不转载攻略正文、截图或剧情。"
+    },
+    {
+      "id": "dfan",
+      "kind": "public_reference",
+      "reference": "https://2dfan.com/topics/4946",
+      "permission": "交叉核对各路线选项顺序与结局分支；未复制正文或图片。"
+    },
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/palette/mashiroiro_fhd.html",
+      "permission": "seiya-saiga 当前页面为 FHD 重制版，用于交叉核对四名女主角与结局结构；PC 原版选项以 sagaoz/2dfan 为准，未复制正文或图片。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "airi",
+      "safeLabel": "濑名爱理",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "sakurano",
+      "safeLabel": "瓜生樱乃",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "ange",
+      "safeLabel": "安洁莉娜",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "miu",
+      "safeLabel": "天羽美羽",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "c01",
+      "locator": "共通篇 · 10月8日",
+      "prompt": "关于进屋",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "谢谢你邀我进房间",
+          "next": { "kind": "choice", "id": "c02" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "airi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月8日；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        },
+        {
+          "routeId": "sakurano",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月8日；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        },
+        {
+          "routeId": "ange",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月8日；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        },
+        {
+          "routeId": "miu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月8日；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "locator": "共通篇 · 10月9日",
+      "prompt": "是否帮忙",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "果然还是想帮上忙",
+          "next": { "kind": "choice", "id": "c03" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "airi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月9日；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        },
+        {
+          "routeId": "sakurano",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月9日；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        },
+        {
+          "routeId": "ange",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月9日；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        },
+        {
+          "routeId": "miu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月9日；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "locator": "共通篇 · 10月10日",
+      "prompt": "关于樱乃",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "别在别人面前说那种话",
+          "next": { "kind": "choice", "id": "c04-airi" }
+        },
+        {
+          "id": "option-2",
+          "text": "即便如此，和樱乃在一起也很轻松",
+          "next": { "kind": "choice", "id": "c04-other" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "airi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月10日 分支；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        },
+        {
+          "routeId": "sakurano",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月10日 分支；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        },
+        {
+          "routeId": "ange",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月10日 分支；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        },
+        {
+          "routeId": "miu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月10日 分支；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        }
+      ]
+    },
+    {
+      "id": "c04-airi",
+      "locator": "爱理篇 · 10月16日",
+      "prompt": "今晚的晚餐",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "还是在意今晚的菜单",
+          "next": { "kind": "ending", "id": "airi-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "airi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "爱理线 10月16日 晚餐选择；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        }
+      ]
+    },
+    {
+      "id": "c04-other",
+      "locator": "共通篇 · 10月16日",
+      "prompt": "今晚的晚餐",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "还是在意今晚的菜单",
+          "next": { "kind": "ending", "id": "sakurano-end" }
+        },
+        {
+          "id": "option-2",
+          "text": "偶尔吃次凉粉也不错",
+          "next": { "kind": "ending", "id": "ange-end" }
+        },
+        {
+          "id": "option-3",
+          "text": "我也被肉勾住了",
+          "next": { "kind": "ending", "id": "miu-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "sakurano",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月16日 晚餐选择；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        },
+        {
+          "routeId": "ange",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月16日 晚餐选择；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        },
+        {
+          "routeId": "miu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-3"],
+          "sourceId": "sagaoz",
+          "sourceLocator": "共通篇 10月16日 晚餐选择；2dfan 复核，见 docs/catalog-expansion/mashiroiro-symphony.md"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "airi-end",
+      "safeLabel": "濑名爱理",
+      "hiddenTitle": "濑名爱理",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "sakurano-end",
+      "safeLabel": "瓜生樱乃",
+      "hiddenTitle": "瓜生樱乃",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "ange-end",
+      "safeLabel": "安洁莉娜",
+      "hiddenTitle": "安洁莉娜",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "miu-end",
+      "safeLabel": "天羽美羽",
+      "hiddenTitle": "天羽美羽",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开攻略核对（非实机）",
+      "date": "2026-12-08",
+      "routeIds": [
+        "airi",
+        "sakurano",
+        "ange",
+        "miu"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "对照 sagaoz、2dfan 与 seiya-saiga 核对四名女主角的路线结构、选项顺序与分支；中文为含义概述，未实机通关。详见 docs/catalog-expansion/mashiroiro-symphony.md。"
+    }
+  ]
+}

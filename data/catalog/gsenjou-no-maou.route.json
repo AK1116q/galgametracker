@@ -1,0 +1,930 @@
+{
+  "schemaVersion": "0.1",
+  "id": "gsenjou-no-maou-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "gsenjou-no-maou",
+    "title": "G弦上的魔王",
+    "aliases": [
+      "G線上の魔王",
+      "G-senjou no Maou",
+      "The Devil on G-String"
+    ]
+  },
+  "release": {
+    "id": "gsenjou-no-maou-pc",
+    "label": "2008 PC 本篇 · 中文语义提示",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "按同一条路径从指定入口开始；本页覆盖四位女主角的结局路线，不代替全 CG、全成就或差分场景收集。",
+    "中文为自行概述的选项含义，不能保证与所有汉化逐字相同。只显示已核对的目标项；各女主角的 BADEND 与隐藏结局不收录。",
+    "依据公开攻略交叉核对，尚未实机通关；自动化只检查路线数据与页面，不能证明实际游戏结局。",
+    "游戏按章节线性推进：第二章美轮椿姬、第三章浅井花音、第四章白鸟水羽、第五章宇佐美春。与本章女主角发展关系即进入该线，选择保持距离则继续下一章。",
+    "推荐顺序为美轮椿姬 ⇒ 浅井花音 ⇒ 白鸟水羽 ⇒ 宇佐美春；宇佐美春为真结局，按公开攻略通常需先完成三位女主角的结局。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/akabeesoft2/gstring.html",
+      "permission": "仅整理操作、分支与前置事实，中文自行概述，不转载攻略正文、截图或剧情。"
+    },
+    {
+      "id": "sagaoz",
+      "kind": "public_reference",
+      "reference": "https://sagaoz.net/foolmaker/game/s/gstring.html",
+      "permission": "交叉核对各路线选项顺序与结局分支；未复制正文或图片。"
+    },
+    {
+      "id": "satukiss",
+      "kind": "public_reference",
+      "reference": "https://satukiss.hatenadiary.org/entry/20080529/1212009154",
+      "permission": "交叉核对路线分叉与存档点；未复制正文或图片。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "tsubaki",
+      "safeLabel": "美轮椿姬",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "kanon",
+      "safeLabel": "浅井花音",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "mizuha",
+      "safeLabel": "白鸟水羽",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "haru",
+      "safeLabel": "宇佐美春",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": [
+        "tsubaki-end",
+        "kanon-end",
+        "mizuha-end"
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "c01",
+      "locator": "第一章",
+      "prompt": "对花音的态度",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "和花音一起……",
+          "next": { "kind": "choice", "id": "c02" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsubaki",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择1；sagaoz/satukiss 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择1；sagaoz/satukiss 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择1；sagaoz/satukiss 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择1；sagaoz/satukiss 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "locator": "第一章",
+      "prompt": "对花音的看法",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "倒也不讨厌",
+          "next": { "kind": "choice", "id": "c03" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsubaki",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择2；sagaoz/satukiss 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择2；sagaoz/satukiss 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择2；sagaoz/satukiss 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择2；sagaoz/satukiss 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "locator": "第二章 · 美轮椿姬",
+      "prompt": "找个理由",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "找个像样的理由",
+          "next": { "kind": "choice", "id": "c04" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsubaki",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择3；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择3；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择3；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择3；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "locator": "第二章 · 美轮椿姬",
+      "prompt": "收下心意",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "先收下这份心意",
+          "next": { "kind": "choice", "id": "c05" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsubaki",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "美轮椿姬 · 选择4（存档01）；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择4；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择4；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择4；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "locator": "第二章 · 美轮椿姬",
+      "prompt": "椿姬的处境",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "她在寻求帮助",
+          "next": { "kind": "choice", "id": "c06" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsubaki",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "美轮椿姬 · 选择5；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择5；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择5；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择5；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "locator": "第二章 · 美轮椿姬",
+      "prompt": "是否介入椿姬一家",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "和椿姬一家打交道",
+          "next": { "kind": "choice", "id": "c07" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsubaki",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "美轮椿姬 · 选择6；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择6；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择6；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择6；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "locator": "第二章 · 美轮椿姬",
+      "prompt": "是否继续",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "还是算了",
+          "next": { "kind": "choice", "id": "c08" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsubaki",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "美轮椿姬 · 选择7；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择7；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择7；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择7；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "c08",
+      "locator": "第二章 · 美轮椿姬",
+      "prompt": "评价",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "不坏",
+          "next": { "kind": "choice", "id": "c09" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsubaki",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "美轮椿姬 · 选择8（存档02）；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择8；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择8；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择8；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "locator": "第二章 · 美轮椿姬",
+      "prompt": "和椿姬的关系",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "和椿姬打交道",
+          "next": { "kind": "choice", "id": "c10" }
+        },
+        {
+          "id": "option-2",
+          "text": "和椿姬保持距离",
+          "next": { "kind": "choice", "id": "k01" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsubaki",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "美轮椿姬 · 选择9 分支；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择9 保持距离继续下一章；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择9 保持距离继续下一章；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择9 保持距离继续下一章；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "locator": "第二章 · 美轮椿姬",
+      "prompt": "为椿姬尽心",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "为椿姬尽心",
+          "next": { "kind": "ending", "id": "tsubaki-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsubaki",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "美轮椿姬 · 选择10；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "k01",
+      "locator": "第三章 · 浅井花音",
+      "prompt": "面对花音",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "没办法",
+          "next": { "kind": "choice", "id": "k02" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "浅井花音 · 选择1；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择1；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择1；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "k02",
+      "locator": "第三章 · 浅井花音",
+      "prompt": "照顾花音",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "让她睡下",
+          "next": { "kind": "choice", "id": "k03" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "浅井花音 · 选择2；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择2；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择2；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "k03",
+      "locator": "第三章 · 浅井花音",
+      "prompt": "回忆",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "有过",
+          "next": { "kind": "choice", "id": "k04" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "浅井花音 · 选择3；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择3；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择3；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "k04",
+      "locator": "第三章 · 浅井花音",
+      "prompt": "是否听她说",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "听她说",
+          "next": { "kind": "choice", "id": "k05" }
+        },
+        {
+          "id": "option-2",
+          "text": "不听她说",
+          "next": { "kind": "choice", "id": "m01" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "浅井花音 · 选择4 分支（存档03）；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择4 不听继续下一章；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择4 不听继续下一章；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "k05",
+      "locator": "第三章 · 浅井花音",
+      "prompt": "倾听",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "听",
+          "next": { "kind": "choice", "id": "k06" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "浅井花音 · 选择5；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "k06",
+      "locator": "第三章 · 浅井花音",
+      "prompt": "表达爱意",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "拥抱以示爱意",
+          "next": { "kind": "choice", "id": "k07" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "浅井花音 · 选择6；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "k07",
+      "locator": "第三章 · 浅井花音",
+      "prompt": "回应",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "不过是逃避",
+          "next": { "kind": "ending", "id": "kanon-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kanon",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "浅井花音 · 选择7（存档04）；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "m01",
+      "locator": "第四章 · 白鸟水羽",
+      "prompt": "回忆",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "也许有过……",
+          "next": { "kind": "choice", "id": "m02" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "白鸟水羽 · 选择1（存档05）；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择1；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "locator": "第四章 · 白鸟水羽",
+      "prompt": "是否送她",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "该送一程吗？",
+          "next": { "kind": "choice", "id": "m03" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "白鸟水羽 · 选择2；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "共通 · 选择2；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "m03",
+      "locator": "第四章 · 白鸟水羽",
+      "prompt": "是否呼唤",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "呼唤",
+          "next": { "kind": "choice", "id": "m04" }
+        },
+        {
+          "id": "option-2",
+          "text": "不呼唤",
+          "next": { "kind": "choice", "id": "h01" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "白鸟水羽 · 选择3 分支；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        },
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "选择3 不呼唤继续真结局；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "locator": "第四章 · 白鸟水羽",
+      "prompt": "处理方式",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "交给警察",
+          "next": { "kind": "choice", "id": "m05" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "白鸟水羽 · 选择4；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "locator": "第四章 · 白鸟水羽",
+      "prompt": "回应",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "那不是我的路",
+          "next": { "kind": "ending", "id": "mizuha-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mizuha",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "白鸟水羽 · 选择5（存档06）；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    },
+    {
+      "id": "h01",
+      "locator": "第五章 · 宇佐美春",
+      "prompt": "选择",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "哪个都行",
+          "next": { "kind": "ending", "id": "haru-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "haru",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "宇佐美春 · 真结局；sagaoz 复核，见 docs/catalog-expansion/gsenjou-no-maou.md"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "tsubaki-end",
+      "safeLabel": "美轮椿姬",
+      "hiddenTitle": "美轮椿姬",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "kanon-end",
+      "safeLabel": "浅井花音",
+      "hiddenTitle": "浅井花音",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "mizuha-end",
+      "safeLabel": "白鸟水羽",
+      "hiddenTitle": "白鸟水羽",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "haru-end",
+      "safeLabel": "宇佐美春",
+      "hiddenTitle": "宇佐美春",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开攻略核对（非实机）",
+      "date": "2026-12-08",
+      "routeIds": [
+        "tsubaki",
+        "kanon",
+        "mizuha",
+        "haru"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "对照 seiya-saiga、sagaoz 愚者の館 与 satukiss 攻略核对路线结构、选项顺序与前置；中文为含义概述，未实机通关。详见 docs/catalog-expansion/gsenjou-no-maou.md。"
+    }
+  ]
+}

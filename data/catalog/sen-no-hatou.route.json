@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "0.1",
+  "id": "sen-no-hatou-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "sen-no-hatou",
+    "title": "千之刃涛、桃花染之皇姬",
+    "aliases": [
+      "千の刃濤、桃花染の皇姫",
+      "Sen no Hatou, Momohanazome no Kouki",
+      "千桃"
+    ]
+  },
+  "release": {
+    "id": "sen-no-hatou-pc",
+    "label": "2016 PC 本篇 · 中文语义提示",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "按同一条路径从指定入口开始；本页覆盖五条结局路线，不代替全 CG、全成就或余谈差分场景收集。",
+    "中文为自行概述的选项含义，不能保证与所有汉化逐字相同。只显示已核对的目标项。",
+    "依据公开攻略交叉核对，尚未实机通关；自动化只检查路线数据与页面，不能证明实际游戏结局。",
+    "路线分叉集中在终盘，共通部分无影响路线的选项；到达终盘后按目标依次选择对应分支。",
+    "任意一位女主结局达成后，标题画面解锁余谈（附赠剧情），不在本页范围。",
+    "朱璃为真结局（皇女路线），其余四线无强制前置。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/august/senmomo.html",
+      "permission": "仅整理操作、分支与前置事实，中文自行概述，不转载攻略正文、截图或剧情。"
+    },
+    {
+      "id": "dfan-cn",
+      "kind": "public_reference",
+      "reference": "https://galge.top/topics/9111",
+      "permission": "交叉核对选项含义、结局与前置的中文表述；未复制正文或图片。"
+    },
+    {
+      "id": "ddfan",
+      "kind": "public_reference",
+      "reference": "https://ddfan.org/topics/7324",
+      "permission": "交叉核对路线结构与前置；未复制正文或图片。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "fuchi",
+      "safeLabel": "稻生浒",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "kanami",
+      "safeLabel": "鸨田奏海",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "elza",
+      "safeLabel": "艾尔莎·瓦伦丁",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "kotone",
+      "safeLabel": "椎叶古杜音",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "akari",
+      "safeLabel": "宫国朱璃",
+      "entryChoiceId": "c01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "c01",
+      "locator": "终盘 · 同行",
+      "prompt": "与谁同行",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "与浒同行",
+          "next": { "kind": "ending", "id": "fuchi-end" }
+        },
+        {
+          "id": "option-2",
+          "text": "与朱璃同行",
+          "next": { "kind": "choice", "id": "c02" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "fuchi",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "稻生浒线 · SAVE01 分支；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        },
+        {
+          "routeId": "kanami",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "SAVE01 继续后续路线；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        },
+        {
+          "routeId": "elza",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "SAVE01 继续后续路线；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        },
+        {
+          "routeId": "kotone",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "SAVE01 继续后续路线；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        },
+        {
+          "routeId": "akari",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "SAVE01 继续后续路线；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "locator": "终盘 · 奏海",
+      "prompt": "回应奏海的邀约",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "回应奏海的邀约，尽义兄的职责",
+          "next": { "kind": "ending", "id": "kanami-end" }
+        },
+        {
+          "id": "option-2",
+          "text": "理所当然，一切为了皇国的复兴",
+          "next": { "kind": "choice", "id": "c03" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kanami",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "鸨田奏海线 · SAVE02 分支；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        },
+        {
+          "routeId": "elza",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "SAVE02 继续后续路线；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        },
+        {
+          "routeId": "kotone",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "SAVE02 继续后续路线；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        },
+        {
+          "routeId": "akari",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "SAVE02 继续后续路线；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "locator": "终盘 · 夜鸦街",
+      "prompt": "接下来如何行动",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "前往夜鸦街",
+          "next": { "kind": "ending", "id": "elza-end" }
+        },
+        {
+          "id": "option-2",
+          "text": "完成自己的职责",
+          "next": { "kind": "choice", "id": "c04" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "elza",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "艾尔莎线 · SAVE03 分支；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        },
+        {
+          "routeId": "kotone",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "SAVE03 继续后续路线；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        },
+        {
+          "routeId": "akari",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "SAVE03 继续后续路线；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "locator": "终盘 · 古杜音",
+      "prompt": "关于古杜音的提案",
+      "orderKnown": false,
+      "options": [
+        {
+          "id": "option-1",
+          "text": "不想白白伤害古杜音",
+          "next": { "kind": "ending", "id": "kotone-end" }
+        },
+        {
+          "id": "option-2",
+          "text": "古杜音的提案没有效果",
+          "next": { "kind": "ending", "id": "akari-end" }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kotone",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "椎叶古杜音线 · SAVE04 分支；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        },
+        {
+          "routeId": "akari",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-2"],
+          "sourceId": "seiya",
+          "sourceLocator": "宫国朱璃线（真结局）· SAVE04 分支；2dfan/ddfan 复核，见 docs/catalog-expansion/sen-no-hatou.md"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "fuchi-end",
+      "safeLabel": "稻生浒",
+      "hiddenTitle": "稻生浒",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "kanami-end",
+      "safeLabel": "鸨田奏海",
+      "hiddenTitle": "鸨田奏海",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "elza-end",
+      "safeLabel": "艾尔莎·瓦伦丁",
+      "hiddenTitle": "艾尔莎·瓦伦丁",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "kotone-end",
+      "safeLabel": "椎叶古杜音",
+      "hiddenTitle": "椎叶古杜音",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "akari-end",
+      "safeLabel": "宫国朱璃",
+      "hiddenTitle": "宫国朱璃",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开攻略核对（非实机）",
+      "date": "2026-12-08",
+      "routeIds": [
+        "fuchi",
+        "kanami",
+        "elza",
+        "kotone",
+        "akari"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "对照 seiya-saiga 原版及其中文转载（2DFan、ddfan）核对五条结局的路线结构、选项与前置，并参照独立攻略博客确认分叉点集中在终盘；中文为含义概述，未实机通关。详见 docs/catalog-expansion/sen-no-hatou.md。"
+    }
+  ]
+}

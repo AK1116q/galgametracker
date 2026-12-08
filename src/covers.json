@@ -734,5 +734,100 @@
       "position": "50% 50%",
       "checkedAt": "2026-12-07"
     }
+  },
+  "daitoshokan": {
+    "src": "/images/covers/daitoshokan.jpg",
+    "width": 320,
+    "height": 460,
+    "subjectId": 24796,
+    "subjectTitle": "大図書館の羊飼い",
+    "source": "https://bgm.tv/subject/24796",
+    "imageSource": "https://lain.bgm.tv/pic/cover/l/7c/53/24796_m5i8U.jpg",
+    "checkedAt": "2026-12-08",
+    "disc": {
+      "src": "/images/discs/daitoshokan.webp",
+      "width": 320,
+      "height": 460,
+      "source": "https://bgm.tv/subject/24796",
+      "imageSource": "https://lain.bgm.tv/pic/cover/l/7c/53/24796_m5i8U.jpg",
+      "position": "50% 50%",
+      "checkedAt": "2026-12-08"
+    }
+  },
+  "gsenjou-no-maou": {
+    "src": "/images/covers/gsenjou-no-maou.jpg",
+    "width": 320,
+    "height": 453,
+    "subjectId": 1385,
+    "subjectTitle": "G線上の魔王",
+    "source": "https://bgm.tv/subject/1385",
+    "imageSource": "https://lain.bgm.tv/pic/cover/l/86/e8/1385_9G6wp.jpg",
+    "checkedAt": "2026-12-08",
+    "disc": {
+      "src": "/images/discs/gsenjou-no-maou.webp",
+      "width": 1920,
+      "height": 620,
+      "source": "https://store.steampowered.com/app/377670/",
+      "imageSource": "https://shared.steamstatic.com/store_item_assets/steam/apps/377670/library_hero.jpg",
+      "position": "50% 38%",
+      "checkedAt": "2026-12-08"
+    }
+  },
+  "hoshizora-memoria": {
+    "src": "/images/covers/hoshizora-memoria.jpg",
+    "width": 354,
+    "height": 500,
+    "subjectId": 3650,
+    "subjectTitle": "星空のメモリア -Wish upon a shooting star-",
+    "source": "https://bgm.tv/subject/3650",
+    "imageSource": "https://lain.bgm.tv/pic/cover/l/45/ce/3650_g2zfR.jpg",
+    "checkedAt": "2026-12-08",
+    "disc": {
+      "src": "/images/discs/hoshizora-memoria.webp",
+      "width": 1920,
+      "height": 620,
+      "source": "https://store.steampowered.com/app/715580/",
+      "imageSource": "https://shared.steamstatic.com/store_item_assets/steam/apps/715580/library_hero.jpg",
+      "position": "50% 50%",
+      "checkedAt": "2026-12-08"
+    }
+  },
+  "mashiroiro-symphony": {
+    "src": "/images/covers/mashiroiro-symphony.jpg",
+    "width": 320,
+    "height": 460,
+    "subjectId": 3306,
+    "subjectTitle": "ましろ色シンフォニー -Love is Pure White-",
+    "source": "https://bgm.tv/subject/3306",
+    "imageSource": "https://lain.bgm.tv/pic/cover/l/16/fc/3306_Z56g5.jpg",
+    "checkedAt": "2026-12-08",
+    "disc": {
+      "src": "/images/discs/mashiroiro-symphony.webp",
+      "width": 1920,
+      "height": 620,
+      "source": "https://store.steampowered.com/app/2737970/",
+      "imageSource": "https://shared.steamstatic.com/store_item_assets/steam/apps/2737970/library_hero.jpg",
+      "position": "50% 50%",
+      "checkedAt": "2026-12-08"
+    }
+  },
+  "sen-no-hatou": {
+    "src": "/images/covers/sen-no-hatou.jpg",
+    "width": 500,
+    "height": 715,
+    "subjectId": 108555,
+    "subjectTitle": "千の刃濤、桃花染の皇姫",
+    "source": "https://bgm.tv/subject/108555",
+    "imageSource": "https://lain.bgm.tv/pic/cover/l/44/5c/108555_ESbeg.jpg",
+    "checkedAt": "2026-12-08",
+    "disc": {
+      "src": "/images/discs/sen-no-hatou.webp",
+      "width": 1400,
+      "height": 1400,
+      "source": "https://august-soft.com/hatou/",
+      "imageSource": "https://august-soft.com/hatou/img/ob/to_mainimg_01_sp_03.jpg",
+      "position": "50% 50%",
+      "checkedAt": "2026-12-08"
+    }
   }
 }

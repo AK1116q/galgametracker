@@ -1,0 +1,1524 @@
+{
+  "schemaVersion": "0.1",
+  "id": "hoshizora-memoria-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "hoshizora-memoria",
+    "title": "星空的记忆",
+    "aliases": [
+      "星空のメモリア -Wish upon a shooting star-",
+      "Hoshizora no Memoria -Wish upon a shooting star-",
+      "星空的记忆 -Wish upon a shooting star"
+    ]
+  },
+  "release": {
+    "id": "hoshizora-memoria-pc",
+    "label": "2009 PC 本篇 · 中文语义提示",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "按同一条路径从指定入口开始；本页覆盖七条结局路线，不代替全 CG、全成就或特典/APPENDIX 场景收集。",
+    "中文为自行概述的选项含义，不能保证与所有汉化逐字相同。只显示已核对的目标项。",
+    "依据公开攻略交叉核对，尚未实机通关；自动化只检查路线数据与页面，不能证明实际游戏结局。",
+    "部分选项需要完成特定路线后才会出现（衣鈴、小桃、梦各自通关后追加对应选项）；一周目未出现的选项按本路径忽略即可。",
+    "推荐顺序：明日穂 ⇒ 衣鈴 ⇒ 千波 ⇒ 小桃 ⇒ 小早 ⇒ 梦（真结局）⇒ 梅娅；梦线需先完成前五人，梅娅线需先完成梦线。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/favorite/hoshizora.html",
+      "permission": "仅整理操作、分支与前置事实，中文自行概述，不转载攻略正文、截图或剧情。"
+    },
+    {
+      "id": "nookgaming",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/hoshizora-no-memoria-wish-upon-a-shooting-star-hd-walkthrough-guide/",
+      "permission": "交叉核对各路线选项顺序、解锁条件与结局分支；未复制正文或图片。"
+    },
+    {
+      "id": "sagaoz",
+      "kind": "public_reference",
+      "reference": "https://sagaoz.net/foolmaker/game/h/memoria.html",
+      "permission": "交叉核对存档点、路线解锁与结局顺序；未复制正文或图片。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "asuho",
+      "safeLabel": "明日穂",
+      "entryChoiceId": "asuho-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "isuzu",
+      "safeLabel": "衣鈴",
+      "entryChoiceId": "isuzu-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "komomo",
+      "safeLabel": "小桃",
+      "entryChoiceId": "komomo-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "chinami",
+      "safeLabel": "千波",
+      "entryChoiceId": "chinami-01",
+      "requiredEndingIds": ["isuzu-end"]
+    },
+    {
+      "id": "kosame",
+      "safeLabel": "小早",
+      "entryChoiceId": "kosame-01",
+      "requiredEndingIds": ["komomo-end"]
+    },
+    {
+      "id": "yume",
+      "safeLabel": "梦",
+      "entryChoiceId": "yume-01",
+      "requiredEndingIds": [
+        "asuho-end",
+        "isuzu-end",
+        "komomo-end",
+        "chinami-end",
+        "kosame-end"
+      ]
+    },
+    {
+      "id": "mare",
+      "safeLabel": "梅娅",
+      "entryChoiceId": "mare-01",
+      "requiredEndingIds": ["yume-end"]
+    }
+  ],
+  "choices": [
+    {
+      "id": "asuho-01",
+      "locator": "共通篇",
+      "prompt": "面对自称死神的少女",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "静观其变", "next": { "kind": "choice", "id": "asuho-02" } }
+      ],
+      "rules": [
+        {
+          "routeId": "asuho",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "明日穂线 第1步；nookgaming/sagaoz 复核，见 docs/catalog-expansion/hoshizora-memoria.md"
+        }
+      ]
+    },
+    {
+      "id": "asuho-02",
+      "locator": "共通篇",
+      "prompt": "是否告诉她",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "告诉她", "next": { "kind": "choice", "id": "asuho-03" } }
+      ],
+      "rules": [
+        {
+          "routeId": "asuho",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "明日穂线 第2步；nookgaming/sagaoz 复核，见 docs/catalog-expansion/hoshizora-memoria.md"
+        }
+      ]
+    },
+    {
+      "id": "asuho-03",
+      "locator": "共通篇",
+      "prompt": "回应她的坚持",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "说没关系", "next": { "kind": "choice", "id": "asuho-04" } }
+      ],
+      "rules": [
+        {
+          "routeId": "asuho",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "明日穂线 第3步（小桃通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "asuho-04",
+      "locator": "共通篇",
+      "prompt": "与她的互动",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "捉弄她", "next": { "kind": "choice", "id": "asuho-05" } }
+      ],
+      "rules": [
+        {
+          "routeId": "asuho",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "明日穂线 第4步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "asuho-05",
+      "locator": "共通篇",
+      "prompt": "表达感谢",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "在心中感谢", "next": { "kind": "choice", "id": "asuho-06" } }
+      ],
+      "rules": [
+        {
+          "routeId": "asuho",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "明日穂线 第5步（衣鈴通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "asuho-06",
+      "locator": "共通篇",
+      "prompt": "关于衣鈴",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "默许", "next": { "kind": "choice", "id": "asuho-07" } }
+      ],
+      "rules": [
+        {
+          "routeId": "asuho",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "明日穂线 第6步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "asuho-07",
+      "locator": "共通篇",
+      "prompt": "危急关头",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "紧紧抱住她", "next": { "kind": "choice", "id": "asuho-08" } }
+      ],
+      "rules": [
+        {
+          "routeId": "asuho",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "明日穂线 第7步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "asuho-08",
+      "locator": "共通篇",
+      "prompt": "关于告白",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "还是算了", "next": { "kind": "choice", "id": "asuho-09" } }
+      ],
+      "rules": [
+        {
+          "routeId": "asuho",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "明日穂线 第8步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "asuho-09",
+      "locator": "共通篇",
+      "prompt": "关于交往",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "……", "next": { "kind": "choice", "id": "asuho-10" } }
+      ],
+      "rules": [
+        {
+          "routeId": "asuho",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "明日穂线 第9步（小桃通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "asuho-10",
+      "locator": "共通篇",
+      "prompt": "最终的选择",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "什么都不做", "next": { "kind": "ending", "id": "asuho-end" } }
+      ],
+      "rules": [
+        {
+          "routeId": "asuho",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "明日穂线 第10步（衣鈴通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "isuzu-01",
+      "locator": "共通篇",
+      "prompt": "面对自称死神的少女",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "帮衣鈴打圆场", "next": { "kind": "choice", "id": "isuzu-02" } }
+      ],
+      "rules": [
+        {
+          "routeId": "isuzu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "衣鈴线 第1步；nookgaming/sagaoz 复核，见 docs/catalog-expansion/hoshizora-memoria.md"
+        }
+      ]
+    },
+    {
+      "id": "isuzu-02",
+      "locator": "共通篇",
+      "prompt": "是否告诉她",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "不告诉她", "next": { "kind": "choice", "id": "isuzu-03" } }
+      ],
+      "rules": [
+        {
+          "routeId": "isuzu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "衣鈴线 第2步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "isuzu-03",
+      "locator": "共通篇",
+      "prompt": "回应她的坚持",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "说没关系", "next": { "kind": "choice", "id": "isuzu-04" } }
+      ],
+      "rules": [
+        {
+          "routeId": "isuzu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "衣鈴线 第3步（小桃通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "isuzu-04",
+      "locator": "共通篇",
+      "prompt": "与她的互动",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "捉弄她", "next": { "kind": "choice", "id": "isuzu-05" } }
+      ],
+      "rules": [
+        {
+          "routeId": "isuzu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "衣鈴线 第4步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "isuzu-05",
+      "locator": "共通篇",
+      "prompt": "表达感谢",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "在心中感谢", "next": { "kind": "choice", "id": "isuzu-06" } }
+      ],
+      "rules": [
+        {
+          "routeId": "isuzu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "衣鈴线 第5步（衣鈴通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "isuzu-06",
+      "locator": "共通篇",
+      "prompt": "关于衣鈴",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "欢迎衣鈴", "next": { "kind": "choice", "id": "isuzu-07" } }
+      ],
+      "rules": [
+        {
+          "routeId": "isuzu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "衣鈴线 第6步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "isuzu-07",
+      "locator": "共通篇",
+      "prompt": "危急关头",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "不能那样做", "next": { "kind": "choice", "id": "isuzu-08" } }
+      ],
+      "rules": [
+        {
+          "routeId": "isuzu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "衣鈴线 第7步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "isuzu-08",
+      "locator": "共通篇",
+      "prompt": "关于告白",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "还是算了", "next": { "kind": "choice", "id": "isuzu-09" } }
+      ],
+      "rules": [
+        {
+          "routeId": "isuzu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "衣鈴线 第8步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "isuzu-09",
+      "locator": "共通篇",
+      "prompt": "关于交往",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "……", "next": { "kind": "choice", "id": "isuzu-10" } }
+      ],
+      "rules": [
+        {
+          "routeId": "isuzu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "衣鈴线 第9步（小桃通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "isuzu-10",
+      "locator": "共通篇",
+      "prompt": "最终的选择",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "什么都不做", "next": { "kind": "ending", "id": "isuzu-end" } }
+      ],
+      "rules": [
+        {
+          "routeId": "isuzu",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "衣鈴线 第10步（衣鈴通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "komomo-01",
+      "locator": "共通篇",
+      "prompt": "面对自称死神的少女",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "静观其变", "next": { "kind": "choice", "id": "komomo-02" } }
+      ],
+      "rules": [
+        {
+          "routeId": "komomo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小桃线 第1步；nookgaming/sagaoz 复核，见 docs/catalog-expansion/hoshizora-memoria.md"
+        }
+      ]
+    },
+    {
+      "id": "komomo-02",
+      "locator": "共通篇",
+      "prompt": "是否告诉她",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "不告诉她", "next": { "kind": "choice", "id": "komomo-03" } }
+      ],
+      "rules": [
+        {
+          "routeId": "komomo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小桃线 第2步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "komomo-03",
+      "locator": "共通篇",
+      "prompt": "回应她的坚持",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "说没关系", "next": { "kind": "choice", "id": "komomo-04" } }
+      ],
+      "rules": [
+        {
+          "routeId": "komomo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小桃线 第3步（小桃通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "komomo-04",
+      "locator": "共通篇",
+      "prompt": "与她的互动",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "向她道谢", "next": { "kind": "choice", "id": "komomo-05" } }
+      ],
+      "rules": [
+        {
+          "routeId": "komomo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小桃线 第4步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "komomo-05",
+      "locator": "共通篇",
+      "prompt": "表达感谢",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "在心中感谢", "next": { "kind": "choice", "id": "komomo-06" } }
+      ],
+      "rules": [
+        {
+          "routeId": "komomo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小桃线 第5步（衣鈴通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "komomo-06",
+      "locator": "共通篇",
+      "prompt": "关于衣鈴",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "默许", "next": { "kind": "choice", "id": "komomo-07" } }
+      ],
+      "rules": [
+        {
+          "routeId": "komomo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小桃线 第6步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "komomo-07",
+      "locator": "共通篇",
+      "prompt": "危急关头",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "不能那样做", "next": { "kind": "choice", "id": "komomo-08" } }
+      ],
+      "rules": [
+        {
+          "routeId": "komomo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小桃线 第7步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "komomo-08",
+      "locator": "共通篇",
+      "prompt": "关于告白",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "说出来", "next": { "kind": "choice", "id": "komomo-09" } }
+      ],
+      "rules": [
+        {
+          "routeId": "komomo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小桃线 第8步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "komomo-09",
+      "locator": "共通篇",
+      "prompt": "关于交往",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "……", "next": { "kind": "choice", "id": "komomo-10" } }
+      ],
+      "rules": [
+        {
+          "routeId": "komomo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小桃线 第9步（小桃通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "komomo-10",
+      "locator": "共通篇",
+      "prompt": "最终的选择",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "什么都不做", "next": { "kind": "ending", "id": "komomo-end" } }
+      ],
+      "rules": [
+        {
+          "routeId": "komomo",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小桃线 第10步（衣鈴通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "chinami-01",
+      "locator": "共通篇",
+      "prompt": "面对自称死神的少女",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "静观其变", "next": { "kind": "choice", "id": "chinami-02" } }
+      ],
+      "rules": [
+        {
+          "routeId": "chinami",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "千波线 第1步（需先完成衣鈴线）；nookgaming/sagaoz 复核，见 docs/catalog-expansion/hoshizora-memoria.md"
+        }
+      ]
+    },
+    {
+      "id": "chinami-02",
+      "locator": "共通篇",
+      "prompt": "是否告诉她",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "不告诉她", "next": { "kind": "choice", "id": "chinami-03" } }
+      ],
+      "rules": [
+        {
+          "routeId": "chinami",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "千波线 第2步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "chinami-03",
+      "locator": "共通篇",
+      "prompt": "回应她的坚持",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "说没关系", "next": { "kind": "choice", "id": "chinami-04" } }
+      ],
+      "rules": [
+        {
+          "routeId": "chinami",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "千波线 第3步（小桃通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "chinami-04",
+      "locator": "共通篇",
+      "prompt": "与她的互动",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "捉弄她", "next": { "kind": "choice", "id": "chinami-05" } }
+      ],
+      "rules": [
+        {
+          "routeId": "chinami",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "千波线 第4步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "chinami-05",
+      "locator": "共通篇",
+      "prompt": "表达感谢",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "当面道谢", "next": { "kind": "choice", "id": "chinami-06" } }
+      ],
+      "rules": [
+        {
+          "routeId": "chinami",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "千波线 第5步（衣鈴通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "chinami-06",
+      "locator": "共通篇",
+      "prompt": "关于衣鈴",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "默许", "next": { "kind": "choice", "id": "chinami-07" } }
+      ],
+      "rules": [
+        {
+          "routeId": "chinami",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "千波线 第6步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "chinami-07",
+      "locator": "共通篇",
+      "prompt": "危急关头",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "不能那样做", "next": { "kind": "choice", "id": "chinami-08" } }
+      ],
+      "rules": [
+        {
+          "routeId": "chinami",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "千波线 第7步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "chinami-08",
+      "locator": "共通篇",
+      "prompt": "关于告白",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "还是算了", "next": { "kind": "choice", "id": "chinami-09" } }
+      ],
+      "rules": [
+        {
+          "routeId": "chinami",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "千波线 第8步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "chinami-09",
+      "locator": "共通篇",
+      "prompt": "关于交往",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "……", "next": { "kind": "choice", "id": "chinami-10" } }
+      ],
+      "rules": [
+        {
+          "routeId": "chinami",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "千波线 第9步（小桃通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "chinami-10",
+      "locator": "共通篇",
+      "prompt": "最终的选择",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "抱住她", "next": { "kind": "ending", "id": "chinami-end" } }
+      ],
+      "rules": [
+        {
+          "routeId": "chinami",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "千波线 第10步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "kosame-01",
+      "locator": "共通篇",
+      "prompt": "面对自称死神的少女",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "静观其变", "next": { "kind": "choice", "id": "kosame-02" } }
+      ],
+      "rules": [
+        {
+          "routeId": "kosame",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小早线 第1步（需先完成小桃线）；nookgaming/sagaoz 复核，见 docs/catalog-expansion/hoshizora-memoria.md"
+        }
+      ]
+    },
+    {
+      "id": "kosame-02",
+      "locator": "共通篇",
+      "prompt": "是否告诉她",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "不告诉她", "next": { "kind": "choice", "id": "kosame-03" } }
+      ],
+      "rules": [
+        {
+          "routeId": "kosame",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小早线 第2步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "kosame-03",
+      "locator": "共通篇",
+      "prompt": "回应她的坚持",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "再试一次", "next": { "kind": "choice", "id": "kosame-04" } }
+      ],
+      "rules": [
+        {
+          "routeId": "kosame",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小早线 第3步（小桃通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "kosame-04",
+      "locator": "共通篇",
+      "prompt": "与她的互动",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "捉弄她", "next": { "kind": "choice", "id": "kosame-05" } }
+      ],
+      "rules": [
+        {
+          "routeId": "kosame",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小早线 第4步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "kosame-05",
+      "locator": "共通篇",
+      "prompt": "表达感谢",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "在心中感谢", "next": { "kind": "choice", "id": "kosame-06" } }
+      ],
+      "rules": [
+        {
+          "routeId": "kosame",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小早线 第5步（衣鈴通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "kosame-06",
+      "locator": "共通篇",
+      "prompt": "关于衣鈴",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "默许", "next": { "kind": "choice", "id": "kosame-07" } }
+      ],
+      "rules": [
+        {
+          "routeId": "kosame",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小早线 第6步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "kosame-07",
+      "locator": "共通篇",
+      "prompt": "危急关头",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "不能那样做", "next": { "kind": "choice", "id": "kosame-08" } }
+      ],
+      "rules": [
+        {
+          "routeId": "kosame",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小早线 第7步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "kosame-08",
+      "locator": "共通篇",
+      "prompt": "关于告白",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "还是算了", "next": { "kind": "choice", "id": "kosame-09" } }
+      ],
+      "rules": [
+        {
+          "routeId": "kosame",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小早线 第8步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "kosame-09",
+      "locator": "共通篇",
+      "prompt": "关于交往",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "……交往吗？", "next": { "kind": "choice", "id": "kosame-10" } }
+      ],
+      "rules": [
+        {
+          "routeId": "kosame",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小早线 第9步（小桃通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "kosame-10",
+      "locator": "共通篇",
+      "prompt": "最终的选择",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "什么都不做", "next": { "kind": "ending", "id": "kosame-end" } }
+      ],
+      "rules": [
+        {
+          "routeId": "kosame",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "小早线 第10步（衣鈴通关后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "yume-01",
+      "locator": "共通篇",
+      "prompt": "面对自称死神的少女",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "静观其变", "next": { "kind": "choice", "id": "yume-02" } }
+      ],
+      "rules": [
+        {
+          "routeId": "yume",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梦线（真结局）第1步（需先完成前五人）；nookgaming/sagaoz 复核，见 docs/catalog-expansion/hoshizora-memoria.md"
+        }
+      ]
+    },
+    {
+      "id": "yume-02",
+      "locator": "共通篇",
+      "prompt": "是否告诉她",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "不告诉她", "next": { "kind": "choice", "id": "yume-03" } }
+      ],
+      "rules": [
+        {
+          "routeId": "yume",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梦线 第2步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "yume-03",
+      "locator": "共通篇",
+      "prompt": "回应她的坚持",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "说没关系", "next": { "kind": "choice", "id": "yume-04" } }
+      ],
+      "rules": [
+        {
+          "routeId": "yume",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梦线 第3步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "yume-04",
+      "locator": "共通篇",
+      "prompt": "与她的互动",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "捉弄她", "next": { "kind": "choice", "id": "yume-05" } }
+      ],
+      "rules": [
+        {
+          "routeId": "yume",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梦线 第4步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "yume-05",
+      "locator": "共通篇",
+      "prompt": "表达感谢",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "在心中感谢", "next": { "kind": "choice", "id": "yume-06" } }
+      ],
+      "rules": [
+        {
+          "routeId": "yume",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梦线 第5步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "yume-06",
+      "locator": "共通篇",
+      "prompt": "关于衣鈴",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "默许", "next": { "kind": "choice", "id": "yume-07" } }
+      ],
+      "rules": [
+        {
+          "routeId": "yume",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梦线 第6步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "yume-07",
+      "locator": "共通篇",
+      "prompt": "危急关头",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "不能那样做", "next": { "kind": "choice", "id": "yume-08" } }
+      ],
+      "rules": [
+        {
+          "routeId": "yume",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梦线 第7步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "yume-08",
+      "locator": "共通篇",
+      "prompt": "关于告白",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "还是算了", "next": { "kind": "choice", "id": "yume-09" } }
+      ],
+      "rules": [
+        {
+          "routeId": "yume",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梦线 第8步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "yume-09",
+      "locator": "共通篇",
+      "prompt": "关于交往",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "……", "next": { "kind": "choice", "id": "yume-10" } }
+      ],
+      "rules": [
+        {
+          "routeId": "yume",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梦线 第9步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "yume-10",
+      "locator": "共通篇",
+      "prompt": "最终的选择",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "什么都不做", "next": { "kind": "choice", "id": "yume-11" } }
+      ],
+      "rules": [
+        {
+          "routeId": "yume",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梦线 第10步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "yume-11",
+      "locator": "终章 · 梦",
+      "prompt": "关于梦的话",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "请不要这样说，梦", "next": { "kind": "choice", "id": "yume-12" } }
+      ],
+      "rules": [
+        {
+          "routeId": "yume",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梦线 第11步（梦线解锁后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "yume-12",
+      "locator": "终章 · 梦",
+      "prompt": "最终的回答",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "我还是做不到", "next": { "kind": "ending", "id": "yume-end" } }
+      ],
+      "rules": [
+        {
+          "routeId": "yume",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梦线 第12步（梦线解锁后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "mare-01",
+      "locator": "共通篇",
+      "prompt": "面对自称死神的少女",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "静观其变", "next": { "kind": "choice", "id": "mare-02" } }
+      ],
+      "rules": [
+        {
+          "routeId": "mare",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梅娅线 第1步（需先完成梦线）；nookgaming/sagaoz 复核，见 docs/catalog-expansion/hoshizora-memoria.md"
+        }
+      ]
+    },
+    {
+      "id": "mare-02",
+      "locator": "共通篇",
+      "prompt": "是否告诉她",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "不告诉她", "next": { "kind": "choice", "id": "mare-03" } }
+      ],
+      "rules": [
+        {
+          "routeId": "mare",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梅娅线 第2步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "mare-03",
+      "locator": "共通篇",
+      "prompt": "回应她的坚持",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "说没关系", "next": { "kind": "choice", "id": "mare-04" } }
+      ],
+      "rules": [
+        {
+          "routeId": "mare",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梅娅线 第3步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "mare-04",
+      "locator": "共通篇",
+      "prompt": "与她的互动",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "捉弄她", "next": { "kind": "choice", "id": "mare-05" } }
+      ],
+      "rules": [
+        {
+          "routeId": "mare",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梅娅线 第4步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "mare-05",
+      "locator": "共通篇",
+      "prompt": "表达感谢",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "在心中感谢", "next": { "kind": "choice", "id": "mare-06" } }
+      ],
+      "rules": [
+        {
+          "routeId": "mare",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梅娅线 第5步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "mare-06",
+      "locator": "共通篇",
+      "prompt": "关于衣鈴",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "默许", "next": { "kind": "choice", "id": "mare-07" } }
+      ],
+      "rules": [
+        {
+          "routeId": "mare",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梅娅线 第6步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "mare-07",
+      "locator": "共通篇",
+      "prompt": "危急关头",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "不能那样做", "next": { "kind": "choice", "id": "mare-08" } }
+      ],
+      "rules": [
+        {
+          "routeId": "mare",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梅娅线 第7步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "mare-08",
+      "locator": "共通篇",
+      "prompt": "关于告白",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "还是算了", "next": { "kind": "choice", "id": "mare-09" } }
+      ],
+      "rules": [
+        {
+          "routeId": "mare",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梅娅线 第8步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "mare-09",
+      "locator": "共通篇",
+      "prompt": "关于交往",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "……", "next": { "kind": "choice", "id": "mare-10" } }
+      ],
+      "rules": [
+        {
+          "routeId": "mare",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梅娅线 第9步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "mare-10",
+      "locator": "共通篇",
+      "prompt": "最终的选择",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "什么都不做", "next": { "kind": "choice", "id": "mare-11" } }
+      ],
+      "rules": [
+        {
+          "routeId": "mare",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梅娅线 第10步；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "mare-11",
+      "locator": "终章 · 梅娅",
+      "prompt": "关于梦的话",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "……", "next": { "kind": "choice", "id": "mare-12" } }
+      ],
+      "rules": [
+        {
+          "routeId": "mare",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梅娅线 第11步（梦线解锁后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    },
+    {
+      "id": "mare-12",
+      "locator": "终章 · 梅娅",
+      "prompt": "最终的回答",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        { "id": "option-1", "text": "回应梅娅的心意", "next": { "kind": "ending", "id": "mare-end" } }
+      ],
+      "rules": [
+        {
+          "routeId": "mare",
+          "when": { "all": [] },
+          "recommendedOptionIds": ["option-1"],
+          "sourceId": "seiya",
+          "sourceLocator": "梅娅线 第12步（梦线解锁后出现）；nookgaming/sagaoz 复核"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    { "id": "asuho-end", "safeLabel": "明日穂", "hiddenTitle": "明日穂", "spoilerLevel": 1 },
+    { "id": "isuzu-end", "safeLabel": "衣鈴", "hiddenTitle": "衣鈴", "spoilerLevel": 1 },
+    { "id": "komomo-end", "safeLabel": "小桃", "hiddenTitle": "小桃", "spoilerLevel": 1 },
+    { "id": "chinami-end", "safeLabel": "千波", "hiddenTitle": "千波", "spoilerLevel": 1 },
+    { "id": "kosame-end", "safeLabel": "小早", "hiddenTitle": "小早", "spoilerLevel": 1 },
+    { "id": "yume-end", "safeLabel": "梦", "hiddenTitle": "梦", "spoilerLevel": 2 },
+    { "id": "mare-end", "safeLabel": "梅娅", "hiddenTitle": "梅娅", "spoilerLevel": 1 }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开攻略核对（非实机）",
+      "date": "2026-12-08",
+      "routeIds": ["asuho", "isuzu", "komomo", "chinami", "kosame", "yume", "mare"],
+      "method": "source_crosscheck",
+      "evidence": "对照 seiya-saiga、NookGaming 与 sagaoz 愚者の館 核对路线结构、选项顺序、解锁条件与分支；中文为含义概述，未实机通关。详见 docs/catalog-expansion/hoshizora-memoria.md。"
+    }
+  ]
+}
