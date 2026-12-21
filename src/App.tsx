@@ -1,6 +1,6 @@
 import {
   routePathname,
-  routeFromPath,
+  routeMetaFromPath,
   chapterFor,
   routeTitle,
   routeDescription,
@@ -59,20 +59,8 @@ import {
   mergeBackup,
 } from "../core/backup.mjs";
 import { guidePath } from "../core/guide.mjs";
-import kazusaData from "../data/wa2/kazusa-coda.route.json";
-import demoData from "../data/examples/demo.route.json";
-import wa2Data from "../data/wa2/setsuna-cc.route.json";
+import { PACK_INDEX, loadAllPacks } from "./packs";
 import type { Pack, Session, Library, SavedRoute } from "./types";
-
-const extraPacks = Object.values(
-  import.meta.glob<Pack>("../data/**/*.route.json", {
-    eager: true,
-    import: "default",
-  }),
-).filter(
-  (p) => p.id !== wa2Data.id && p.id !== kazusaData.id && p.id !== demoData.id,
-);
-const BUILTINS = [wa2Data, kazusaData, ...extraPacks, demoData] as Pack[];
 type View = "library" | "game" | "play" | "records" | "settings";
 type Navigation = {
   view: View;
@@ -84,14 +72,14 @@ type Navigation = {
 function readNavigation(): Navigation {
   const params = new URLSearchParams(location.search);
   const requested = params.get("view") as View;
-  const direct = routeFromPath(location.pathname, BUILTINS);
+  const direct = routeMetaFromPath(location.pathname, PACK_INDEX);
   if (!requested && direct)
     return {
       view: "game",
-      gameId: direct.pack.game.id,
+      gameId: direct.meta.game.id,
       activeId: "",
-      chapter: chapterFor(direct.pack),
-      target: `${packKey(direct.pack)}/${direct.route.id}`,
+      chapter: chapterFor(direct.meta),
+      target: `${packKey(direct.meta)}/${direct.route.id}`,
     };
   if (!requested && location.pathname.startsWith("/guides/") && !direct)
     return {
@@ -115,10 +103,10 @@ function readNavigation(): Navigation {
   const target = params.get("target") || "";
   const targetPack =
     requested === "game" &&
-    BUILTINS.find(
-      (p) =>
-        p.game.id === gameId &&
-        p.routes.some((r) => `${packKey(p)}/${r.id}` === target),
+    PACK_INDEX.find(
+      (m) =>
+        m.game.id === gameId &&
+        m.routes.some((r) => `${packKey(m)}/${r.id}` === target),
     );
   return {
     view,
@@ -129,11 +117,11 @@ function readNavigation(): Navigation {
   };
 }
 function navigationUrl(next: Navigation) {
-  const known = BUILTINS.find(
-    (p) =>
-      !p.synthetic &&
-      p.game.id === next.gameId &&
-      p.routes.some((r) => `${packKey(p)}/${r.id}` === next.target),
+  const known = PACK_INDEX.find(
+    (m) =>
+      !m.synthetic &&
+      m.game.id === next.gameId &&
+      m.routes.some((r) => `${packKey(m)}/${r.id}` === next.target),
   );
   if (next.view === "game" && known)
     return routePathname(
@@ -171,19 +159,30 @@ function download(name: string, data: unknown) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-function readInitial(): {
+function readRaw(): string | null | undefined {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return undefined;
+  }
+}
+function readInitial(builtins: Pack[]): {
   library: Library;
   problem: string;
   raw: string | null | undefined;
 } {
-  let raw: string | null | undefined;
-  try {
-    raw = localStorage.getItem(STORAGE_KEY);
+  const raw = readRaw();
+  if (raw === null) return { library: emptyLibrary(), problem: "", raw };
+  if (raw === undefined)
     return {
-      library:
-        raw !== null
-          ? validateBackup(JSON.parse(raw), BUILTINS)
-          : emptyLibrary(),
+      library: emptyLibrary(),
+      problem:
+        "本地记录暂时无法读取。原数据已保留，请先下载原始备份，避免覆盖。",
+      raw,
+    };
+  try {
+    return {
+      library: validateBackup(JSON.parse(raw), builtins),
       problem: "",
       raw,
     };
@@ -270,13 +269,16 @@ export default function App() {
   const [entering, setEntering] = useState(
     () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const [initial] = useState(readInitial);
   useInteractionMotion();
-  const [library, setLibrary] = useState<Library>(initial.library);
-  const [problem, setProblem] = useState(initial.problem);
-  const libraryRef = useRef(initial.library);
-  const problemRef = useRef(initial.problem);
-  const storedRaw = useRef(initial.raw);
+  const [builtins, setBuiltins] = useState<Pack[]>([]);
+  const builtinsRef = useRef<Pack[]>([]);
+  const builtinsPromiseRef = useRef<Promise<Pack[]> | null>(null);
+  const [library, setLibrary] = useState<Library>(emptyLibrary);
+  const [problem, setProblem] = useState("");
+  const [initialRaw] = useState(readRaw);
+  const libraryRef = useRef<Library>(emptyLibrary());
+  const problemRef = useRef("");
+  const storedRaw = useRef(initialRaw);
   const [navigation, setNavigation] = useState<Navigation>(readNavigation);
   const { view, gameId, activeId } = navigation;
   const [catalogOpen, setCatalogOpen] = useState(false);
@@ -292,12 +294,12 @@ export default function App() {
   const importRef = useRef<HTMLInputElement>(null);
   const packs = useMemo(
     () => [
-      ...BUILTINS,
+      ...builtins,
       ...library.packs.filter(
-        (p) => !BUILTINS.some((b) => packKey(b) === packKey(p)),
+        (p) => !builtins.some((b) => packKey(b) === packKey(p)),
       ),
     ],
-    [library.packs],
+    [library.packs, builtins],
   );
   // Keep existing shelf positions stable as new packs are added.
   const shelfOrder = [
@@ -308,16 +310,45 @@ export default function App() {
     "saya-no-uta",
     "senren-banka",
   ];
-  const allGames = [
-    ...new Map(packs.map((p) => [p.game.id, p.game])).values(),
-  ].sort((a, b) => {
+  const gameRouteCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const meta of PACK_INDEX)
+      counts.set(
+        meta.game.id,
+        (counts.get(meta.game.id) ?? 0) + meta.routes.length,
+      );
+    for (const p of library.packs)
+      counts.set(p.game.id, (counts.get(p.game.id) ?? 0) + p.routes.length);
+    return counts;
+  }, [library.packs]);
+  const allGames = useMemo(() => {
+    const games = new Map<
+      string,
+      { id: string; title: string; aliases: string[] }
+    >();
+    for (const meta of PACK_INDEX)
+      if (!games.has(meta.game.id)) games.set(meta.game.id, meta.game);
+    for (const p of library.packs)
+      if (!games.has(p.game.id)) games.set(p.game.id, p.game);
     const rank = (id: string) =>
       shelfOrder.includes(id) ? shelfOrder.indexOf(id) : shelfOrder.length;
-    return rank(a.id) - rank(b.id);
-  });
+    return [...games.values()].sort((a, b) => rank(a.id) - rank(b.id));
+  }, [library.packs]);
+  const totalRoutes = useMemo(() => {
+    let n = 0;
+    for (const m of PACK_INDEX) if (!m.synthetic) n += m.routes.length;
+    for (const p of library.packs) if (!p.synthetic) n += p.routes.length;
+    return n;
+  }, [library.packs]);
   const selectedPacks = useMemo(
     () => packs.filter((p) => p.game.id === gameId),
     [packs, gameId],
+  );
+  const knownMeta = useMemo(
+    () =>
+      PACK_INDEX.find((m) => m.game.id === gameId) ??
+      library.packs.find((p) => p.game.id === gameId),
+    [gameId, library.packs],
   );
   const active = library.sessions.find((s) => s.id === activeId);
   const activePack =
@@ -330,24 +361,46 @@ export default function App() {
     recent && packs.find((p) => packKey(p) === sessionPackKey(recent));
 
   useEffect(() => {
+    let cancelled = false;
+    const ready = loadAllPacks();
+    builtinsPromiseRef.current = ready;
+    ready
+      .then((loaded) => {
+        if (cancelled) return;
+        builtinsRef.current = loaded;
+        setBuiltins(loaded);
+        acceptStorage(readInitial(loaded));
+      })
+      .catch(() => {
+        if (!cancelled) setProblem("攻略数据加载失败，请刷新重试。");
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => setToast(""), 4200);
     return () => clearTimeout(timer);
   }, [toast]);
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === STORAGE_KEY || event.key === null)
-        acceptStorage(readInitial());
+      if (event.key === STORAGE_KEY || event.key === null) {
+        if (!builtinsRef.current.length) return;
+        acceptStorage(readInitial(builtinsRef.current));
+      }
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, []);
   useEffect(() => {
-    const pack = BUILTINS.find(
-      (p) =>
-        !p.synthetic &&
-        p.game.id === gameId &&
-        p.routes.some((r) => `${packKey(p)}/${r.id}` === navigation.target),
+    const pack = PACK_INDEX.find(
+      (m) =>
+        !m.synthetic &&
+        m.game.id === gameId &&
+        m.routes.some((r) => `${packKey(m)}/${r.id}` === navigation.target),
     );
     const route = pack?.routes.find(
       (r) => `${packKey(pack)}/${r.id}` === navigation.target,
@@ -482,6 +535,10 @@ export default function App() {
       setToast("请先处理本地数据读取问题。");
       return false;
     }
+    if (!builtinsRef.current.length) {
+      setToast("攻略数据仍在加载，请稍候再试。");
+      return false;
+    }
     // Storage notifications update the ref before React commits the next render.
     // An event from the old UI must not write a draft made from its stale snapshot.
     if (base !== libraryRef.current) {
@@ -491,11 +548,11 @@ export default function App() {
     try {
       // A background tab may not have received its storage notification yet.
       if (localStorage.getItem(STORAGE_KEY) !== storedRaw.current) {
-        acceptStorage(readInitial());
+        acceptStorage(readInitial(builtinsRef.current));
         setToast("记录已在其他页面更新，本次操作未保存。请确认后重试。");
         return false;
       }
-      validateBackup(next, BUILTINS);
+      validateBackup(next, builtinsRef.current);
       const raw = JSON.stringify(next);
       localStorage.setItem(STORAGE_KEY, raw);
       storedRaw.current = raw;
@@ -644,6 +701,12 @@ export default function App() {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
+    const builtinsReady =
+      (await builtinsPromiseRef.current) ?? builtinsRef.current;
+    if (!builtinsReady.length) {
+      setToast("攻略数据加载失败，请刷新重试。");
+      return;
+    }
     try {
       if (file.size > MAX_IMPORT_BYTES)
         throw new Error("单个文件请控制在 5 MB 以内。");
@@ -653,7 +716,7 @@ export default function App() {
           ? data
           : { ...emptyLibrary(), packs: [data] };
       const base = libraryRef.current;
-      const next = mergeBackup(base, incoming, BUILTINS);
+      const next = mergeBackup(base, incoming, builtinsReady);
       if (commit(next, base)) setToast("导入完成，已有记录已保留。");
     } catch (e) {
       setToast(`无法导入：${(e as Error).message}`);
@@ -808,9 +871,7 @@ export default function App() {
                   .map((g) => ({
                     id: g.id,
                     title: g.title,
-                    routes: packs
-                      .filter((p) => p.game.id === g.id)
-                      .reduce((n, p) => n + p.routes.length, 0),
+                    routes: gameRouteCounts.get(g.id) ?? 0,
                   }))}
               />
             </>
@@ -909,9 +970,7 @@ export default function App() {
                 .map((g) => ({
                   id: g.id,
                   title: g.title,
-                  routes: packs
-                    .filter((p) => p.game.id === g.id)
-                    .reduce((n, p) => n + p.routes.length, 0),
+                  routes: gameRouteCounts.get(g.id) ?? 0,
                 }))}
             />
             {(query || filter !== "all") &&
@@ -950,11 +1009,11 @@ export default function App() {
             <details className="public-directory">
               <summary>按结局浏览全部攻略</summary>
               <ul>
-                {BUILTINS.filter((p) => !p.synthetic).flatMap((p) =>
-                  p.routes.map((r) => (
-                    <li key={`${packKey(p)}/${r.id}`}>
-                      <a href={routePathname(p, r.id)}>
-                        {p.game.title} · {r.safeLabel}
+                {PACK_INDEX.filter((m) => !m.synthetic).flatMap((m) =>
+                  m.routes.map((r) => (
+                    <li key={`${packKey(m)}/${r.id}`}>
+                      <a href={routePathname(m, r.id)}>
+                        {m.game.title} · {r.safeLabel}
                       </a>
                     </li>
                   )),
@@ -990,6 +1049,21 @@ export default function App() {
                 library={library}
                 start={start}
                 resume={resume}
+                back={() => navigate("library")}
+              />
+            ) : knownMeta ? (
+              <GameLoading
+                game={knownMeta.game}
+                chapter={navigation.chapter}
+                chapters={
+                  knownMeta.game.id === "white-album-2"
+                    ? [
+                        { id: "ic", label: "IC · 序章" },
+                        { id: "cc", label: "CC · 终章" },
+                        { id: "coda", label: "Coda · 最终章" },
+                      ]
+                    : [{ id: "other", label: "已收录攻略" }]
+                }
                 back={() => navigate("library")}
               />
             ) : (
@@ -1200,9 +1274,7 @@ export default function App() {
                     一个面向小规模中文 Galgame 玩家的非官方工具。已收录{" "}
                     {allGames.filter((g) => g.id !== "demo-game").length}
                     部作品、
-                    {packs
-                      .filter((p) => !p.synthetic)
-                      .reduce((n, p) => n + p.routes.length, 0)}
+                    {totalRoutes}
                     条主线／结局路径，资料已核对，仍待实机检查。游戏名称权利属于其权利人。
                   </p>
                   <a
@@ -1255,6 +1327,38 @@ function chapterOf(pack: Pack) {
   if (pack.game.id === "white-album-2" && pack.release.id === "wa2-pc-coda")
     return "coda";
   return "other";
+}
+function GameLoading({
+  game,
+  chapters,
+  chapter,
+  back,
+}: {
+  game: { id: string; title: string };
+  chapters: { id: string; label: string }[];
+  chapter: string;
+  back: () => void;
+}) {
+  return (
+    <>
+      <button className="back-link" onClick={back}>
+        <ArrowLeft size={16} />
+        返回游戏库
+      </button>
+      <div className="game-workspace">
+        <Turntable game={game} chapters={chapters} chapter={chapter} />
+        <div className="game-workspace__content">
+          <div className="page-heading">
+            <div>
+              <h1>{game.title}</h1>
+              <p>选择篇章，再选择目标结局。</p>
+            </div>
+          </div>
+          <p className="small-note">正在加载攻略数据…</p>
+        </div>
+      </div>
+    </>
+  );
 }
 function GameView({
   packs,
@@ -1547,7 +1651,7 @@ function GuideTree({
   const [bookmarkMessage, setBookmarkMessage] = useState("");
   const [shareMessage, setShareMessage] = useState("");
   const publicGuide =
-    !pack.synthetic && BUILTINS.some((p) => packKey(p) === packKey(pack));
+    !pack.synthetic && PACK_INDEX.some((m) => packKey(m) === packKey(pack));
   const shareUrl = SITE_ORIGIN + routePathname(pack, routeId);
   const treeRef = useRef<HTMLOListElement>(null);
   useEffect(() => {

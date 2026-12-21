@@ -28,6 +28,26 @@ export function routeFromPath(pathname, packs) {
     /* Malformed shared URLs are not executable or valid route targets. */
   }
 }
+
+// Same resolution as routeFromPath, but against lightweight pack metadata
+// (no full pack required). Used before the lazy route data has loaded.
+export function routeMetaFromPath(pathname, metas) {
+  try {
+    const parts = pathname.split("/").filter(Boolean).map(decodeURIComponent);
+    if (parts.length !== 5 || parts[0] !== "guides") return;
+    const meta = metas.find(
+      (m) =>
+        !m.synthetic &&
+        m.game.id === parts[1] &&
+        m.id === parts[2] &&
+        String(m.revision) === parts[3],
+    );
+    const route = meta?.routes.find((r) => r.id === parts[4]);
+    if (meta && route) return { meta, route };
+  } catch {
+    /* Malformed shared URLs are not executable or valid route targets. */
+  }
+}
 export function routeTitle(pack, route) {
   return `${pack.game.title} · ${route.safeLabel}攻略`;
 }
