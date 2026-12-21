@@ -1,21 +1,21 @@
 {
   "white-album-2": {
     "src": "/images/covers/white-album-2.jpg",
-    "width": 320,
-    "height": 460,
-    "subjectId": 22290,
-    "subjectTitle": "WHITE ALBUM2 -closing chapter-",
-    "source": "https://bgm.tv/subject/22290",
-    "imageSource": "https://lain.bgm.tv/pic/cover/l/90/78/22290_1L2aJ.jpg",
-    "checkedAt": "2026-09-18",
+    "width": 411,
+    "height": 560,
+    "subjectId": "v7771",
+    "subjectTitle": "WHITE ALBUM2",
+    "source": "https://vndb.org/v7771",
+    "imageSource": "https://t.vndb.org/cv/62/88962.jpg",
+    "checkedAt": "2026-12-22",
     "disc": {
       "src": "/images/discs/white-album-2.webp",
       "width": 1920,
       "height": 1200,
       "source": "https://leaf.aquaplus.jp/product/wa2cc/special_wp.html",
-      "imageSource": "https://leaf.aquaplus.jp/product/wa2cc/wp/a1920x1200.jpg",
+      "imageSource": "https://leaf.aquaplus.jp/product/wa2cc/wp/b1920x1200.jpg",
       "position": "50% 50%",
-      "checkedAt": "2026-10-11"
+      "checkedAt": "2026-12-22"
     }
   },
   "atri": {
