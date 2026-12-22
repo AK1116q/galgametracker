@@ -943,5 +943,24 @@
       "checkedAt": "2026-12-22",
       "position": "40% 50%"
     }
+  },
+  "select-oblige": {
+    "src": "/images/covers/select-oblige.webp",
+    "width": 600,
+    "height": 900,
+    "source": "https://store.steampowered.com/app/2947250/",
+    "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2947250/d6e247a58124082ebdd1297586085c02327cde33/library_600x900_2x.jpg",
+    "checkedAt": "2026-12-22",
+    "subjectId": 456680,
+    "subjectTitle": "セレクトオブリージュ",
+    "disc": {
+      "src": "/images/discs/select-oblige.webp",
+      "width": 3840,
+      "height": 1240,
+      "source": "https://store.steampowered.com/app/2947250/",
+      "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2947250/e7976186f5176f4948641dcd0e5566bfbdc8003b/library_hero_2x.jpg",
+      "checkedAt": "2026-12-22",
+      "position": "74% 50%"
+    }
   }
 }

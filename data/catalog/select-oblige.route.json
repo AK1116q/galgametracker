@@ -1,0 +1,794 @@
+{
+  "schemaVersion": "0.1",
+  "id": "select-oblige-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "select-oblige",
+    "title": "天选庶民的真命之选",
+    "aliases": [
+      "セレクトオブリージュ",
+      "Select Oblige"
+    ]
+  },
+  "release": {
+    "id": "select-oblige-pc",
+    "label": "2024 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "四条路线从 START 进入，均可首周选择。英日攻略的好感分配不同，本页用日文攻略的共用存档走法。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/madosoft/selectoblige.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/select-oblige-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "kaname",
+      "safeLabel": "一色奏命",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "eve",
+      "safeLabel": "蓼科伊芙",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "kukuru",
+      "safeLabel": "夜刀くくる",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "touri",
+      "safeLabel": "托莉（トウリ）",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "选项 01",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "为了保护蓼科而现身",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kaname",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "一色奏命 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "eve",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "蓼科伊芙 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "kukuru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夜刀くくる / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "touri",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "托莉（トウリ） / 选项 01 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "如实说出来",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kaname",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "一色奏命 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "eve",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "蓼科伊芙 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "kukuru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夜刀くくる / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "touri",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "托莉（トウリ） / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "不如请她教我",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kaname",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "一色奏命 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "eve",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "蓼科伊芙 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "kukuru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夜刀くくる / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "touri",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "托莉（トウリ） / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "开诚布公地谈谈",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "先和托莉（トウリ）商量",
+          "next": {
+            "kind": "choice",
+            "id": "step-12"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kaname",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "一色奏命 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "eve",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "蓼科伊芙 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "kukuru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夜刀くくる / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "touri",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "托莉（トウリ） / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "试着相信她",
+          "next": {
+            "kind": "choice",
+            "id": "step-06"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kaname",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "一色奏命 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "eve",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "蓼科伊芙 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "kukuru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夜刀くくる / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "凪逃走了",
+          "next": {
+            "kind": "choice",
+            "id": "step-07"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kaname",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "一色奏命 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "eve",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "蓼科伊芙 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "kukuru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夜刀くくる / 选项 06 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-07",
+      "locator": "选项 07",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "一色奏命",
+          "next": {
+            "kind": "choice",
+            "id": "step-08"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "蓼科伊芙",
+          "next": {
+            "kind": "choice",
+            "id": "step-10"
+          }
+        },
+        {
+          "id": "item-3",
+          "text": "夜刀くくる（Kukuru）",
+          "next": {
+            "kind": "choice",
+            "id": "step-11"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kaname",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "一色奏命 / 选项 07 · 第 7 步"
+        },
+        {
+          "routeId": "eve",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "蓼科伊芙 / 选项 07 · 第 7 步"
+        },
+        {
+          "routeId": "kukuru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-3"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夜刀くくる / 选项 07 · 第 7 步"
+        }
+      ]
+    },
+    {
+      "id": "step-08",
+      "locator": "选项 08",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "暂时保留",
+          "next": {
+            "kind": "choice",
+            "id": "step-09"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kaname",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "一色奏命 / 选项 08 · 第 8 步"
+        }
+      ]
+    },
+    {
+      "id": "step-09",
+      "locator": "选项 09",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "采取行动",
+          "next": {
+            "kind": "ending",
+            "id": "kaname-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kaname",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "一色奏命 / 选项 09 · 第 9 步"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "locator": "选项 08",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "虽然求之不得……",
+          "next": {
+            "kind": "ending",
+            "id": "eve-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "eve",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "蓼科伊芙 / 选项 08 · 第 8 步"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "locator": "选项 08",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "虽然求之不得……",
+          "next": {
+            "kind": "ending",
+            "id": "kukuru-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kukuru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夜刀くくる / 选项 08 · 第 8 步"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "怎么想都很可疑",
+          "next": {
+            "kind": "choice",
+            "id": "step-13"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "touri",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "托莉（トウリ） / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "安抚托莉（トウリ）",
+          "next": {
+            "kind": "choice",
+            "id": "step-14"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "touri",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "托莉（トウリ） / 选项 06 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "locator": "选项 07",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "还不清楚",
+          "next": {
+            "kind": "choice",
+            "id": "step-15"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "touri",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "托莉（トウリ） / 选项 07 · 第 7 步"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "locator": "选项 08",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "虽然求之不得……",
+          "next": {
+            "kind": "ending",
+            "id": "touri-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "touri",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "托莉（トウリ） / 选项 08 · 第 8 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "kaname-end",
+      "safeLabel": "一色奏命",
+      "hiddenTitle": "一色奏命",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "eve-end",
+      "safeLabel": "蓼科伊芙",
+      "hiddenTitle": "蓼科伊芙",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "kukuru-end",
+      "safeLabel": "夜刀くくる",
+      "hiddenTitle": "夜刀くくる",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "touri-end",
+      "safeLabel": "托莉（トウリ）",
+      "hiddenTitle": "托莉（トウリ）",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "kaname",
+        "eve",
+        "kukuru",
+        "touri"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。四条路线从 START 进入，均可首周选择。英日攻略的好感分配不同，本页用日文攻略的共用存档走法。"
+    }
+  ]
+}

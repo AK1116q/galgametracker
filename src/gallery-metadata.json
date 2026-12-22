@@ -932,5 +932,22 @@
       "source": "https://bgm.tv/subject/254208",
       "checkedAt": "2026-12-22"
     }
+  },
+  "select-oblige": {
+    "subjectId": 456680,
+    "title": "セレクトオブリージュ",
+    "score": 5.1,
+    "votes": 1030,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/456680",
+    "comment": "特招生走进名门学园，在学生会的角力中寻找自己的位置。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "まどそふと、kuwa games",
+      "year": "2024",
+      "source": "https://bgm.tv/subject/456680",
+      "checkedAt": "2026-12-22"
+    }
   }
 }
