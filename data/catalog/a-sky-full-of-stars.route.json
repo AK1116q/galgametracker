@@ -1,0 +1,342 @@
+{
+  "schemaVersion": "0.1",
+  "id": "a-sky-full-of-stars-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "a-sky-full-of-stars",
+    "title": "抬头看看吧，看那天上的繁星",
+    "aliases": [
+      "見上げてごらん、夜空の星を",
+      "A Sky Full of Stars",
+      "仰望夜空的星辰"
+    ]
+  },
+  "release": {
+    "id": "a-sky-full-of-stars-pc",
+    "label": "2015 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "初次选择决定两组路线。选择不还时，中途的人名只影响对话，最后一次选择决定光或沙夜。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/pulltop/miagete.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/a-sky-full-of-stars-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "hikari",
+      "safeLabel": "箒星光",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "saya",
+      "safeLabel": "天之川沙夜",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "orihime",
+      "safeLabel": "白鸟织姬",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "korona",
+      "safeLabel": "日下部ころな",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "选项 01",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "不想还",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "乖乖还回去",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "hikari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "箒星光 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "saya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "天之川沙夜 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "orihime",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "白鸟织姬 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "korona",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "日下部ころな / 选项 01 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "光",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "沙夜",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "hikari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "箒星光 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "saya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "天之川沙夜 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "有其他喜欢的人",
+          "next": {
+            "kind": "ending",
+            "id": "hikari-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "hikari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "箒星光 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "想和沙夜交往",
+          "next": {
+            "kind": "ending",
+            "id": "saya-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "saya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "天之川沙夜 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "和白鸟去天文馆",
+          "next": {
+            "kind": "ending",
+            "id": "orihime-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "听听ころな的烦恼",
+          "next": {
+            "kind": "ending",
+            "id": "korona-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "orihime",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "白鸟织姬 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "korona",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "日下部ころな / 选项 02 · 第 2 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "hikari-end",
+      "safeLabel": "箒星光",
+      "hiddenTitle": "箒星光",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "saya-end",
+      "safeLabel": "天之川沙夜",
+      "hiddenTitle": "天之川沙夜",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "orihime-end",
+      "safeLabel": "白鸟织姬",
+      "hiddenTitle": "白鸟织姬",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "korona-end",
+      "safeLabel": "日下部ころな",
+      "hiddenTitle": "日下部ころな",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "hikari",
+        "saya",
+        "orihime",
+        "korona"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。初次选择决定两组路线。选择不还时，中途的人名只影响对话，最后一次选择决定光或沙夜。"
+    }
+  ]
+}
