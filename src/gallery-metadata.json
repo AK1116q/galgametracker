@@ -1153,5 +1153,22 @@
       "source": "https://bgm.tv/subject/308573",
       "checkedAt": "2026-12-22"
     }
+  },
+  "sakura-no-uta": {
+    "subjectId": 22423,
+    "title": "サクラノ詩 —櫻の森の上を舞う—",
+    "score": 8.7,
+    "votes": 6840,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/22423",
+    "comment": "美术部的重逢与创作，把草薙直哉拉回他曾经离开的绘画世界。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "枕",
+      "year": "2015",
+      "source": "https://bgm.tv/subject/22423",
+      "checkedAt": "2026-12-22"
+    }
   }
 }

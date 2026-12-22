@@ -1190,5 +1190,24 @@
       "checkedAt": "2026-12-22",
       "position": "34% 50%"
     }
+  },
+  "sakura-no-uta": {
+    "src": "/images/covers/sakura-no-uta.webp",
+    "width": 600,
+    "height": 900,
+    "source": "https://store.steampowered.com/app/4818880/",
+    "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4818880/a76a1d2f10d8093b6e23017868a1454cb1726066/library_capsule_2x.jpg",
+    "checkedAt": "2026-12-22",
+    "subjectId": 22423,
+    "subjectTitle": "サクラノ詩 —櫻の森の上を舞う—",
+    "disc": {
+      "src": "/images/discs/sakura-no-uta.webp",
+      "width": 3840,
+      "height": 1240,
+      "source": "https://store.steampowered.com/app/4818880/",
+      "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4818880/3af0109b989a228f291423467af2e41ffa3245b2/library_hero_2x.jpg",
+      "checkedAt": "2026-12-22",
+      "position": "85% 50%"
+    }
   }
 }

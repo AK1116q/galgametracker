@@ -1,0 +1,2153 @@
+{
+  "schemaVersion": "0.1",
+  "id": "sakura-no-uta-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "sakura-no-uta",
+    "title": "樱之诗 −于樱之森上飞舞−",
+    "aliases": [
+      "サクラノ詩 —櫻の森の上を舞う—",
+      "Sakura no Uta",
+      "樱之诗",
+      "サクラノ詩"
+    ]
+  },
+  "release": {
+    "id": "sakura-no-uta-pc",
+    "label": "2015 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "采用 2015 年 PC 原版。每次解锁新角色后从 Start 重开。里奈和雫解锁前，标记的追加项可跳过。优美、蓝均属可选短篇，全年龄版章节有删改。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/makura-soft/sakuuta.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/sakura-no-uta-to-dance-over-the-cherry-blossoms-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "makoto",
+      "safeLabel": "鸟谷真琴",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "rin",
+      "safeLabel": "御樱禀",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "rina",
+      "safeLabel": "冰川里奈",
+      "entryChoiceId": "step-16",
+      "requiredEndingIds": [
+        "makoto-end",
+        "rin-end"
+      ]
+    },
+    {
+      "id": "yumi",
+      "safeLabel": "川内野优美",
+      "entryChoiceId": "step-16",
+      "requiredEndingIds": [
+        "makoto-end",
+        "rin-end"
+      ]
+    },
+    {
+      "id": "shizuku",
+      "safeLabel": "夏目雫",
+      "entryChoiceId": "step-32",
+      "requiredEndingIds": [
+        "rina-end"
+      ]
+    },
+    {
+      "id": "ai",
+      "safeLabel": "夏目蓝",
+      "entryChoiceId": "step-46",
+      "requiredEndingIds": [
+        "shizuku-end"
+      ]
+    },
+    {
+      "id": "true",
+      "safeLabel": "第六章 · 真结局",
+      "entryChoiceId": "step-46",
+      "requiredEndingIds": [
+        "shizuku-end"
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "雫线解锁后 · 开篇",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "就当没听到吧",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 雫线解锁后 · 开篇 · 第 1 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 雫线解锁后 · 开篇 · 第 1 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-02"
+      }
+    },
+    {
+      "id": "step-02",
+      "locator": "里奈线解锁后 · 称呼",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "那为什么自称精神上的妹妹",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 里奈线解锁后 · 称呼 · 第 2 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 里奈线解锁后 · 称呼 · 第 2 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-03"
+      }
+    },
+    {
+      "id": "step-03",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "但她也是个十足的老好人",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "只是单纯感兴趣",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "雫线解锁后 · 早晨",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "半梦半醒的雫表情真丰富",
+          "next": {
+            "kind": "choice",
+            "id": "step-06"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 雫线解锁后 · 早晨 · 第 5 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 雫线解锁后 · 早晨 · 第 5 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-06"
+      }
+    },
+    {
+      "id": "step-06",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "别掉了，太浪费了",
+          "next": {
+            "kind": "choice",
+            "id": "step-07"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 选项 06 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-07",
+      "locator": "里奈线解锁后 · 姓名",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "果然是冰川啊",
+          "next": {
+            "kind": "choice",
+            "id": "step-08"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 里奈线解锁后 · 姓名 · 第 7 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 里奈线解锁后 · 姓名 · 第 7 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-08"
+      }
+    },
+    {
+      "id": "step-08",
+      "locator": "选项 08",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "有趣得忘不掉",
+          "next": {
+            "kind": "choice",
+            "id": "step-09"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 选项 08 · 第 8 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 选项 08 · 第 8 步"
+        }
+      ]
+    },
+    {
+      "id": "step-09",
+      "locator": "里奈线解锁后 · 危险",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "为此让自己遇险也得想想",
+          "next": {
+            "kind": "choice",
+            "id": "step-10"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 里奈线解锁后 · 危险 · 第 9 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 里奈线解锁后 · 危险 · 第 9 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-10"
+      }
+    },
+    {
+      "id": "step-10",
+      "locator": "雫线解锁后 · 否认",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "不是的",
+          "next": {
+            "kind": "choice",
+            "id": "step-11"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 雫线解锁后 · 否认 · 第 10 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 雫线解锁后 · 否认 · 第 10 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-11"
+      }
+    },
+    {
+      "id": "step-11",
+      "locator": "里奈线解锁后 · 客人",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "冰川也参加的话客人会更高兴",
+          "next": {
+            "kind": "choice",
+            "id": "step-12"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 里奈线解锁后 · 客人 · 第 11 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 里奈线解锁后 · 客人 · 第 11 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-12"
+      }
+    },
+    {
+      "id": "step-12",
+      "locator": "里奈线解锁后 · 想象",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "我不会去想象，所以没问题",
+          "next": {
+            "kind": "choice",
+            "id": "step-13"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 里奈线解锁后 · 想象 · 第 12 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 里奈线解锁后 · 想象 · 第 12 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-13"
+      }
+    },
+    {
+      "id": "step-13",
+      "locator": "选项 13",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "我也很感谢你",
+          "next": {
+            "kind": "choice",
+            "id": "step-14"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "现在不做，以后不知道要被说什么",
+          "next": {
+            "kind": "choice",
+            "id": "step-15"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 选项 13 · 第 13 步"
+        },
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 选项 13 · 第 13 步"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "locator": "雫线解锁后 · 回答",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "这样啊",
+          "next": {
+            "kind": "ending",
+            "id": "makoto-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makoto",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鸟谷真琴 / 雫线解锁后 · 回答 · 第 14 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "ending",
+        "id": "makoto-end"
+      }
+    },
+    {
+      "id": "step-15",
+      "locator": "雫线解锁后 · 回答",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "这样啊",
+          "next": {
+            "kind": "ending",
+            "id": "rin-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rin",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "御樱禀 / 雫线解锁后 · 回答 · 第 14 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "ending",
+        "id": "rin-end"
+      }
+    },
+    {
+      "id": "step-16",
+      "locator": "Start",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "真琴和禀两线结束后，从标题画面重新开始。",
+          "next": {
+            "kind": "choice",
+            "id": "step-17"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / Start · 第 1 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / Start · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "locator": "雫线解锁后 · 开篇",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "就当没听到吧",
+          "next": {
+            "kind": "choice",
+            "id": "step-18"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 雫线解锁后 · 开篇 · 第 2 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 雫线解锁后 · 开篇 · 第 2 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-18"
+      }
+    },
+    {
+      "id": "step-18",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "关系好得像兄妹啊",
+          "next": {
+            "kind": "choice",
+            "id": "step-19"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "但这才是鸟谷",
+          "next": {
+            "kind": "choice",
+            "id": "step-20"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-20",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "没有别的意思",
+          "next": {
+            "kind": "choice",
+            "id": "step-21"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-21",
+      "locator": "雫线解锁后 · 早晨",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "半梦半醒的雫表情真丰富",
+          "next": {
+            "kind": "choice",
+            "id": "step-22"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 雫线解锁后 · 早晨 · 第 6 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 雫线解锁后 · 早晨 · 第 6 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-22"
+      }
+    },
+    {
+      "id": "step-22",
+      "locator": "选项 07",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "别掉了，太浪费了",
+          "next": {
+            "kind": "choice",
+            "id": "step-23"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 选项 07 · 第 7 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 选项 07 · 第 7 步"
+        }
+      ]
+    },
+    {
+      "id": "step-23",
+      "locator": "选项 08",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "里奈是冰川吗",
+          "next": {
+            "kind": "choice",
+            "id": "step-24"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 选项 08 · 第 8 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 选项 08 · 第 8 步"
+        }
+      ]
+    },
+    {
+      "id": "step-24",
+      "locator": "选项 09",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "有趣得忘不掉",
+          "next": {
+            "kind": "choice",
+            "id": "step-25"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 选项 09 · 第 9 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 选项 09 · 第 9 步"
+        }
+      ]
+    },
+    {
+      "id": "step-25",
+      "locator": "选项 10",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "让冰川遇险也得想想",
+          "next": {
+            "kind": "choice",
+            "id": "step-26"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 选项 10 · 第 10 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 选项 10 · 第 10 步"
+        }
+      ]
+    },
+    {
+      "id": "step-26",
+      "locator": "雫线解锁后 · 否认",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "不是的",
+          "next": {
+            "kind": "choice",
+            "id": "step-27"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 雫线解锁后 · 否认 · 第 11 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 雫线解锁后 · 否认 · 第 11 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-27"
+      }
+    },
+    {
+      "id": "step-27",
+      "locator": "选项 12",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "冰川才一年级，不必做到这一步",
+          "next": {
+            "kind": "choice",
+            "id": "step-28"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 选项 12 · 第 12 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 选项 12 · 第 12 步"
+        }
+      ]
+    },
+    {
+      "id": "step-28",
+      "locator": "选项 13",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "我有自制力，没问题",
+          "next": {
+            "kind": "choice",
+            "id": "step-29"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 选项 13 · 第 13 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 选项 13 · 第 13 步"
+        }
+      ]
+    },
+    {
+      "id": "step-29",
+      "locator": "选项 14",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "现在不做，以后不知道要被说什么",
+          "next": {
+            "kind": "choice",
+            "id": "step-30"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 选项 14 · 第 14 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 选项 14 · 第 14 步"
+        }
+      ]
+    },
+    {
+      "id": "step-30",
+      "locator": "雫线解锁后 · 回答",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "这样啊",
+          "next": {
+            "kind": "choice",
+            "id": "step-31"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 雫线解锁后 · 回答 · 第 15 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 雫线解锁后 · 回答 · 第 15 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-31"
+      }
+    },
+    {
+      "id": "step-31",
+      "locator": "选项 16",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "优美一直在忍耐",
+          "next": {
+            "kind": "ending",
+            "id": "rina-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "考虑到优美的心情",
+          "next": {
+            "kind": "ending",
+            "id": "yumi-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "rina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "冰川里奈 / 选项 16 · 第 16 步"
+        },
+        {
+          "routeId": "yumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "川内野优美 / 选项 16 · 第 16 步"
+        }
+      ]
+    },
+    {
+      "id": "step-32",
+      "locator": "选项 01",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "这算不上欠人情吧",
+          "next": {
+            "kind": "choice",
+            "id": "step-33"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 01 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-33",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "那为什么自称精神上的妹妹",
+          "next": {
+            "kind": "choice",
+            "id": "step-34"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-34",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "但这才是鸟谷",
+          "next": {
+            "kind": "choice",
+            "id": "step-35"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-35",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "没有别的意思",
+          "next": {
+            "kind": "choice",
+            "id": "step-36"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-36",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "能见到雫睡迷糊的样子真好",
+          "next": {
+            "kind": "choice",
+            "id": "step-37"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-37",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "别掉了，太浪费了",
+          "next": {
+            "kind": "choice",
+            "id": "step-38"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 06 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-38",
+      "locator": "选项 07",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "果然是冰川啊",
+          "next": {
+            "kind": "choice",
+            "id": "step-39"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 07 · 第 7 步"
+        }
+      ]
+    },
+    {
+      "id": "step-39",
+      "locator": "选项 08",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "有趣得忘不掉",
+          "next": {
+            "kind": "choice",
+            "id": "step-40"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 08 · 第 8 步"
+        }
+      ]
+    },
+    {
+      "id": "step-40",
+      "locator": "选项 09",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "为此让自己遇险也得想想",
+          "next": {
+            "kind": "choice",
+            "id": "step-41"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 09 · 第 9 步"
+        }
+      ]
+    },
+    {
+      "id": "step-41",
+      "locator": "选项 10",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "我喜欢女性",
+          "next": {
+            "kind": "choice",
+            "id": "step-42"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 10 · 第 10 步"
+        }
+      ]
+    },
+    {
+      "id": "step-42",
+      "locator": "选项 11",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "冰川也参加的话客人会更高兴",
+          "next": {
+            "kind": "choice",
+            "id": "step-43"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 11 · 第 11 步"
+        }
+      ]
+    },
+    {
+      "id": "step-43",
+      "locator": "选项 12",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "我不会去想象，所以没问题",
+          "next": {
+            "kind": "choice",
+            "id": "step-44"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 12 · 第 12 步"
+        }
+      ]
+    },
+    {
+      "id": "step-44",
+      "locator": "选项 13",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "现在不做，以后不知道要被说什么",
+          "next": {
+            "kind": "choice",
+            "id": "step-45"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 13 · 第 13 步"
+        }
+      ]
+    },
+    {
+      "id": "step-45",
+      "locator": "选项 14",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "雫能这样想并生活下去，我很高兴",
+          "next": {
+            "kind": "ending",
+            "id": "shizuku-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shizuku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目雫 / 选项 14 · 第 14 步"
+        }
+      ]
+    },
+    {
+      "id": "step-46",
+      "locator": "标题画面",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "选择 IV，读完第四章。",
+          "next": {
+            "kind": "choice",
+            "id": "step-47"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "ai",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目蓝 / 标题画面 · 第 1 步"
+        },
+        {
+          "routeId": "true",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "第六章 · 真结局 / 标题画面 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-47",
+      "locator": "第五章",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "从标题画面选 V。",
+          "next": {
+            "kind": "choice",
+            "id": "step-48"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "ai",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目蓝 / 第五章 · 第 2 步"
+        },
+        {
+          "routeId": "true",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "第六章 · 真结局 / 第五章 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-48",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "裙子别弄出太多皱褶就好",
+          "next": {
+            "kind": "choice",
+            "id": "step-49"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "ai",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目蓝 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "true",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "第六章 · 真结局 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-49",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "是我错了",
+          "next": {
+            "kind": "ending",
+            "id": "ai-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "我不知道",
+          "next": {
+            "kind": "choice",
+            "id": "step-50"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "ai",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "夏目蓝 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "true",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "第六章 · 真结局 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-50",
+      "locator": "第六章",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "第五章结束后回到标题画面，选择 VI 读到最后。",
+          "next": {
+            "kind": "ending",
+            "id": "true-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "true",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "第六章 · 真结局 / 第六章 · 第 5 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "makoto-end",
+      "safeLabel": "鸟谷真琴",
+      "hiddenTitle": "鸟谷真琴",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "rin-end",
+      "safeLabel": "御樱禀",
+      "hiddenTitle": "御樱禀",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "rina-end",
+      "safeLabel": "冰川里奈",
+      "hiddenTitle": "冰川里奈",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "yumi-end",
+      "safeLabel": "川内野优美",
+      "hiddenTitle": "川内野优美",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "shizuku-end",
+      "safeLabel": "夏目雫",
+      "hiddenTitle": "夏目雫",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "ai-end",
+      "safeLabel": "夏目蓝",
+      "hiddenTitle": "夏目蓝",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "true-end",
+      "safeLabel": "第六章 · 真结局",
+      "hiddenTitle": "第六章 · 真结局",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "makoto",
+        "rin",
+        "rina",
+        "yumi",
+        "shizuku",
+        "ai",
+        "true"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。采用 2015 年 PC 原版。每次解锁新角色后从 Start 重开。里奈和雫解锁前，标记的追加项可跳过。优美、蓝均属可选短篇，全年龄版章节有删改。"
+    }
+  ]
+}
