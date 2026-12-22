@@ -1136,5 +1136,22 @@
       "source": "https://bgm.tv/subject/22176",
       "checkedAt": "2026-12-22"
     }
+  },
+  "renai-royale": {
+    "subjectId": 308573,
+    "title": "恋愛×ロワイアル",
+    "score": 6.5,
+    "votes": 1163,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/308573",
+    "comment": "转学生突然当众告白，原本按兵不动的几位同学也跟着出招。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "ASa Project",
+      "year": "2020",
+      "source": "https://bgm.tv/subject/308573",
+      "checkedAt": "2026-12-22"
+    }
   }
 }

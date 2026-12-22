@@ -1171,5 +1171,24 @@
       "checkedAt": "2026-12-22",
       "position": "83% 50%"
     }
+  },
+  "renai-royale": {
+    "src": "/images/covers/renai-royale.webp",
+    "width": 600,
+    "height": 900,
+    "source": "https://store.steampowered.com/app/2122430/",
+    "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2122430/library_600x900_2x.jpg",
+    "checkedAt": "2026-12-22",
+    "subjectId": 308573,
+    "subjectTitle": "恋愛×ロワイアル",
+    "disc": {
+      "src": "/images/discs/renai-royale.webp",
+      "width": 3840,
+      "height": 1240,
+      "source": "https://store.steampowered.com/app/2122430/",
+      "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2122430/library_hero_2x.jpg",
+      "checkedAt": "2026-12-22",
+      "position": "34% 50%"
+    }
   }
 }

@@ -1,0 +1,1159 @@
+{
+  "schemaVersion": "0.1",
+  "id": "renai-royale-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "renai-royale",
+    "title": "恋爱×争夺战",
+    "aliases": [
+      "恋愛×ロワイアル",
+      "Renai X Royale",
+      "Love’s a Battle"
+    ]
+  },
+  "release": {
+    "id": "renai-royale-pc",
+    "label": "2020 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "日文原版开头三问按同一套选法进入分歧。汐音与短结局在请求苍帮忙后分开，建议提前存档。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/asa-pro/renairoyale.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/renai-x-royale-loves-a-battle-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "mari",
+      "safeLabel": "花丸茉莉",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "shione",
+      "safeLabel": "汐音",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "bad",
+      "safeLabel": "短结局",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "renna",
+      "safeLabel": "莲菜",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "yuna",
+      "safeLabel": "由奈",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "nonoka",
+      "safeLabel": "乃乃香",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "ikuyo",
+      "safeLabel": "育代",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "chiya",
+      "safeLabel": "千弥",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "yoshinori",
+      "safeLabel": "良德",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "选项 01",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "打个招呼",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "花丸茉莉 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "shione",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "汐音 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "bad",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "短结局 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "renna",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "莲菜 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "yuna",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "由奈 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "nonoka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "乃乃香 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "ikuyo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "育代 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "chiya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "千弥 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "yoshinori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "良德 / 选项 01 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "这只是个假设",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "花丸茉莉 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "shione",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "汐音 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "bad",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "短结局 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "renna",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "莲菜 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "yuna",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "由奈 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "nonoka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "乃乃香 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "ikuyo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "育代 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "chiya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "千弥 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "yoshinori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "良德 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "茉莉（まり）",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "花丸茉莉 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "shione",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "汐音 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "bad",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "短结局 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "renna",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "莲菜 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "yuna",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "由奈 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "nonoka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "乃乃香 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "ikuyo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "育代 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "chiya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "千弥 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "yoshinori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "良德 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "交给紫苑",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "去找莲菜",
+          "next": {
+            "kind": "choice",
+            "id": "step-08"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "花丸茉莉 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "shione",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "汐音 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "bad",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "短结局 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "renna",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "莲菜 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "yuna",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "由奈 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "nonoka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "乃乃香 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "ikuyo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "育代 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "chiya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "千弥 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "yoshinori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "良德 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "不拜托",
+          "next": {
+            "kind": "choice",
+            "id": "step-06"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "请苍帮忙",
+          "next": {
+            "kind": "choice",
+            "id": "step-07"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "花丸茉莉 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "shione",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "汐音 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "bad",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "短结局 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "还是不拜托",
+          "next": {
+            "kind": "ending",
+            "id": "mari-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "花丸茉莉 / 选项 06 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-07",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "没办法，让苍也体验一下",
+          "next": {
+            "kind": "ending",
+            "id": "shione-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "是我一个人的，不行不行",
+          "next": {
+            "kind": "ending",
+            "id": "bad-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shione",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "汐音 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "bad",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "短结局 / 选项 06 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-08",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "我喜欢努力的你",
+          "next": {
+            "kind": "ending",
+            "id": "renna-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "继续做可爱的学妹",
+          "next": {
+            "kind": "choice",
+            "id": "step-09"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "renna",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "莲菜 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "yuna",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "由奈 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "nonoka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "乃乃香 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "ikuyo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "育代 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "chiya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "千弥 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "yoshinori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "良德 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-09",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "把一切献给由奈",
+          "next": {
+            "kind": "ending",
+            "id": "yuna-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "……是吗",
+          "next": {
+            "kind": "choice",
+            "id": "step-10"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "yuna",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "由奈 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "nonoka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "乃乃香 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "ikuyo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "育代 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "chiya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "千弥 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "yoshinori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "良德 / 选项 06 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "locator": "选项 07",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "妹妹也挺好",
+          "next": {
+            "kind": "ending",
+            "id": "nonoka-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "不行，道德上说不过去",
+          "next": {
+            "kind": "choice",
+            "id": "step-11"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nonoka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "乃乃香 / 选项 07 · 第 7 步"
+        },
+        {
+          "routeId": "ikuyo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "育代 / 选项 07 · 第 7 步"
+        },
+        {
+          "routeId": "chiya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "千弥 / 选项 07 · 第 7 步"
+        },
+        {
+          "routeId": "yoshinori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "良德 / 选项 07 · 第 7 步"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "locator": "选项 08",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "依靠班长",
+          "next": {
+            "kind": "ending",
+            "id": "ikuyo-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "等良德他们",
+          "next": {
+            "kind": "choice",
+            "id": "step-12"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "ikuyo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "育代 / 选项 08 · 第 8 步"
+        },
+        {
+          "routeId": "chiya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "千弥 / 选项 08 · 第 8 步"
+        },
+        {
+          "routeId": "yoshinori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "良德 / 选项 08 · 第 8 步"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "locator": "选项 09",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "和千弥玩",
+          "next": {
+            "kind": "ending",
+            "id": "chiya-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "我想选的是良德",
+          "next": {
+            "kind": "ending",
+            "id": "yoshinori-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chiya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "千弥 / 选项 09 · 第 9 步"
+        },
+        {
+          "routeId": "yoshinori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "良德 / 选项 09 · 第 9 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "mari-end",
+      "safeLabel": "花丸茉莉",
+      "hiddenTitle": "花丸茉莉",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "shione-end",
+      "safeLabel": "汐音",
+      "hiddenTitle": "汐音",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "bad-end",
+      "safeLabel": "短结局",
+      "hiddenTitle": "短结局",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "renna-end",
+      "safeLabel": "莲菜",
+      "hiddenTitle": "莲菜",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "yuna-end",
+      "safeLabel": "由奈",
+      "hiddenTitle": "由奈",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "nonoka-end",
+      "safeLabel": "乃乃香",
+      "hiddenTitle": "乃乃香",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "ikuyo-end",
+      "safeLabel": "育代",
+      "hiddenTitle": "育代",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "chiya-end",
+      "safeLabel": "千弥",
+      "hiddenTitle": "千弥",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "yoshinori-end",
+      "safeLabel": "良德",
+      "hiddenTitle": "良德",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "mari",
+        "shione",
+        "bad",
+        "renna",
+        "yuna",
+        "nonoka",
+        "ikuyo",
+        "chiya",
+        "yoshinori"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。日文原版开头三问按同一套选法进入分歧。汐音与短结局在请求苍帮忙后分开，建议提前存档。"
+    }
+  ]
+}
