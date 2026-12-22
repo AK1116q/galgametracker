@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "0.1",
+  "id": "sousaku-kanojo-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "sousaku-kanojo",
+    "title": "创作彼女的恋爱方程式",
+    "aliases": [
+      "創作彼女の恋愛公式",
+      "Sousaku Kanojo",
+      "创作少女的恋爱公式"
+    ]
+  },
+  "release": {
+    "id": "sousaku-kanojo-pc",
+    "label": "2021 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "第 8 话先存档。完成三条电话路线后回到这个位置，选择奔向逢樱。追加补丁的后日谈不在本篇范围。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/ainolinks/soukano.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/sousaku-kanojo-no-renai-koushiki-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "kiriha",
+      "safeLabel": "月见坂桐叶",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "yumemi",
+      "safeLabel": "凪间梦未",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "erena",
+      "safeLabel": "雪妃艾蕾娜",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "aisa",
+      "safeLabel": "彩濑逢樱",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": [
+        "kiriha-end",
+        "yumemi-end",
+        "erena-end"
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "第 8 话",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "目送逢樱",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "跑向逢樱",
+          "next": {
+            "kind": "ending",
+            "id": "aisa-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kiriha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "月见坂桐叶 / 第 8 话 · 第 1 步"
+        },
+        {
+          "routeId": "yumemi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "凪间梦未 / 第 8 话 · 第 1 步"
+        },
+        {
+          "routeId": "erena",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "雪妃艾蕾娜 / 第 8 话 · 第 1 步"
+        },
+        {
+          "routeId": "aisa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "彩濑逢樱 / 第 8 话 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "第 9 话",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "打电话给桐叶",
+          "next": {
+            "kind": "ending",
+            "id": "kiriha-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "打电话给梦未",
+          "next": {
+            "kind": "ending",
+            "id": "yumemi-end"
+          }
+        },
+        {
+          "id": "item-3",
+          "text": "打电话给艾蕾娜",
+          "next": {
+            "kind": "ending",
+            "id": "erena-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kiriha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "月见坂桐叶 / 第 9 话 · 第 2 步"
+        },
+        {
+          "routeId": "yumemi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "凪间梦未 / 第 9 话 · 第 2 步"
+        },
+        {
+          "routeId": "erena",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-3"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "雪妃艾蕾娜 / 第 9 话 · 第 2 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "kiriha-end",
+      "safeLabel": "月见坂桐叶",
+      "hiddenTitle": "月见坂桐叶",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "yumemi-end",
+      "safeLabel": "凪间梦未",
+      "hiddenTitle": "凪间梦未",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "erena-end",
+      "safeLabel": "雪妃艾蕾娜",
+      "hiddenTitle": "雪妃艾蕾娜",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "aisa-end",
+      "safeLabel": "彩濑逢樱",
+      "hiddenTitle": "彩濑逢樱",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "kiriha",
+        "yumemi",
+        "erena",
+        "aisa"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。第 8 话先存档。完成三条电话路线后回到这个位置，选择奔向逢樱。追加补丁的后日谈不在本篇范围。"
+    }
+  ]
+}
