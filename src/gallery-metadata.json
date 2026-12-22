@@ -1068,5 +1068,22 @@
       "source": "https://bgm.tv/subject/304375",
       "checkedAt": "2026-12-22"
     }
+  },
+  "irotoridori": {
+    "subjectId": 14435,
+    "title": "いろとりどりのセカイ",
+    "score": 7.4,
+    "votes": 2559,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/14435",
+    "comment": "港镇宿舍里的一座旧挂钟，让少年的日常与另一个世界相连。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "FAVORITE",
+      "year": "2011",
+      "source": "https://bgm.tv/subject/14435",
+      "checkedAt": "2026-12-22"
+    }
   }
 }

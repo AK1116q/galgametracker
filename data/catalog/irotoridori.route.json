@@ -1,0 +1,645 @@
+{
+  "schemaVersion": "0.1",
+  "id": "irotoridori-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "irotoridori",
+    "title": "五彩斑斓的世界",
+    "aliases": [
+      "いろとりどりのセカイ",
+      "Irotoridori no Sekai",
+      "色鸟鸟"
+    ]
+  },
+  "release": {
+    "id": "irotoridori-pc",
+    "label": "2011 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "每组只有第一次点选增加好感。这里按原版的共用存档顺序列出整组操作，其他好感分配也可达成。四条个人线完成后重开进入真红线。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/favorite/iroseka.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/irotoridori-no-sekai-the-colorful-world-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "kana",
+      "safeLabel": "观波加奈",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "mio",
+      "safeLabel": "如月澪",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "kyou",
+      "safeLabel": "敷岛镜",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "tsukasa",
+      "safeLabel": "东峰司",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "shinku",
+      "safeLabel": "二阶堂真红",
+      "entryChoiceId": "step-11",
+      "requiredEndingIds": [
+        "kana-end",
+        "mio-end",
+        "kyou-end",
+        "tsukasa-end"
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "New Game",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "依次查看夏目铃、新人、打不开的房间。",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kana",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "观波加奈 / New Game · 第 1 步"
+        },
+        {
+          "routeId": "mio",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "如月澪 / New Game · 第 1 步"
+        },
+        {
+          "routeId": "kyou",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "敷岛镜 / New Game · 第 1 步"
+        },
+        {
+          "routeId": "tsukasa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东峰司 / New Game · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "第五话起 · 第一组",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "先选加奈，再依次选澪、司、步。",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kana",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "观波加奈 / 第五话起 · 第一组 · 第 2 步"
+        },
+        {
+          "routeId": "mio",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "如月澪 / 第五话起 · 第一组 · 第 2 步"
+        },
+        {
+          "routeId": "kyou",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "敷岛镜 / 第五话起 · 第一组 · 第 2 步"
+        },
+        {
+          "routeId": "tsukasa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东峰司 / 第五话起 · 第一组 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "第二组",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "先选敷岛镜，再选观波加奈、如月澪。",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kana",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "观波加奈 / 第二组 · 第 3 步"
+        },
+        {
+          "routeId": "mio",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "如月澪 / 第二组 · 第 3 步"
+        },
+        {
+          "routeId": "kyou",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "敷岛镜 / 第二组 · 第 3 步"
+        },
+        {
+          "routeId": "tsukasa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东峰司 / 第二组 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "第三组",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "先选司，再选步、加奈。",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "先选澪，再选镜、加奈。",
+          "next": {
+            "kind": "choice",
+            "id": "step-07"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kana",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "观波加奈 / 第三组 · 第 4 步"
+        },
+        {
+          "routeId": "mio",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "如月澪 / 第三组 · 第 4 步"
+        },
+        {
+          "routeId": "kyou",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "敷岛镜 / 第三组 · 第 4 步"
+        },
+        {
+          "routeId": "tsukasa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东峰司 / 第三组 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "第四组首选",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "加奈",
+          "next": {
+            "kind": "choice",
+            "id": "step-06"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "镜",
+          "next": {
+            "kind": "choice",
+            "id": "step-09"
+          }
+        },
+        {
+          "id": "item-3",
+          "text": "司（つかさ）",
+          "next": {
+            "kind": "choice",
+            "id": "step-10"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kana",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "观波加奈 / 第四组首选 · 第 5 步"
+        },
+        {
+          "routeId": "kyou",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "敷岛镜 / 第四组首选 · 第 5 步"
+        },
+        {
+          "routeId": "tsukasa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-3"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东峰司 / 第四组首选 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "locator": "继续",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "再点镜、司，读完加奈线。",
+          "next": {
+            "kind": "ending",
+            "id": "kana-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kana",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "观波加奈 / 继续 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-07",
+      "locator": "第四组首选",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "镜",
+          "next": {
+            "kind": "choice",
+            "id": "step-08"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mio",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "如月澪 / 第四组首选 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-08",
+      "locator": "继续",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "再点加奈、司，读完澪线。",
+          "next": {
+            "kind": "ending",
+            "id": "mio-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mio",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "如月澪 / 继续 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-09",
+      "locator": "继续",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "再点司、加奈，读完镜线。",
+          "next": {
+            "kind": "ending",
+            "id": "kyou-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kyou",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "敷岛镜 / 继续 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "locator": "继续",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "再点镜、加奈，读完司线。",
+          "next": {
+            "kind": "ending",
+            "id": "tsukasa-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "tsukasa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东峰司 / 继续 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "locator": "标题画面",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "确认四线通关后标题画面发生变化，点 New Game 自动进入真红线。",
+          "next": {
+            "kind": "ending",
+            "id": "shinku-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "shinku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "二阶堂真红 / 标题画面 · 第 1 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "kana-end",
+      "safeLabel": "观波加奈",
+      "hiddenTitle": "观波加奈",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "mio-end",
+      "safeLabel": "如月澪",
+      "hiddenTitle": "如月澪",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "kyou-end",
+      "safeLabel": "敷岛镜",
+      "hiddenTitle": "敷岛镜",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "tsukasa-end",
+      "safeLabel": "东峰司",
+      "hiddenTitle": "东峰司",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "shinku-end",
+      "safeLabel": "二阶堂真红",
+      "hiddenTitle": "二阶堂真红",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "kana",
+        "mio",
+        "kyou",
+        "tsukasa",
+        "shinku"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。每组只有第一次点选增加好感。这里按原版的共用存档顺序列出整组操作，其他好感分配也可达成。四条个人线完成后重开进入真红线。"
+    }
+  ]
+}
