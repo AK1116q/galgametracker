@@ -24,7 +24,3 @@ export function loadPack(meta: PackMeta): Promise<Pack> {
   if (!loader) throw new Error(`找不到攻略数据：${meta.file}`);
   return loader();
 }
-
-export function loadAllPacks(): Promise<Pack[]> {
-  return Promise.all(PACK_INDEX.map((meta) => loadPack(meta)));
-}

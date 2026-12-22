@@ -23,7 +23,7 @@ test("a new visitor can browse the catalog without fetching route packs", async 
   await entry.click();
   await page.getByRole("button", { name: "Coda · 最终章" }).click();
   await expect(page.locator(".target-picker button")).toHaveCount(4);
-  expect(requests.length).toBeGreaterThan(0);
+  expect(requests).toHaveLength(10);
   expect(new Set(requests).size).toBe(requests.length);
 });
 
@@ -150,7 +150,7 @@ test("long mobile jumps land on the bookmarked step with motion enabled", async 
 test("a failed first guide download clears the loading message and leaves a way back", async ({
   page,
 }) => {
-  await page.route("**/assets/atri.route-*.js", (route) => route.abort());
+  await page.route("**/assets/setsuna-cc.route-*.js", (route) => route.abort());
   await page.goto("/");
   await page.locator(".disc-stage").press("Enter");
   await expect(page.locator(".notice")).toContainText("攻略数据加载失败");

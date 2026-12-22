@@ -15,6 +15,17 @@ export const packKey = (pack) => `${pack.id}@${pack.revision}`;
 export const sessionPackKey = (session) =>
   `${session.packId}@${session.revision}`;
 
+// Resolve references before validation. Include embedded packs so a local
+// copy of a built-in revision still undergoes the content conflict check.
+export function referencedPackKeys(data) {
+  const keys = new Set();
+  for (const pack of data.packs ?? []) keys.add(packKey(pack));
+  for (const session of data.sessions ?? []) keys.add(sessionPackKey(session));
+  for (const field of ["completed", "favorites", "visits", "bookmarks"])
+    for (const item of data[field] ?? []) keys.add(item.packKey);
+  return keys;
+}
+
 export function validateBackup(data, builtins = []) {
   if (
     !data ||

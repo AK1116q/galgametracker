@@ -62,10 +62,12 @@ import {
   packKey,
   sessionPackKey,
   validateBackup,
+  referencedPackKeys,
   mergeBackup,
 } from "../core/backup.mjs";
 import { guidePath } from "../core/guide.mjs";
-import { PACK_INDEX, loadAllPacks } from "./packs";
+import { PACK_INDEX } from "./packs";
+import { PACK_ERROR, useBuiltinPacks } from "./useBuiltinPacks";
 import type { Pack, Session, Library, SavedRoute } from "./types";
 
 const SavePlans = lazy(() => import("./SavePlans"));
@@ -178,35 +180,9 @@ function readRaw(): string | null | undefined {
     return undefined;
   }
 }
-function readInitial(builtins: Pack[]): {
-  library: Library;
-  problem: string;
-  raw: string | null | undefined;
-} {
-  const raw = readRaw();
-  if (raw === null) return { library: emptyLibrary(), problem: "", raw };
-  if (raw === undefined)
-    return {
-      library: emptyLibrary(),
-      problem:
-        "本地记录暂时无法读取。原数据已保留，请先下载原始备份，避免覆盖。",
-      raw,
-    };
-  try {
-    return {
-      library: validateBackup(JSON.parse(raw), builtins),
-      problem: "",
-      raw,
-    };
-  } catch {
-    return {
-      library: emptyLibrary(),
-      problem:
-        "本地记录暂时无法读取。原数据已保留，请先下载原始备份，避免覆盖。",
-      raw,
-    };
-  }
-}
+const STORAGE_ERROR =
+  "本地记录暂时无法读取。原数据已保留，请先下载原始备份，避免覆盖。";
+
 function Notice({
   children,
   kind = "",
@@ -282,19 +258,23 @@ export default function App() {
     () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   useInteractionMotion();
-  const [builtins, setBuiltins] = useState<Pack[]>([]);
-  const builtinsRef = useRef<Pack[]>([]);
-  const builtinsPromiseRef = useRef<Promise<Pack[]> | null>(null);
   // Only a successfully read or saved library is safe to export.
   const [snapshot, setSnapshot] = useState<Library | null>(null);
   const library = useMemo<Library>(() => snapshot ?? emptyLibrary(), [snapshot]);
-  const [problem, setProblem] = useState("");
-  const [initialRaw] = useState(readRaw);
+  const [storageProblem, setStorageProblem] = useState("");
+  const [restoring, setRestoring] = useState(true);
+  const storageRead = useRef(0);
   const libraryRef = useRef<Library>(emptyLibrary());
   const problemRef = useRef("");
-  const storedRaw = useRef(initialRaw);
+  const storedRaw = useRef<string | null | undefined>(undefined);
   const [navigation, setNavigation] = useState<Navigation>(readNavigation);
   const { view, gameId, activeId } = navigation;
+  const fullCatalog = view === "settings" || view === "records";
+  const { builtins, builtinsRef, ensureBuiltins, ready, failed } =
+    useBuiltinPacks(view === "game" ? gameId : "", fullCatalog);
+  const problem = storageProblem || (failed ? PACK_ERROR : "");
+  const canExport =
+    !!snapshot && !restoring && builtins.length === PACK_INDEX.length;
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [previewId, setPreviewId] = useState("");
   const [shelfSelection, setShelfSelection] = useState(
@@ -354,9 +334,10 @@ export default function App() {
     for (const p of library.packs) if (!p.synthetic) n += p.routes.length;
     return n;
   }, [library.packs]);
+  const gameReady = ready && (!!snapshot || !!storageProblem);
   const selectedPacks = useMemo(
-    () => packs.filter((p) => p.game.id === gameId),
-    [packs, gameId],
+    () => (gameReady ? packs.filter((p) => p.game.id === gameId) : []),
+    [packs, gameId, gameReady],
   );
   const knownMeta = useMemo(
     () =>
@@ -374,37 +355,42 @@ export default function App() {
   const recentPack =
     recent && packs.find((p) => packKey(p) === sessionPackKey(recent));
 
-  const acceptStorage = useCallback((result: ReturnType<typeof readInitial>) => {
-    storedRaw.current = result.raw;
-    problemRef.current = result.problem;
-    setProblem(result.problem);
-    // Keep the last valid in-memory copy available for export after corruption.
-    if (!result.problem) {
-      libraryRef.current = result.library;
-      setSnapshot(result.library);
+  const restoreStorage = useCallback(async () => {
+    const read = ++storageRead.current;
+    const raw = readRaw();
+    function finish(error: string, restored?: Library) {
+      // Ignore a slow read after a more recent update or clear in another tab.
+      if (read !== storageRead.current) return;
+      storedRaw.current = raw;
+      problemRef.current = error;
+      setStorageProblem(error);
+      setRestoring(false);
+      // Keep the last valid snapshot for emergency export on a failed read.
+      if (restored) {
+        libraryRef.current = restored;
+        setSnapshot(restored);
+      }
     }
-  }, []);
 
-  // The shelf and catalog use only PACK_INDEX. Navigation, imports and
-  // cross-tab updates share one load and read the latest storage on completion.
-  const ensureBuiltins = useCallback(() => {
-    return (builtinsPromiseRef.current ??= loadAllPacks()
-      .catch(() => [])
-      .then((loaded) => {
-        if (loaded.length) {
-          builtinsRef.current = loaded;
-          setBuiltins(loaded);
-          acceptStorage(readInitial(loaded));
-        } else {
-          setProblem("攻略数据加载失败，请刷新重试。");
-        }
-        return loaded;
-      }));
-  }, [acceptStorage]);
-
-  useEffect(() => {
-    if (view !== "library" || initialRaw !== null) void ensureBuiltins();
-  }, [view, initialRaw, ensureBuiltins]);
+    if (raw === undefined) return finish(STORAGE_ERROR);
+    try {
+      const data = raw === null ? emptyLibrary() : JSON.parse(raw);
+      const keys = referencedPackKeys(data);
+      for (const pack of builtinsRef.current) keys.delete(packKey(pack));
+      const missing = PACK_INDEX.filter((meta) => keys.has(packKey(meta)));
+      if (missing.length) {
+        // No write may use the previous snapshot while validation is pending.
+        storedRaw.current = undefined;
+        setRestoring(true);
+        const loaded = await ensureBuiltins(missing).catch(() => null);
+        if (!loaded) return finish(PACK_ERROR);
+        if (read !== storageRead.current) return;
+      }
+      finish("", validateBackup(data, builtinsRef.current));
+    } catch {
+      finish(STORAGE_ERROR);
+    }
+  }, [builtinsRef, ensureBuiltins]);
 
   useEffect(() => {
     if (!toast) return;
@@ -413,15 +399,15 @@ export default function App() {
   }, [toast]);
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === STORAGE_KEY || event.key === null) {
-        if (builtinsRef.current.length)
-          acceptStorage(readInitial(builtinsRef.current));
-        else if (event.newValue !== null) void ensureBuiltins();
-      }
+      if (event.key === STORAGE_KEY || event.key === null) void restoreStorage();
     };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, [acceptStorage, ensureBuiltins]);
+    void restoreStorage();
+    return () => {
+      storageRead.current++;
+      window.removeEventListener("storage", onStorage);
+    };
+  }, [restoreStorage]);
   useEffect(() => {
     const pack = PACK_INDEX.find(
       (m) =>
@@ -552,10 +538,6 @@ export default function App() {
       setToast("请先处理本地数据读取问题。");
       return false;
     }
-    if (!builtinsRef.current.length) {
-      setToast("攻略数据仍在加载，请稍候再试。");
-      return false;
-    }
     // Storage notifications update the ref before React commits the next render.
     // An event from the old UI must not write a draft made from its stale snapshot.
     if (base !== libraryRef.current) {
@@ -565,7 +547,7 @@ export default function App() {
     try {
       // A background tab may not have received its storage notification yet.
       if (localStorage.getItem(STORAGE_KEY) !== storedRaw.current) {
-        acceptStorage(readInitial(builtinsRef.current));
+        void restoreStorage();
         setToast("记录已在其他页面更新，本次操作未保存。请确认后重试。");
         return false;
       }
@@ -610,7 +592,6 @@ export default function App() {
     navigate("play", { activeId: session.id });
   }
   function openGame(id: string) {
-    void ensureBuiltins();
     navigate("game", { gameId: id });
   }
   function rememberRoute(chapter: string, target: string) {
@@ -719,9 +700,9 @@ export default function App() {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    const builtinsReady = await ensureBuiltins();
-    if (!builtinsReady.length) {
-      setToast("攻略数据加载失败，请刷新重试。");
+    const builtinsReady = await ensureBuiltins(PACK_INDEX).catch(() => null);
+    if (!builtinsReady) {
+      setToast(PACK_ERROR);
       return;
     }
     try {
@@ -752,6 +733,7 @@ export default function App() {
     }
   }
   function backup() {
+    if (!canExport) return;
     download(
       `偷吃猫娘达咩哟的galgame攻略收集站-${new Date().toISOString().slice(0, 10)}.json`,
       {
@@ -816,7 +798,7 @@ export default function App() {
               </p>
               <button
                 className="text-button"
-                disabled={!snapshot}
+                disabled={!canExport}
                 onClick={backup}
               >
                 备份我的记录
@@ -1063,7 +1045,7 @@ export default function App() {
                 key={gameId}
                 game={knownMeta.game}
                 packs={selectedPacks}
-                loading={!problem && !builtins.length}
+                loading={!problem && !gameReady}
                 chapter={navigation.chapter}
                 target={navigation.target}
                 select={rememberRoute}
@@ -1126,7 +1108,7 @@ export default function App() {
                 </div>
                 <button
                   className="button secondary"
-                  disabled={!snapshot}
+                  disabled={!canExport}
                   onClick={backup}
                 >
                   <DownloadSimple size={17} />
@@ -1250,7 +1232,7 @@ export default function App() {
                     </button>
                     <button
                       className="button primary"
-                      disabled={!snapshot}
+                      disabled={!canExport}
                       onClick={backup}
                     >
                       <DownloadSimple size={17} />

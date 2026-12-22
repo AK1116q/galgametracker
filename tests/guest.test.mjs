@@ -6,6 +6,7 @@ import {
   validateBackup,
   mergeBackup,
   packKey,
+  referencedPackKeys,
 } from "../core/backup.mjs";
 
 test("legacy backups remain readable and saved routes survive export/merge", () => {
@@ -58,4 +59,27 @@ test("reading bookmarks merge by recency, reject invalid nodes and never create 
       [pack],
     ),
   );
+});
+
+test("local references retain exact revisions across all saved collections", () => {
+  const keys = referencedPackKeys({
+    packs: [{ id: "local", revision: 3 }],
+    sessions: [{ packId: "game", revision: 2 }],
+    completed: [{ packKey: "game@1" }],
+    favorites: [{ packKey: "favorite@2" }],
+    visits: [{ packKey: "visit@1" }, { packKey: "game@2" }],
+    bookmarks: [{ packKey: "bookmark@1" }],
+  });
+  assert.deepEqual(
+    keys,
+    new Set([
+      "local@3",
+      "game@2",
+      "game@1",
+      "favorite@2",
+      "visit@1",
+      "bookmark@1",
+    ]),
+  );
+  assert.equal(referencedPackKeys(emptyLibrary()).size, 0);
 });
