@@ -1,0 +1,910 @@
+{
+  "schemaVersion": "0.1",
+  "id": "konosora-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "konosora",
+    "title": "在这苍穹展翅",
+    "aliases": [
+      "この大空に、翼をひろげて",
+      "If My Heart Had Wings",
+      "在这片天空下展开一双翅膀"
+    ]
+  },
+  "release": {
+    "id": "konosora-pc",
+    "label": "2012 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "小鸟通关后才出现表白选项，可进入天音线。依瑠需要先完成亚纱。天音和坏结局的走法在两份资料中不同，本页采用日文 PC 版路径。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/pulltop/konosora.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/if-my-heart-had-wings-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "kotori",
+      "safeLabel": "羽羽音小鸟",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "ageha",
+      "safeLabel": "姬城扬羽",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "asa",
+      "safeLabel": "风户亚纱",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "yoru",
+      "safeLabel": "风户依瑠",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": [
+        "asa-end"
+      ]
+    },
+    {
+      "id": "amane",
+      "safeLabel": "望月天音",
+      "entryChoiceId": "step-13",
+      "requiredEndingIds": [
+        "kotori-end"
+      ]
+    },
+    {
+      "id": "bad",
+      "safeLabel": "坏结局",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "选项 01",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "和小鸟先走",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "等扬羽",
+          "next": {
+            "kind": "choice",
+            "id": "step-06"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kotori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "羽羽音小鸟 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "ageha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "姬城扬羽 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "asa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "风户亚纱 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "yoru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "风户依瑠 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "bad",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "坏结局 / 选项 01 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "小鸟通关后",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "不是这样的",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kotori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "羽羽音小鸟 / 小鸟通关后 · 第 2 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-03"
+      }
+    },
+    {
+      "id": "step-03",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "小鸟",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kotori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "羽羽音小鸟 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "小鸟",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kotori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "羽羽音小鸟 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "和小鸟一起回家",
+          "next": {
+            "kind": "ending",
+            "id": "kotori-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kotori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "羽羽音小鸟 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "locator": "小鸟通关后",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "不是这样的",
+          "next": {
+            "kind": "choice",
+            "id": "step-07"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "ageha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "姬城扬羽 / 小鸟通关后 · 第 2 步"
+        },
+        {
+          "routeId": "asa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "风户亚纱 / 小鸟通关后 · 第 2 步"
+        },
+        {
+          "routeId": "yoru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "风户依瑠 / 小鸟通关后 · 第 2 步"
+        },
+        {
+          "routeId": "bad",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "坏结局 / 小鸟通关后 · 第 2 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-07"
+      }
+    },
+    {
+      "id": "step-07",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "扬羽",
+          "next": {
+            "kind": "choice",
+            "id": "step-08"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "谁都不是",
+          "next": {
+            "kind": "choice",
+            "id": "step-10"
+          }
+        },
+        {
+          "id": "item-3",
+          "text": "小鸟",
+          "next": {
+            "kind": "choice",
+            "id": "step-18"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "ageha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "姬城扬羽 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "asa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "风户亚纱 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "yoru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "风户依瑠 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "bad",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-3"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "坏结局 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-08",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "扬羽",
+          "next": {
+            "kind": "choice",
+            "id": "step-09"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "ageha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "姬城扬羽 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-09",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "和扬羽一起去",
+          "next": {
+            "kind": "ending",
+            "id": "ageha-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "ageha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "姬城扬羽 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "我",
+          "next": {
+            "kind": "choice",
+            "id": "step-11"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "asa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "风户亚纱 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "yoru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "风户依瑠 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "去亚纱那里",
+          "next": {
+            "kind": "choice",
+            "id": "step-12"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "asa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "风户亚纱 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "yoru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "风户依瑠 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "选择亚纱",
+          "next": {
+            "kind": "ending",
+            "id": "asa-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "两个都不选",
+          "next": {
+            "kind": "ending",
+            "id": "yoru-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "asa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "风户亚纱 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "yoru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "风户依瑠 / 选项 06 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "locator": "重开",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "确认小鸟线已通关，从头开始。",
+          "next": {
+            "kind": "choice",
+            "id": "step-14"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "amane",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "望月天音 / 重开 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "等扬羽",
+          "next": {
+            "kind": "choice",
+            "id": "step-15"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "amane",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "望月天音 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "locator": "小鸟通关后",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "喜欢",
+          "next": {
+            "kind": "choice",
+            "id": "step-16"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "amane",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "望月天音 / 小鸟通关后 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "天音学姐",
+          "next": {
+            "kind": "choice",
+            "id": "step-17"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "amane",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "望月天音 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "天音学姐",
+          "next": {
+            "kind": "ending",
+            "id": "amane-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "amane",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "望月天音 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "我",
+          "next": {
+            "kind": "choice",
+            "id": "step-19"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "bad",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "坏结局 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "和扬羽一起去",
+          "next": {
+            "kind": "ending",
+            "id": "bad-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "bad",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "坏结局 / 选项 05 · 第 5 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "kotori-end",
+      "safeLabel": "羽羽音小鸟",
+      "hiddenTitle": "羽羽音小鸟",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "ageha-end",
+      "safeLabel": "姬城扬羽",
+      "hiddenTitle": "姬城扬羽",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "asa-end",
+      "safeLabel": "风户亚纱",
+      "hiddenTitle": "风户亚纱",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "yoru-end",
+      "safeLabel": "风户依瑠",
+      "hiddenTitle": "风户依瑠",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "amane-end",
+      "safeLabel": "望月天音",
+      "hiddenTitle": "望月天音",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "bad-end",
+      "safeLabel": "坏结局",
+      "hiddenTitle": "坏结局",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "kotori",
+        "ageha",
+        "asa",
+        "yoru",
+        "amane",
+        "bad"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。小鸟通关后才出现表白选项，可进入天音线。依瑠需要先完成亚纱。天音和坏结局的走法在两份资料中不同，本页采用日文 PC 版路径。"
+    }
+  ]
+}
