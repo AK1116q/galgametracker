@@ -1051,5 +1051,22 @@
       "source": "https://bgm.tv/subject/290343",
       "checkedAt": "2026-12-22"
     }
+  },
+  "kakenuke": {
+    "subjectId": 304375,
+    "title": "かけぬけ★青春スパーキング",
+    "score": 6,
+    "votes": 1020,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/304375",
+    "comment": "把课余时间全花在打工上的少年，同时收到了两家社团的邀请。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "SAGA PLANETS",
+      "year": "2020",
+      "source": "https://bgm.tv/subject/304375",
+      "checkedAt": "2026-12-22"
+    }
   }
 }

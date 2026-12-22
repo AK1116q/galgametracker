@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "0.1",
+  "id": "kakenuke-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "kakenuke",
+    "title": "绽放★青春全力向前冲！",
+    "aliases": [
+      "かけぬけ★青春スパーキング",
+      "Kakenuke★Seishun Sparking!",
+      "Kakenuke★Forward to Our Sparking Youth!"
+    ]
+  },
+  "release": {
+    "id": "kakenuke-pc",
+    "label": "2020 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "序章与共通篇没有分歧。律需要任意一条主线，橘花需要四条主线。日文攻略对门槛标有疑问，具体人数按 NookGaming 的说明。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/sagaplanets/kakenuke.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/kakenuke%e2%98%85seishun-sparking-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "hibiki",
+      "safeLabel": "小日向响",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "riri",
+      "safeLabel": "鹿岛理理",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "shiori",
+      "safeLabel": "柊栞里",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "nagiko",
+      "safeLabel": "海堂凪子",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "ritsu",
+      "safeLabel": "远野律",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": [
+        "any-main-end"
+      ]
+    },
+    {
+      "id": "kikka",
+      "safeLabel": "圣橘花",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": [
+        "hibiki-end",
+        "riri-end",
+        "shiori-end",
+        "nagiko-end"
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "序章",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "从 PROLOGUE 读到人物选择画面，已读时可从 START 返回。",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "hibiki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "小日向响 / 序章 · 第 1 步"
+        },
+        {
+          "routeId": "riri",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鹿岛理理 / 序章 · 第 1 步"
+        },
+        {
+          "routeId": "shiori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "柊栞里 / 序章 · 第 1 步"
+        },
+        {
+          "routeId": "nagiko",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "海堂凪子 / 序章 · 第 1 步"
+        },
+        {
+          "routeId": "ritsu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "远野律 / 序章 · 第 1 步"
+        },
+        {
+          "routeId": "kikka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "圣橘花 / 序章 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "人物选择",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "小日向响（HIBIKI）",
+          "next": {
+            "kind": "ending",
+            "id": "hibiki-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "鹿岛理理（RIRI）",
+          "next": {
+            "kind": "ending",
+            "id": "riri-end"
+          }
+        },
+        {
+          "id": "item-3",
+          "text": "柊栞里（SHIORI）",
+          "next": {
+            "kind": "ending",
+            "id": "shiori-end"
+          }
+        },
+        {
+          "id": "item-4",
+          "text": "海堂凪子（NAGIKO）",
+          "next": {
+            "kind": "ending",
+            "id": "nagiko-end"
+          }
+        },
+        {
+          "id": "item-5",
+          "text": "远野律（RITSU）",
+          "next": {
+            "kind": "ending",
+            "id": "ritsu-end"
+          }
+        },
+        {
+          "id": "item-6",
+          "text": "圣橘花（KIKKA）",
+          "next": {
+            "kind": "ending",
+            "id": "kikka-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "hibiki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "小日向响 / 人物选择 · 第 2 步"
+        },
+        {
+          "routeId": "riri",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "鹿岛理理 / 人物选择 · 第 2 步"
+        },
+        {
+          "routeId": "shiori",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-3"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "柊栞里 / 人物选择 · 第 2 步"
+        },
+        {
+          "routeId": "nagiko",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-4"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "海堂凪子 / 人物选择 · 第 2 步"
+        },
+        {
+          "routeId": "ritsu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-5"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "远野律 / 人物选择 · 第 2 步"
+        },
+        {
+          "routeId": "kikka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-6"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "圣橘花 / 人物选择 · 第 2 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "hibiki-end",
+      "safeLabel": "小日向响",
+      "hiddenTitle": "小日向响",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "riri-end",
+      "safeLabel": "鹿岛理理",
+      "hiddenTitle": "鹿岛理理",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "shiori-end",
+      "safeLabel": "柊栞里",
+      "hiddenTitle": "柊栞里",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "nagiko-end",
+      "safeLabel": "海堂凪子",
+      "hiddenTitle": "海堂凪子",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "ritsu-end",
+      "safeLabel": "远野律",
+      "hiddenTitle": "远野律",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "kikka-end",
+      "safeLabel": "圣橘花",
+      "hiddenTitle": "圣橘花",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "any-main-end",
+      "safeLabel": "响、理理、栞里、凪子中任意一线已完成",
+      "hiddenTitle": "主线首通",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "hibiki",
+        "riri",
+        "shiori",
+        "nagiko",
+        "ritsu",
+        "kikka"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。序章与共通篇没有分歧。律需要任意一条主线，橘花需要四条主线。日文攻略对门槛标有疑问，具体人数按 NookGaming 的说明。"
+    }
+  ]
+}

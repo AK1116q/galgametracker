@@ -1076,5 +1076,24 @@
       "checkedAt": "2026-12-22",
       "position": "56% 50%"
     }
+  },
+  "kakenuke": {
+    "src": "/images/covers/kakenuke.webp",
+    "width": 600,
+    "height": 900,
+    "source": "https://store.steampowered.com/app/3027620/",
+    "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3027620/b284eb6517b12bd073239302d49a034c468371c9/library_600x900_2x.jpg",
+    "checkedAt": "2026-12-22",
+    "subjectId": 304375,
+    "subjectTitle": "かけぬけ★青春スパーキング",
+    "disc": {
+      "src": "/images/discs/kakenuke.webp",
+      "width": 3840,
+      "height": 1240,
+      "source": "https://store.steampowered.com/app/3027620/",
+      "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3027620/5c69e3893443803e32fb395d066c6a1f1f5f39db/library_hero_2x.jpg",
+      "checkedAt": "2026-12-22",
+      "position": "63% 50%"
+    }
   }
 }
