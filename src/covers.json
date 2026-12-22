@@ -1019,5 +1019,24 @@
       "checkedAt": "2026-12-22",
       "position": "96% 50%"
     }
+  },
+  "fuyukuru": {
+    "src": "/images/covers/fuyukuru.webp",
+    "width": 600,
+    "height": 900,
+    "source": "https://store.steampowered.com/app/4264270/",
+    "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4264270/86967956997adaeaa6460e664c727d5e010b9d1b/library_capsule_2x.jpg",
+    "checkedAt": "2026-12-22",
+    "subjectId": 324621,
+    "subjectTitle": "ふゆから、くるる。",
+    "disc": {
+      "src": "/images/discs/fuyukuru.webp",
+      "width": 3840,
+      "height": 1240,
+      "source": "https://store.steampowered.com/app/4264270/",
+      "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4264270/6f015fac6c51cfbdd9f20fe6f5b303246a601be9/library_hero_2x.jpg",
+      "checkedAt": "2026-12-22",
+      "position": "52% 50%"
+    }
   }
 }

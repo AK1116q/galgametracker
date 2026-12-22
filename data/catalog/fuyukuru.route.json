@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "0.1",
+  "id": "fuyukuru-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "fuyukuru",
+    "title": "冬旅，方冥冥",
+    "aliases": [
+      "ふゆから、くるる。",
+      "Fuyukuru",
+      "Fuyukara Kururu"
+    ]
+  },
+  "release": {
+    "id": "fuyukuru-pc",
+    "label": "2021 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "两处分歧会通往同一个坏结局，途中对白不同。最后一次回应不影响本篇结局。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/silkysplus/fuyukuru.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/fuyukuru-winter-winds-adieu-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "true",
+      "safeLabel": "本篇结局",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "bad-early",
+      "safeLabel": "坏结局 · 第一处入口",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "bad-late",
+      "safeLabel": "坏结局 · 第二处入口",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "选项 01",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "我没有忍耐，我才不是那样的人",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "不用忍耐，是说可以吗",
+          "next": {
+            "kind": "ending",
+            "id": "bad-early-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "true",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "本篇结局 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "bad-early",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "坏结局 · 第一处入口 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "bad-late",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "坏结局 · 第二处入口 / 选项 01 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "不，我确认现状并不是为了那种事",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "除了躺着哭还能怎么办",
+          "next": {
+            "kind": "ending",
+            "id": "bad-late-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "true",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "本篇结局 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "bad-late",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "坏结局 · 第二处入口 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "一点也不恶心",
+          "next": {
+            "kind": "ending",
+            "id": "true-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "true",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "本篇结局 / 选项 03 · 第 3 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "true-end",
+      "safeLabel": "本篇结局",
+      "hiddenTitle": "本篇结局",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "bad-early-end",
+      "safeLabel": "坏结局 · 第一处入口",
+      "hiddenTitle": "坏结局 · 第一处入口",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "bad-late-end",
+      "safeLabel": "坏结局 · 第二处入口",
+      "hiddenTitle": "坏结局 · 第二处入口",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "true",
+        "bad-early",
+        "bad-late"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。两处分歧会通往同一个坏结局，途中对白不同。最后一次回应不影响本篇结局。"
+    }
+  ]
+}
