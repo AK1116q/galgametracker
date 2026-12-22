@@ -881,5 +881,22 @@
       "source": "https://bgm.tv/subject/256657",
       "checkedAt": "2026-12-22"
     }
+  },
+  "nine-episode-4": {
+    "subjectId": 290856,
+    "title": "9-nine-ゆきいろゆきはなゆきのあと  Episode.4 Yuki Noa",
+    "score": 7.7,
+    "votes": 4409,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/290856",
+    "comment": "结城希亚篇把前三部的线索串进一张可以往返的时间图。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "ぱれっと",
+      "year": "2020",
+      "source": "https://bgm.tv/subject/290856",
+      "checkedAt": "2026-12-22"
+    }
   }
 }

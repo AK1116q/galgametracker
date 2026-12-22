@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "0.1",
+  "id": "nine-episode-4-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "nine-episode-4",
+    "title": "9-nine-雪色雪花雪之痕",
+    "aliases": [
+      "9-nine-ゆきいろゆきはなゆきのあと  Episode.4 Yuki Noa",
+      "9-nine-:Episode 4",
+      "雪色雪花雪之痕"
+    ]
+  },
+  "release": {
+    "id": "nine-episode-4-pc",
+    "label": "2020 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "第四部单行版，建议先读前三部。两次中断后都需要重试。按单一真结局整理，中途的 END 不是独立终点。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/palette/9yukiiro.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/9-nine-episode-4-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "noa",
+      "safeLabel": "结城希亚",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "流程图起点",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "进入苏菲空间，再点都线的「一切的开始」并安装记忆。",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "noa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "结城希亚 / 流程图起点 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "春风线",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "返回苏菲空间，在春风线选觉醒与决战，安装记忆。",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "noa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "结城希亚 / 春风线 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "三处高亮",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "再回苏菲空间，依次点天线的结城、春风线的奋起、都线的犯人节点。每次都安装记忆。",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "noa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "结城希亚 / 三处高亮 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "希亚线",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "点新增的问号并安装记忆。两次中断后都选重来，再安装记忆。",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "noa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "结城希亚 / 希亚线 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "后半",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "依次点希亚线两个新问号，每次安装记忆。再重来并安装一次。",
+          "next": {
+            "kind": "choice",
+            "id": "step-06"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "noa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "结城希亚 / 后半 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "locator": "再次回溯",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "点希亚线新问号，连续两次安装记忆，确认明白。",
+          "next": {
+            "kind": "choice",
+            "id": "step-07"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "noa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "结城希亚 / 再次回溯 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-07",
+      "locator": "四条分支",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "依次访问希亚、春风、天、都的高亮节点，各安装一次记忆。",
+          "next": {
+            "kind": "choice",
+            "id": "step-08"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "noa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "结城希亚 / 四条分支 · 第 7 步"
+        }
+      ]
+    },
+    {
+      "id": "step-08",
+      "locator": "菱形节点",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "连续点四个新出现的数字 9。",
+          "next": {
+            "kind": "choice",
+            "id": "step-09"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "noa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "结城希亚 / 菱形节点 · 第 8 步"
+        }
+      ]
+    },
+    {
+      "id": "step-09",
+      "locator": "尾声",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "依次确认找到了、伊莉丝已经不在、明白了，安装记忆后读到片尾。",
+          "next": {
+            "kind": "ending",
+            "id": "noa-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "noa",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "结城希亚 / 尾声 · 第 9 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "noa-end",
+      "safeLabel": "结城希亚",
+      "hiddenTitle": "结城希亚",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "noa"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。第四部单行版，建议先读前三部。两次中断后都需要重试。按单一真结局整理，中途的 END 不是独立终点。"
+    }
+  ]
+}

@@ -886,5 +886,24 @@
       "checkedAt": "2026-12-22",
       "position": "64% 50%"
     }
+  },
+  "nine-episode-4": {
+    "src": "/images/covers/nine-episode-4.webp",
+    "width": 600,
+    "height": 900,
+    "source": "https://store.steampowered.com/app/1424660/",
+    "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1424660/76c51bb6afb057e8ac2db89c5bef4dd761efef1e/library_capsule_2x.jpg",
+    "checkedAt": "2026-12-22",
+    "subjectId": 290856,
+    "subjectTitle": "9-nine-ゆきいろゆきはなゆきのあと  Episode.4 Yuki Noa",
+    "disc": {
+      "src": "/images/discs/nine-episode-4.webp",
+      "width": 3840,
+      "height": 1240,
+      "source": "https://store.steampowered.com/app/1424660/",
+      "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1424660/924ddd0ddbc6cdd32f6e7686a45e16589a238b26/library_hero_2x.jpg",
+      "checkedAt": "2026-12-22",
+      "position": "54% 50%"
+    }
   }
 }
