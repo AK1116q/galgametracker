@@ -915,5 +915,22 @@
       "source": "http://konosora.jp/",
       "checkedAt": "2026-12-22"
     }
+  },
+  "amazing-grace": {
+    "subjectId": 254208,
+    "title": "アメイジング・グレイス -What color is your attribute?-",
+    "score": 7.4,
+    "votes": 1298,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/254208",
+    "comment": "失去记忆的少年在雪中醒来，小镇居民正忙着准备圣诞节。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "きゃべつそふと",
+      "year": "2018",
+      "source": "https://bgm.tv/subject/254208",
+      "checkedAt": "2026-12-22"
+    }
   }
 }

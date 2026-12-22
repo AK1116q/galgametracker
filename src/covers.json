@@ -924,5 +924,24 @@
       "checkedAt": "2026-12-22",
       "position": "62% 50%"
     }
+  },
+  "amazing-grace": {
+    "src": "/images/covers/amazing-grace.webp",
+    "width": 600,
+    "height": 900,
+    "source": "https://store.steampowered.com/app/2553910/",
+    "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2553910/library_600x900_2x.jpg",
+    "checkedAt": "2026-12-22",
+    "subjectId": 254208,
+    "subjectTitle": "アメイジング・グレイス -What color is your attribute?-",
+    "disc": {
+      "src": "/images/discs/amazing-grace.webp",
+      "width": 1920,
+      "height": 620,
+      "source": "https://store.steampowered.com/app/2553910/",
+      "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2553910/library_hero.jpg",
+      "checkedAt": "2026-12-22",
+      "position": "40% 50%"
+    }
   }
 }

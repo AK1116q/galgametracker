@@ -1,0 +1,1073 @@
+{
+  "schemaVersion": "0.1",
+  "id": "amazing-grace-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "amazing-grace",
+    "title": "奇异恩典·圣夜的小镇",
+    "aliases": [
+      "アメイジング・グレイス -What color is your attribute?-",
+      "Amazing Grace",
+      "アメイジング・グレイス"
+    ]
+  },
+  "release": {
+    "id": "amazing-grace-pc",
+    "label": "2018 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "画廊可按不同顺序阅读。这里先看四幅支线画，再依次处理桐绘、咲夜、琴叶。三处接受命运会分别提前结束，建议逐次存档。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/cabbage/amazinggrace.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/amazing-grace-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "kirie",
+      "safeLabel": "桐绘",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "normal-one",
+      "safeLabel": "普通结局 1",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "normal-two",
+      "safeLabel": "普通结局 2",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "kotoha",
+      "safeLabel": "琴叶",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "normal-three",
+      "safeLabel": "普通结局 3",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "sakuya",
+      "safeLabel": "咲夜",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "yune",
+      "safeLabel": "优音",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "开场",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "依次点选优音、桐绘、琴叶、咲夜，四人都要看。",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kirie",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "桐绘 / 开场 · 第 1 步"
+        },
+        {
+          "routeId": "normal-one",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 1 / 开场 · 第 1 步"
+        },
+        {
+          "routeId": "normal-two",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 2 / 开场 · 第 1 步"
+        },
+        {
+          "routeId": "kotoha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "琴叶 / 开场 · 第 1 步"
+        },
+        {
+          "routeId": "normal-three",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 3 / 开场 · 第 1 步"
+        },
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "咲夜 / 开场 · 第 1 步"
+        },
+        {
+          "routeId": "yune",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "优音 / 开场 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "画廊",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "每次向右移一幅再确认，依次读完第 5、6、8、9 章的四幅支线画。",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kirie",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "桐绘 / 画廊 · 第 2 步"
+        },
+        {
+          "routeId": "normal-one",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 1 / 画廊 · 第 2 步"
+        },
+        {
+          "routeId": "normal-two",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 2 / 画廊 · 第 2 步"
+        },
+        {
+          "routeId": "kotoha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "琴叶 / 画廊 · 第 2 步"
+        },
+        {
+          "routeId": "normal-three",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 3 / 画廊 · 第 2 步"
+        },
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "咲夜 / 画廊 · 第 2 步"
+        },
+        {
+          "routeId": "yune",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "优音 / 画廊 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "第 4 章",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "确认桐绘的画。",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kirie",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "桐绘 / 第 4 章 · 第 3 步"
+        },
+        {
+          "routeId": "normal-one",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 1 / 第 4 章 · 第 3 步"
+        },
+        {
+          "routeId": "normal-two",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 2 / 第 4 章 · 第 3 步"
+        },
+        {
+          "routeId": "kotoha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "琴叶 / 第 4 章 · 第 3 步"
+        },
+        {
+          "routeId": "normal-three",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 3 / 第 4 章 · 第 3 步"
+        },
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "咲夜 / 第 4 章 · 第 3 步"
+        },
+        {
+          "routeId": "yune",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "优音 / 第 4 章 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "我也喜欢你",
+          "next": {
+            "kind": "ending",
+            "id": "kirie-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "对不起",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kirie",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "桐绘 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "normal-one",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 1 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "normal-two",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 2 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "kotoha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "琴叶 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "normal-three",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 3 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "咲夜 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "yune",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "优音 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "接受这个命运",
+          "next": {
+            "kind": "ending",
+            "id": "normal-one-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "不接受这个命运",
+          "next": {
+            "kind": "choice",
+            "id": "step-06"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "normal-one",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 1 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "normal-two",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 2 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "kotoha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "琴叶 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "normal-three",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 3 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "咲夜 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "yune",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "优音 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "locator": "第 7 章",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "选咲夜的画，读到下一个命运选择。",
+          "next": {
+            "kind": "choice",
+            "id": "step-07"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "normal-two",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 2 / 第 7 章 · 第 6 步"
+        },
+        {
+          "routeId": "kotoha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "琴叶 / 第 7 章 · 第 6 步"
+        },
+        {
+          "routeId": "normal-three",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 3 / 第 7 章 · 第 6 步"
+        },
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "咲夜 / 第 7 章 · 第 6 步"
+        },
+        {
+          "routeId": "yune",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "优音 / 第 7 章 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-07",
+      "locator": "选项 07",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "接受这个命运",
+          "next": {
+            "kind": "ending",
+            "id": "normal-two-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "不接受这个命运",
+          "next": {
+            "kind": "choice",
+            "id": "step-08"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "normal-two",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 2 / 选项 07 · 第 7 步"
+        },
+        {
+          "routeId": "kotoha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "琴叶 / 选项 07 · 第 7 步"
+        },
+        {
+          "routeId": "normal-three",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 3 / 选项 07 · 第 7 步"
+        },
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "咲夜 / 选项 07 · 第 7 步"
+        },
+        {
+          "routeId": "yune",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "优音 / 选项 07 · 第 7 步"
+        }
+      ]
+    },
+    {
+      "id": "step-08",
+      "locator": "第 10 章",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "选琴叶的画。",
+          "next": {
+            "kind": "choice",
+            "id": "step-09"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kotoha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "琴叶 / 第 10 章 · 第 8 步"
+        },
+        {
+          "routeId": "normal-three",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 3 / 第 10 章 · 第 8 步"
+        },
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "咲夜 / 第 10 章 · 第 8 步"
+        },
+        {
+          "routeId": "yune",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "优音 / 第 10 章 · 第 8 步"
+        }
+      ]
+    },
+    {
+      "id": "step-09",
+      "locator": "选项 09",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "心里想着琴叶学姐",
+          "next": {
+            "kind": "choice",
+            "id": "step-10"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "把她当成值得尊敬的学姐",
+          "next": {
+            "kind": "choice",
+            "id": "step-11"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kotoha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "琴叶 / 选项 09 · 第 9 步"
+        },
+        {
+          "routeId": "normal-three",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 3 / 选项 09 · 第 9 步"
+        },
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "咲夜 / 选项 09 · 第 9 步"
+        },
+        {
+          "routeId": "yune",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "优音 / 选项 09 · 第 9 步"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "locator": "选项 10",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "是（两项均可）",
+          "next": {
+            "kind": "ending",
+            "id": "kotoha-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kotoha",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "琴叶 / 选项 10 · 第 10 步"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "locator": "选项 10",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "接受这个命运",
+          "next": {
+            "kind": "ending",
+            "id": "normal-three-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "不接受这个命运",
+          "next": {
+            "kind": "choice",
+            "id": "step-12"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "normal-three",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "普通结局 3 / 选项 10 · 第 10 步"
+        },
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "咲夜 / 选项 10 · 第 10 步"
+        },
+        {
+          "routeId": "yune",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "优音 / 选项 10 · 第 10 步"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "locator": "选项 11",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "吻她",
+          "next": {
+            "kind": "ending",
+            "id": "sakuya-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "不吻她",
+          "next": {
+            "kind": "ending",
+            "id": "yune-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "咲夜 / 选项 11 · 第 11 步"
+        },
+        {
+          "routeId": "yune",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "优音 / 选项 11 · 第 11 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "kirie-end",
+      "safeLabel": "桐绘",
+      "hiddenTitle": "桐绘",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "normal-one-end",
+      "safeLabel": "普通结局 1",
+      "hiddenTitle": "普通结局 1",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "normal-two-end",
+      "safeLabel": "普通结局 2",
+      "hiddenTitle": "普通结局 2",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "kotoha-end",
+      "safeLabel": "琴叶",
+      "hiddenTitle": "琴叶",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "normal-three-end",
+      "safeLabel": "普通结局 3",
+      "hiddenTitle": "普通结局 3",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "sakuya-end",
+      "safeLabel": "咲夜",
+      "hiddenTitle": "咲夜",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "yune-end",
+      "safeLabel": "优音",
+      "hiddenTitle": "优音",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "kirie",
+        "normal-one",
+        "normal-two",
+        "kotoha",
+        "normal-three",
+        "sakuya",
+        "yune"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。画廊可按不同顺序阅读。这里先看四幅支线画，再依次处理桐绘、咲夜、琴叶。三处接受命运会分别提前结束，建议逐次存档。"
+    }
+  ]
+}
