@@ -13,16 +13,13 @@ export default function CatalogPanel({
   useEffect(() => {
     const el = dialog.current;
     if (!el || !open) return;
-    const previous = document.activeElement as HTMLElement | null;
     const overflow = document.body.style.overflow;
     el.showModal();
     document.body.style.overflow = "hidden";
     return () => {
+      // Native close restores focus. A delayed focus would steal the next keystroke.
       el.close();
       document.body.style.overflow = overflow;
-      requestAnimationFrame(() => {
-        if (previous?.isConnected) previous.focus({ preventScroll: true });
-      });
     };
   }, [open]);
   return (

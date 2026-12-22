@@ -8,8 +8,6 @@ export async function openCatalog(page: Page) {
       .isVisible()
   )
     return;
-  if (!(await page.locator('.app-shell[data-view="library"]').count())) {
-    await page.getByRole("button", { name: /^我的游戏库/ }).click();
-  }
+  // Wait for the shelf even if a return transition is still running.
   await page.getByRole("button", { name: "作品目录", exact: true }).click();
 }
