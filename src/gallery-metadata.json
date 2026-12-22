@@ -830,5 +830,22 @@
       "source": "https://bgm.tv/subject/108555",
       "checkedAt": "2026-12-08"
     }
+  },
+  "nine-episode-1": {
+    "subjectId": 189739,
+    "title": "9-nine-ここのつここのかここのいろ Episode.1 Miyako Kujo",
+    "score": 6.4,
+    "votes": 5044,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/189739",
+    "comment": "白巳津川的异变，从一场校园祭和一尊破碎的神像开始。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "ぱれっと",
+      "year": "2017",
+      "source": "https://bgm.tv/subject/189739",
+      "checkedAt": "2026-12-22"
+    }
   }
 }

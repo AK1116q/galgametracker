@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "0.1",
+  "id": "nine-episode-1-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "nine-episode-1",
+    "title": "9-nine-九次九日九重色",
+    "aliases": [
+      "9-nine-ここのつここのかここのいろ Episode.1 Miyako Kujo",
+      "9-nine-:Episode 1",
+      "九次九日九重色"
+    ]
+  },
+  "release": {
+    "id": "nine-episode-1-pc",
+    "label": "2017 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "第一部单行版。初次游戏没有分歧，结束后必须从 New Game 重开。主角语音开关不影响路线。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/palette/kokoiro.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/9-nine-episode-1-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "first",
+      "safeLabel": "初周结局",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "miyako",
+      "safeLabel": "九条都",
+      "entryChoiceId": "step-03",
+      "requiredEndingIds": [
+        "first-end"
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "New Game",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "首次开始游戏，按偏好设置主角语音。",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "first",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "初周结局 / New Game · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "初周",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "直接读到片尾，保留通关数据。",
+          "next": {
+            "kind": "ending",
+            "id": "first-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "first",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "初周结局 / 初周 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "二周目",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "从 New Game 重新开始。",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "miyako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "九条都 / 二周目 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "帮她解围",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "miyako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "九条都 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "那就在校门集合",
+          "next": {
+            "kind": "choice",
+            "id": "step-06"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "miyako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "九条都 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "护住九条",
+          "next": {
+            "kind": "choice",
+            "id": "step-07"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "miyako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "九条都 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-07",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "甩开她的手",
+          "next": {
+            "kind": "ending",
+            "id": "miyako-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "miyako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "九条都 / 选项 05 · 第 5 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "first-end",
+      "safeLabel": "初周结局",
+      "hiddenTitle": "初周结局",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "miyako-end",
+      "safeLabel": "九条都",
+      "hiddenTitle": "九条都",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "first",
+        "miyako"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。第一部单行版。初次游戏没有分歧，结束后必须从 New Game 重开。主角语音开关不影响路线。"
+    }
+  ]
+}
