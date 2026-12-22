@@ -864,5 +864,22 @@
       "source": "https://bgm.tv/subject/222145",
       "checkedAt": "2026-12-22"
     }
+  },
+  "nine-episode-3": {
+    "subjectId": 256657,
+    "title": "9-nine-はるいろはるこいはるのかぜ Episode.3 Haruka Kousaka",
+    "score": 6.9,
+    "votes": 4192,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/256657",
+    "comment": "香坂春风的两面性让熟悉的校园故事多了一层悬念。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "ぱれっと",
+      "year": "2019",
+      "source": "https://bgm.tv/subject/256657",
+      "checkedAt": "2026-12-22"
+    }
   }
 }

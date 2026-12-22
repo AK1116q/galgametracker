@@ -867,5 +867,24 @@
       "checkedAt": "2026-12-22",
       "position": "84% 50%"
     }
+  },
+  "nine-episode-3": {
+    "src": "/images/covers/nine-episode-3.webp",
+    "width": 600,
+    "height": 900,
+    "source": "https://store.steampowered.com/app/1142830/",
+    "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1142830/aa3f195aab16cf7b808d33a847241772a8c5c326/library_capsule_2x.jpg",
+    "checkedAt": "2026-12-22",
+    "subjectId": 256657,
+    "subjectTitle": "9-nine-はるいろはるこいはるのかぜ Episode.3 Haruka Kousaka",
+    "disc": {
+      "src": "/images/discs/nine-episode-3.webp",
+      "width": 3840,
+      "height": 1240,
+      "source": "https://store.steampowered.com/app/1142830/",
+      "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1142830/f003abf5a8ae6f63e8dd4dcfd0b6b37c8393f97b/library_hero_2x.jpg",
+      "checkedAt": "2026-12-22",
+      "position": "64% 50%"
+    }
   }
 }

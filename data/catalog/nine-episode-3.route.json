@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "0.1",
+  "id": "nine-episode-3-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "nine-episode-3",
+    "title": "9-nine-春色春恋春熙风",
+    "aliases": [
+      "9-nine-はるいろはるこいはるのかぜ Episode.3 Haruka Kousaka",
+      "9-nine-:Episode 3",
+      "春色春恋春熙风"
+    ]
+  },
+  "release": {
+    "id": "nine-episode-3-pc",
+    "label": "2019 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "第三部单行版。各处只有一个可选项，反复出现的操作属于同一条路线。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/palette/9haruiro.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/9-nine-episode-3-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "haruka",
+      "safeLabel": "香坂春风",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "开篇",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "从 New Game 开始，依次确认唯一选项。",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "haruka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "香坂春风 / 开篇 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "能力说明",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "依次确认制止天、魔眼持有者、幽灵、与一，再说明能力用法。",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "haruka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "香坂春风 / 能力说明 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "回溯",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "回到过去，按提示安装记忆。",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "haruka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "香坂春风 / 回溯 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "重试",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "两次选择重来并安装记忆，再选无论多少次都要重来，最后再次安装记忆。",
+          "next": {
+            "kind": "ending",
+            "id": "haruka-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "haruka",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "香坂春风 / 重试 · 第 4 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "haruka-end",
+      "safeLabel": "香坂春风",
+      "hiddenTitle": "香坂春风",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "haruka"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。第三部单行版。各处只有一个可选项，反复出现的操作属于同一条路线。"
+    }
+  ]
+}
