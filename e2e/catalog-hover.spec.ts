@@ -25,6 +25,9 @@ test("keyboard focus survives scroll-induced hover until mouse input resumes", a
     movementY: 4,
   });
   await expect(rows.nth(12)).toHaveAttribute("aria-current", "true");
+  // Keep the real pointer clear of the list for the synthetic wheel sequence.
+  // Otherwise focus scrolling can send a later native pointerover to another row.
+  await page.mouse.move(0, 0);
   await rows.nth(14).focus();
   await rows.last().focus();
   await expect(rows.last()).toHaveAttribute("aria-current", "true");

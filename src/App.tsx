@@ -275,7 +275,9 @@ export default function App() {
   const [builtins, setBuiltins] = useState<Pack[]>([]);
   const builtinsRef = useRef<Pack[]>([]);
   const builtinsPromiseRef = useRef<Promise<Pack[]> | null>(null);
-  const [library, setLibrary] = useState<Library>(emptyLibrary);
+  // Only a successfully read or saved library is safe to export.
+  const [snapshot, setSnapshot] = useState<Library | null>(null);
+  const library = useMemo<Library>(() => snapshot ?? emptyLibrary(), [snapshot]);
   const [problem, setProblem] = useState("");
   const [initialRaw] = useState(readRaw);
   const libraryRef = useRef<Library>(emptyLibrary());
@@ -364,18 +366,18 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    const ready = loadAllPacks();
+    const ready = loadAllPacks().catch(() => []);
     builtinsPromiseRef.current = ready;
-    ready
-      .then((loaded) => {
-        if (cancelled) return;
-        builtinsRef.current = loaded;
-        setBuiltins(loaded);
-        acceptStorage(readInitial(loaded));
-      })
-      .catch(() => {
-        if (!cancelled) setProblem("攻略数据加载失败，请刷新重试。");
-      });
+    ready.then((loaded) => {
+      if (cancelled) return;
+      if (!loaded.length) {
+        setProblem("攻略数据加载失败，请刷新重试。");
+        return;
+      }
+      builtinsRef.current = loaded;
+      setBuiltins(loaded);
+      acceptStorage(readInitial(loaded));
+    });
     return () => {
       cancelled = true;
     };
@@ -529,7 +531,7 @@ export default function App() {
     // Keep the last valid in-memory copy available for export after corruption.
     if (!result.problem) {
       libraryRef.current = result.library;
-      setLibrary(result.library);
+      setSnapshot(result.library);
     }
   }
   function commit(next: Library, base: Library = library) {
@@ -559,7 +561,7 @@ export default function App() {
       localStorage.setItem(STORAGE_KEY, raw);
       storedRaw.current = raw;
       libraryRef.current = next;
-      setLibrary(next);
+      setSnapshot(next);
       return true;
     } catch (error) {
       setToast(`保存失败：${(error as Error).message}。原记录未改变。`);
@@ -799,7 +801,11 @@ export default function App() {
                 <br />
                 支持导出备份。
               </p>
-              <button className="text-button" onClick={backup}>
+              <button
+                className="text-button"
+                disabled={!snapshot}
+                onClick={backup}
+              >
                 备份我的记录
                 <ArrowUpRight size={15} />
               </button>
@@ -1118,7 +1124,11 @@ export default function App() {
                   <h1>收藏与记录</h1>
                   <p>查看已保存的选择和通关记录。</p>
                 </div>
-                <button className="button secondary" onClick={backup}>
+                <button
+                  className="button secondary"
+                  disabled={!snapshot}
+                  onClick={backup}
+                >
                   <DownloadSimple size={17} />
                   导出备份
                 </button>
@@ -1238,7 +1248,11 @@ export default function App() {
                     >
                       收藏与记录
                     </button>
-                    <button className="button primary" onClick={backup}>
+                    <button
+                      className="button primary"
+                      disabled={!snapshot}
+                      onClick={backup}
+                    >
                       <DownloadSimple size={17} />
                       导出全部记录
                     </button>
