@@ -539,3 +539,46 @@ input {
     scroll-behavior: auto !important;
   }
 }
+
+.guide-jump {
+  display: none;
+}
+@media (max-width: 600px) {
+  .game-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .guide-jump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 15px;
+    color: var(--dark);
+    background: var(--selected);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+  .tree-step {
+    scroll-margin-top: 88px;
+    contain-intrinsic-size: auto 410px;
+  }
+  .tree-step .reading-bookmark,
+  .tree-step .tree-option .button {
+    min-height: 44px;
+  }
+  .tree-step .reading-bookmark,
+  .tree-step > .feedback-link {
+    margin-bottom: 8px;
+  }
+  .step-evidence summary {
+    min-height: 44px;
+    padding-block: 8px;
+  }
+  .step-evidence details {
+    padding-block: 0;
+  }
+}

@@ -14,13 +14,23 @@ import CatalogPanel from "./CatalogPanel";
 import { pageTransition } from "./pageTransition";
 import { useInteractionMotion } from "./useInteractionMotion";
 import CinematicChrome from "./CinematicChrome";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import type { ChangeEvent, ReactNode } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import type { ChangeEvent, ReactNode, Ref } from "react";
 import {
   BookOpen,
   BookmarkSimple,
   GearSix,
   ArrowUpRight,
+  ArrowDown,
   ArrowRight,
   ArrowLeft,
   MagnifyingGlass,
@@ -364,25 +374,37 @@ export default function App() {
   const recentPack =
     recent && packs.find((p) => packKey(p) === sessionPackKey(recent));
 
-  useEffect(() => {
-    let cancelled = false;
-    const ready = loadAllPacks().catch(() => []);
-    builtinsPromiseRef.current = ready;
-    ready.then((loaded) => {
-      if (cancelled) return;
-      if (!loaded.length) {
-        setProblem("攻略数据加载失败，请刷新重试。");
-        return;
-      }
-      builtinsRef.current = loaded;
-      setBuiltins(loaded);
-      acceptStorage(readInitial(loaded));
-    });
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  const acceptStorage = useCallback((result: ReturnType<typeof readInitial>) => {
+    storedRaw.current = result.raw;
+    problemRef.current = result.problem;
+    setProblem(result.problem);
+    // Keep the last valid in-memory copy available for export after corruption.
+    if (!result.problem) {
+      libraryRef.current = result.library;
+      setSnapshot(result.library);
+    }
   }, []);
+
+  // The shelf and catalog use only PACK_INDEX. Navigation, imports and
+  // cross-tab updates share one load and read the latest storage on completion.
+  const ensureBuiltins = useCallback(() => {
+    return (builtinsPromiseRef.current ??= loadAllPacks()
+      .catch(() => [])
+      .then((loaded) => {
+        if (loaded.length) {
+          builtinsRef.current = loaded;
+          setBuiltins(loaded);
+          acceptStorage(readInitial(loaded));
+        } else {
+          setProblem("攻略数据加载失败，请刷新重试。");
+        }
+        return loaded;
+      }));
+  }, [acceptStorage]);
+
+  useEffect(() => {
+    if (view !== "library" || initialRaw !== null) void ensureBuiltins();
+  }, [view, initialRaw, ensureBuiltins]);
 
   useEffect(() => {
     if (!toast) return;
@@ -392,13 +414,14 @@ export default function App() {
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.key === STORAGE_KEY || event.key === null) {
-        if (!builtinsRef.current.length) return;
-        acceptStorage(readInitial(builtinsRef.current));
+        if (builtinsRef.current.length)
+          acceptStorage(readInitial(builtinsRef.current));
+        else if (event.newValue !== null) void ensureBuiltins();
       }
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  }, [acceptStorage, ensureBuiltins]);
   useEffect(() => {
     const pack = PACK_INDEX.find(
       (m) =>
@@ -524,16 +547,6 @@ export default function App() {
       },
     );
   }
-  function acceptStorage(result: ReturnType<typeof readInitial>) {
-    storedRaw.current = result.raw;
-    problemRef.current = result.problem;
-    setProblem(result.problem);
-    // Keep the last valid in-memory copy available for export after corruption.
-    if (!result.problem) {
-      libraryRef.current = result.library;
-      setSnapshot(result.library);
-    }
-  }
   function commit(next: Library, base: Library = library) {
     if (problemRef.current) {
       setToast("请先处理本地数据读取问题。");
@@ -597,6 +610,7 @@ export default function App() {
     navigate("play", { activeId: session.id });
   }
   function openGame(id: string) {
+    void ensureBuiltins();
     navigate("game", { gameId: id });
   }
   function rememberRoute(chapter: string, target: string) {
@@ -705,8 +719,7 @@ export default function App() {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    const builtinsReady =
-      (await builtinsPromiseRef.current) ?? builtinsRef.current;
+    const builtinsReady = await ensureBuiltins();
     if (!builtinsReady.length) {
       setToast("攻略数据加载失败，请刷新重试。");
       return;
@@ -1045,10 +1058,12 @@ export default function App() {
             </div>
           </CatalogPanel>
           {view === "game" &&
-            (selectedPacks.length ? (
+            (knownMeta ? (
               <GameView
                 key={gameId}
+                game={knownMeta.game}
                 packs={selectedPacks}
+                loading={!problem && !builtins.length}
                 chapter={navigation.chapter}
                 target={navigation.target}
                 select={rememberRoute}
@@ -1057,21 +1072,6 @@ export default function App() {
                 library={library}
                 start={start}
                 resume={resume}
-                back={() => navigate("library")}
-              />
-            ) : knownMeta ? (
-              <GameLoading
-                game={knownMeta.game}
-                chapter={navigation.chapter}
-                chapters={
-                  knownMeta.game.id === "white-album-2"
-                    ? [
-                        { id: "ic", label: "IC · 序章" },
-                        { id: "cc", label: "CC · 终章" },
-                        { id: "coda", label: "Coda · 最终章" },
-                      ]
-                    : [{ id: "other", label: "已收录攻略" }]
-                }
                 back={() => navigate("library")}
               />
             ) : (
@@ -1344,39 +1344,10 @@ function chapterOf(pack: Pack) {
     return "coda";
   return "other";
 }
-function GameLoading({
-  game,
-  chapters,
-  chapter,
-  back,
-}: {
-  game: { id: string; title: string };
-  chapters: { id: string; label: string }[];
-  chapter: string;
-  back: () => void;
-}) {
-  return (
-    <>
-      <button className="back-link" onClick={back}>
-        <ArrowLeft size={16} />
-        返回游戏库
-      </button>
-      <div className="game-workspace">
-        <Turntable game={game} chapters={chapters} chapter={chapter} />
-        <div className="game-workspace__content">
-          <div className="page-heading">
-            <div>
-              <h1>{game.title}</h1>
-              <p>选择篇章，再选择目标结局。</p>
-            </div>
-          </div>
-          <p className="small-note">正在加载攻略数据…</p>
-        </div>
-      </div>
-    </>
-  );
-}
+// Keep the turntable and back button mounted while the route packs arrive.
 function GameView({
+  loading,
+  game,
   packs,
   chapter: selectedChapter,
   toggleFavorite,
@@ -1388,6 +1359,8 @@ function GameView({
   resume,
   back,
 }: {
+  loading: boolean;
+  game: Pack["game"];
   packs: Pack[];
   chapter: string;
   target: string;
@@ -1399,7 +1372,7 @@ function GameView({
   resume: (s: Session) => void;
   back: () => void;
 }) {
-  const wa2 = packs[0].game.id === "white-album-2";
+  const wa2 = game.id === "white-album-2";
   const chapter = selectedChapter || (wa2 ? "" : "other");
   const setChapter = (value: string) => select(value, "");
   const setTarget = (value: string) => select(chapter, value);
@@ -1443,6 +1416,10 @@ function GameView({
   const selected = available
     .flatMap((pack) => pack.routes.map((route) => ({ pack, route })))
     .find(({ pack, route }) => `${packKey(pack)}/${route.id}` === target);
+  const jumpToReading = useRef<() => void>(null);
+  const bookmark = library.bookmarks?.find(
+    (b) => `${b.packKey}/${b.routeId}` === target,
+  )?.choiceId;
   const previous =
     selected &&
     [...library.sessions]
@@ -1455,16 +1432,27 @@ function GameView({
       );
   return (
     <>
-      <button className="back-link" onClick={back}>
-        <ArrowLeft size={16} />
-        返回游戏库
-      </button>
+      <div className="game-navigation">
+        <button className="back-link" onClick={back}>
+          <ArrowLeft size={16} />
+          返回游戏库
+        </button>
+        {selected && (
+          <button
+            className="guide-jump"
+            onClick={() => jumpToReading.current?.()}
+          >
+            {bookmark ? "继续阅读" : "跳到步骤"}
+            <ArrowDown size={16} />
+          </button>
+        )}
+      </div>
       <div className="game-workspace">
-        <Turntable game={packs[0].game} chapters={chapters} chapter={chapter} />
+        <Turntable game={game} chapters={chapters} chapter={chapter} />
         <div className="game-workspace__content">
           <div className="page-heading">
             <div>
-              <h1>{packs[0].game.title}</h1>
+              <h1>{game.title}</h1>
               <p>选择篇章，再选择目标结局。</p>
             </div>
           </div>
@@ -1487,7 +1475,13 @@ function GameView({
               ))}
             </div>
           </section>
-          {invalidChapter ? (
+          {!packs.length ? (
+            loading && (
+              <p className="small-note" role="status">
+                正在加载攻略数据…
+              </p>
+            )
+          ) : invalidChapter ? (
             <Notice>链接中的篇章不存在，请重新选择篇章。</Notice>
           ) : target && !selected ? (
             <Notice>此攻略版本或路线不可用，请重新选择目标结局。</Notice>
@@ -1504,7 +1498,7 @@ function GameView({
               </button>
             </section>
           )}
-          {chapter && !invalidChapter && chapter !== "ic" && (
+          {!!packs.length && chapter && !invalidChapter && chapter !== "ic" && (
             <section className="target-picker">
               <h2>2. 选择目标结局</h2>
               <div className="chapter-options">
@@ -1573,13 +1567,8 @@ function GameView({
                 key={target}
                 pack={selected.pack}
                 routeId={selected.route.id}
-                bookmark={
-                  library.bookmarks?.find(
-                    (b) =>
-                      b.packKey === packKey(selected.pack) &&
-                      b.routeId === selected.route.id,
-                  )?.choiceId
-                }
+                bookmark={bookmark}
+                jumpToReading={jumpToReading}
                 onBookmark={(choiceId) =>
                   bookmarkRoute(selected.pack, selected.route.id, choiceId)
                 }
@@ -1650,11 +1639,13 @@ function GuideTree({
   save,
   complete,
   bookmark,
+  jumpToReading,
   onBookmark,
 }: {
   pack: Pack;
   routeId: string;
   bookmark?: string;
+  jumpToReading?: Ref<() => void>;
   onBookmark?: (choiceId: string) => boolean;
   session?: Session;
   save?: (s: Session) => boolean;
@@ -1675,11 +1666,15 @@ function GuideTree({
     const node = treeRef.current?.querySelector<HTMLElement>(
       `[data-choice-id="${CSS.escape(focused)}"]`,
     );
+    // On narrow screens, offscreen steps can change height as they render.
+    // A smooth scroll to their estimated offset can land several steps away.
+    const narrow = matchMedia("(max-width: 600px)").matches;
     node?.scrollIntoView({
-      block: "center",
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
+      block: narrow ? "start" : "center",
+      behavior:
+        narrow || matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
     });
     node?.focus({ preventScroll: true });
   }, [focused]);
@@ -1696,6 +1691,9 @@ function GuideTree({
     [path, search],
   );
   const savedNode = path.nodes.find(({ choice }) => choice.id === bookmark);
+  useImperativeHandle(jumpToReading, () => () => {
+    jump(savedNode?.choice.id ?? route.entryChoiceId);
+  });
   const collapsible = path.nodes.filter(
     ({ choice }) =>
       session?.events.some((e) => e.choiceId === choice.id) &&
