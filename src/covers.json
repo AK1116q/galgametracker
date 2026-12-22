@@ -848,5 +848,24 @@
       "checkedAt": "2026-12-22",
       "position": "63% 50%"
     }
+  },
+  "nine-episode-2": {
+    "src": "/images/covers/nine-episode-2.webp",
+    "width": 600,
+    "height": 900,
+    "source": "https://store.steampowered.com/app/1033420/",
+    "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1033420/55ee23855e5827b9e1e1f2539d40bd42965c8641/library_capsule_2x.jpg",
+    "checkedAt": "2026-12-22",
+    "subjectId": 222145,
+    "subjectTitle": "9-nine-そらいろそらうたそらのおと Episode.2 Sora Nimi",
+    "disc": {
+      "src": "/images/discs/nine-episode-2.webp",
+      "width": 3840,
+      "height": 1240,
+      "source": "https://store.steampowered.com/app/1033420/",
+      "imageSource": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1033420/80c8daab293c35dc7993e74d37951fa93b3fac55/library_hero_2x.jpg",
+      "checkedAt": "2026-12-22",
+      "position": "84% 50%"
+    }
   }
 }

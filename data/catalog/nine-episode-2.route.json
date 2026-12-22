@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "0.1",
+  "id": "nine-episode-2-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "nine-episode-2",
+    "title": "9-nine-天色天歌天籁音",
+    "aliases": [
+      "9-nine-そらいろそらうたそらのおと Episode.2 Sora Nimi",
+      "9-nine-:Episode 2",
+      "天色天歌天籁音"
+    ]
+  },
+  "release": {
+    "id": "nine-episode-2-pc",
+    "label": "2018 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "第二部单行版。留宿时的几种许可说法等效。可直接拒绝进入第二结局，也能在第一结局后选择重选。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/palette/9sorairo.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/9-nine-episode-2-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "first",
+      "safeLabel": "结局 1",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "sora",
+      "safeLabel": "新海天 · 结局 2",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "选项 01",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "回想记忆",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "first",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "结局 1 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "sora",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "新海天 · 结局 2 / 选项 01 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "勉强同意她留下",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "first",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "结局 1 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "sora",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "新海天 · 结局 2 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "接受她的心意",
+          "next": {
+            "kind": "ending",
+            "id": "first-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "不接受她的心意",
+          "next": {
+            "kind": "ending",
+            "id": "sora-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "first",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "结局 1 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "sora",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "新海天 · 结局 2 / 选项 03 · 第 3 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "first-end",
+      "safeLabel": "结局 1",
+      "hiddenTitle": "结局 1",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "sora-end",
+      "safeLabel": "新海天 · 结局 2",
+      "hiddenTitle": "新海天 · 结局 2",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "first",
+        "sora"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。第二部单行版。留宿时的几种许可说法等效。可直接拒绝进入第二结局，也能在第一结局后选择重选。"
+    }
+  ]
+}
