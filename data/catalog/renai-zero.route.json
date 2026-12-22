@@ -1,0 +1,863 @@
+{
+  "schemaVersion": "0.1",
+  "id": "renai-zero-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "renai-zero",
+    "title": "恋爱0公里",
+    "aliases": [
+      "恋愛0キロメートル",
+      "Renai 0 Kilometer",
+      "恋爱零公里"
+    ]
+  },
+  "release": {
+    "id": "renai-zero-pc",
+    "label": "2011 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "原版木之本五姐妹路线，不含主机追加角色。前五问可有不同组合，按日文攻略选到最后再根据外貌和动作辨认目标。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/asa-pro/renzero.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/renai-0-kilometer-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "mayo",
+      "safeLabel": "木之本真夜",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "sakuya",
+      "safeLabel": "木之本咲耶",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "misaki",
+      "safeLabel": "木之本实咲",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "nokia",
+      "safeLabel": "木之本乃来亚",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "hana",
+      "safeLabel": "木之本华",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "选项 01",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "直接去问",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "问实咲",
+          "next": {
+            "kind": "choice",
+            "id": "step-07"
+          }
+        },
+        {
+          "id": "item-3",
+          "text": "问华",
+          "next": {
+            "kind": "choice",
+            "id": "step-15"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mayo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本真夜 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本咲耶 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "misaki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本实咲 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "nokia",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-3"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本乃来亚 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "hana",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-3"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本华 / 选项 01 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "请华最亲近的真夜姐帮忙",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mayo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本真夜 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "找去托儿所的路",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mayo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本真夜 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "真夜姐总让我吃惊",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mayo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本真夜 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "大家肯定很担心，早点回去",
+          "next": {
+            "kind": "choice",
+            "id": "step-06"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mayo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本真夜 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "向站姿端正的姐姐搭话",
+          "next": {
+            "kind": "ending",
+            "id": "mayo-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mayo",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本真夜 / 选项 06 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-07",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "找性格相近的咲耶问线索",
+          "next": {
+            "kind": "choice",
+            "id": "step-08"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本咲耶 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "misaki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本实咲 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-08",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "找去托儿所的路",
+          "next": {
+            "kind": "choice",
+            "id": "step-09"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "找河堤",
+          "next": {
+            "kind": "choice",
+            "id": "step-12"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本咲耶 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "misaki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本实咲 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-09",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "真夜姐总让我吃惊",
+          "next": {
+            "kind": "choice",
+            "id": "step-10"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本咲耶 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "吃点东西再回去",
+          "next": {
+            "kind": "choice",
+            "id": "step-11"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本咲耶 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-11",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "向在意马尾位置的青梅竹马搭话",
+          "next": {
+            "kind": "ending",
+            "id": "sakuya-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "sakuya",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本咲耶 / 选项 06 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "其实实咲更辛苦吧",
+          "next": {
+            "kind": "choice",
+            "id": "step-13"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "misaki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本实咲 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "去一下洗手间",
+          "next": {
+            "kind": "choice",
+            "id": "step-14"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "misaki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本实咲 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "向一直关心其他姐妹的妹妹搭话",
+          "next": {
+            "kind": "ending",
+            "id": "misaki-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "misaki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本实咲 / 选项 06 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "拜托年龄最接近的乃来亚",
+          "next": {
+            "kind": "choice",
+            "id": "step-16"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nokia",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本乃来亚 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "hana",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本华 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "找去商业街的路",
+          "next": {
+            "kind": "choice",
+            "id": "step-17"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nokia",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本乃来亚 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "hana",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本华 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "总被乃来亚和华折腾",
+          "next": {
+            "kind": "choice",
+            "id": "step-18"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nokia",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本乃来亚 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "hana",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本华 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "大家肯定很担心，早点回去",
+          "next": {
+            "kind": "choice",
+            "id": "step-19"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nokia",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本乃来亚 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "hana",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本华 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "向吵得最厉害的妹妹搭话",
+          "next": {
+            "kind": "ending",
+            "id": "nokia-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "向看起来有点累的小妹妹搭话",
+          "next": {
+            "kind": "ending",
+            "id": "hana-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nokia",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本乃来亚 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "hana",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木之本华 / 选项 06 · 第 6 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "mayo-end",
+      "safeLabel": "木之本真夜",
+      "hiddenTitle": "木之本真夜",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "sakuya-end",
+      "safeLabel": "木之本咲耶",
+      "hiddenTitle": "木之本咲耶",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "misaki-end",
+      "safeLabel": "木之本实咲",
+      "hiddenTitle": "木之本实咲",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "nokia-end",
+      "safeLabel": "木之本乃来亚",
+      "hiddenTitle": "木之本乃来亚",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "hana-end",
+      "safeLabel": "木之本华",
+      "hiddenTitle": "木之本华",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "mayo",
+        "sakuya",
+        "misaki",
+        "nokia",
+        "hana"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。原版木之本五姐妹路线，不含主机追加角色。前五问可有不同组合，按日文攻略选到最后再根据外貌和动作辨认目标。"
+    }
+  ]
+}
