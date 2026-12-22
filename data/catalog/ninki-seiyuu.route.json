@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "0.1",
+  "id": "ninki-seiyuu-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "ninki-seiyuu",
+    "title": "人气声优的养成方式",
+    "aliases": [
+      "人気声優のつくりかた",
+      "Ninki Seiyuu",
+      "How to Make a Pop Voice Actress"
+    ]
+  },
+  "release": {
+    "id": "ninki-seiyuu-pc",
+    "label": "2017 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "三条线均可直接进入。前几次好感选择有不同走法，这里按日文攻略在第四问前共用存档。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/cube/sayou.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/ninki-seiyuu-how-to-make-a-pop-voice-actress-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "itsumi",
+      "safeLabel": "濑能逸美",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "yukako",
+      "safeLabel": "来栖祐果子",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "konatsu",
+      "safeLabel": "永仓小夏",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "选项 01",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "等等祐果子",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "回家",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "itsumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "濑能逸美 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "yukako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "来栖祐果子 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "konatsu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "永仓小夏 / 选项 01 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "去看看情况",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "itsumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "濑能逸美 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "yukako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "来栖祐果子 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "搭话",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "itsumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "濑能逸美 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "yukako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "来栖祐果子 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "如果是和濑能的孩子……",
+          "next": {
+            "kind": "ending",
+            "id": "itsumi-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "未来还说不准",
+          "next": {
+            "kind": "ending",
+            "id": "yukako-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "itsumi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "濑能逸美 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "yukako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "来栖祐果子 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "去看看情况",
+          "next": {
+            "kind": "choice",
+            "id": "step-06"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "konatsu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "永仓小夏 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "不搭话",
+          "next": {
+            "kind": "choice",
+            "id": "step-07"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "konatsu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "永仓小夏 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-07",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "未来还说不准",
+          "next": {
+            "kind": "ending",
+            "id": "konatsu-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "konatsu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "永仓小夏 / 选项 04 · 第 4 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "itsumi-end",
+      "safeLabel": "濑能逸美",
+      "hiddenTitle": "濑能逸美",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "yukako-end",
+      "safeLabel": "来栖祐果子",
+      "hiddenTitle": "来栖祐果子",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "konatsu-end",
+      "safeLabel": "永仓小夏",
+      "hiddenTitle": "永仓小夏",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "itsumi",
+        "yukako",
+        "konatsu"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。三条线均可直接进入。前几次好感选择有不同走法，这里按日文攻略在第四问前共用存档。"
+    }
+  ]
+}

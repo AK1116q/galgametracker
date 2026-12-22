@@ -1102,5 +1102,22 @@
       "source": "https://bgm.tv/subject/10340",
       "checkedAt": "2026-12-22"
     }
+  },
+  "ninki-seiyuu": {
+    "subjectId": 195210,
+    "title": "人気声優のつくりかた",
+    "score": 6.5,
+    "votes": 241,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/195210",
+    "comment": "从试音到录音棚，三位声优在一次次工作机会里寻找合适的声音。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "MintCUBE",
+      "year": "2017",
+      "source": "https://bgm.tv/subject/195210",
+      "checkedAt": "2026-12-22"
+    }
   }
 }
