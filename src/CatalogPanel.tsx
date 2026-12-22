@@ -13,13 +13,19 @@ export default function CatalogPanel({
   useEffect(() => {
     const el = dialog.current;
     if (!el || !open) return;
+    const previous = document.activeElement as HTMLElement | null;
     const overflow = document.body.style.overflow;
     el.showModal();
     document.body.style.overflow = "hidden";
     return () => {
-      // Native close restores focus. A delayed focus would steal the next keystroke.
       el.close();
       document.body.style.overflow = overflow;
+      // Filtering can remove the focused row before native dialog focus returns.
+      // Only recover lost focus, never override the next keyboard action.
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body && previous?.isConnected)
+          previous.focus({ preventScroll: true });
+      });
     };
   }, [open]);
   return (

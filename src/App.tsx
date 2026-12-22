@@ -253,6 +253,81 @@ function SourceDetails({ pack }: { pack: Pack }) {
   );
 }
 
+// Keep published pages stable when new catalog files sort before old ones.
+// Unlisted games (including imports) follow the curated shelf.
+const shelfRank = new Map(
+  [
+    "white-album-2",
+    "atri",
+    "riddle-joker",
+    "sabbat-of-the-witch",
+    "saya-no-uta",
+    "senren-banka",
+    "amanatsu",
+    "amatsutsumi",
+    "aoi-tori",
+    "aokana",
+    "cafe-stella",
+    "christmas-tina",
+    "daitoshokan",
+    "dracu-riot",
+    "eden",
+    "eustia",
+    "fault-milestone-two",
+    "fruit-of-grisaia",
+    "future-radio",
+    "ginka",
+    "gsenjou-no-maou",
+    "hapymaher",
+    "harmonia",
+    "hatsuyuki-sakura",
+    "hoshizora-memoria",
+    "kinkoi",
+    "koikari",
+    "kunado-chronicles",
+    "loopers",
+    "lunaria",
+    "making-lovers",
+    "marshmallow",
+    "mashiroiro-symphony",
+    "narcissu",
+    "nekopara-vol-0",
+    "noble-works",
+    "otome-domain",
+    "parquet",
+    "planetarian",
+    "primal-hearts",
+    "saku-saku",
+    "sankaku-renai",
+    "sen-no-hatou",
+    "shugaten",
+    "stella-of-the-end",
+    "study-steady",
+    "wagamama",
+    "witch-on-the-holy-night",
+    "nine-episode-1",
+    "nine-episode-2",
+    "nine-episode-3",
+    "nine-episode-4",
+    "konosora",
+    "amazing-grace",
+    "select-oblige",
+    "a-sky-full-of-stars",
+    "maitetsu",
+    "sousaku-kanojo",
+    "fuyukuru",
+    "tamayura-mirai",
+    "amairo-chocolate",
+    "kakenuke",
+    "irotoridori",
+    "koichoco",
+    "ninki-seiyuu",
+    "renai-zero",
+    "renai-royale",
+    "sakura-no-uta",
+  ].map((id, index) => [id, index] as const),
+);
+
 export default function App() {
   const [entering, setEntering] = useState(
     () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -295,15 +370,6 @@ export default function App() {
     ],
     [library.packs, builtins],
   );
-  // Keep existing shelf positions stable as new packs are added.
-  const shelfOrder = [
-    "white-album-2",
-    "atri",
-    "riddle-joker",
-    "sabbat-of-the-witch",
-    "saya-no-uta",
-    "senren-banka",
-  ];
   const gameRouteCounts = useMemo(() => {
     const counts = new Map<string, number>();
     for (const meta of PACK_INDEX)
@@ -324,8 +390,7 @@ export default function App() {
       if (!games.has(meta.game.id)) games.set(meta.game.id, meta.game);
     for (const p of library.packs)
       if (!games.has(p.game.id)) games.set(p.game.id, p.game);
-    const rank = (id: string) =>
-      shelfOrder.includes(id) ? shelfOrder.indexOf(id) : shelfOrder.length;
+    const rank = (id: string) => shelfRank.get(id) ?? shelfRank.size;
     return [...games.values()].sort((a, b) => rank(a.id) - rank(b.id));
   }, [library.packs]);
   const totalRoutes = useMemo(() => {
