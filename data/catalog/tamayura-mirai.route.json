@@ -1,0 +1,455 @@
+{
+  "schemaVersion": "0.1",
+  "id": "tamayura-mirai-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "tamayura-mirai",
+    "title": "玉响未来",
+    "aliases": [
+      "タマユラミライ",
+      "Tamayura Mirai"
+    ]
+  },
+  "release": {
+    "id": "tamayura-mirai-pc",
+    "label": "2019 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "按日文 PC 原版整理。Steam 基础版缺少花子和白两线，选项也不同。前三条可自由选择，完成后再走白线。前四项有多种搭配，采用日文攻略的共用存档方案，最后一项前存档。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/azurite/tamayuramirai.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/tamayura-mirai-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "yukina",
+      "safeLabel": "神挂由岐奈",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "midari",
+      "safeLabel": "水晶石美陀璃",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "hanako",
+      "safeLabel": "猫天宫花子",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "shiro",
+      "safeLabel": "小伯白",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": [
+        "yukina-end",
+        "midari-end",
+        "hanako-end"
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "选项 01",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "抱住她，让她冷静下来",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "yukina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "神挂由岐奈 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "midari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "水晶石美陀璃 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "hanako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "猫天宫花子 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "shiro",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "小伯白 / 选项 01 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "委婉地说明",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "yukina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "神挂由岐奈 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "midari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "水晶石美陀璃 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "hanako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "猫天宫花子 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "shiro",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "小伯白 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "我也想见你",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "yukina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "神挂由岐奈 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "midari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "水晶石美陀璃 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "hanako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "猫天宫花子 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "shiro",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "小伯白 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "摸摸白姐姐的头",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "yukina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "神挂由岐奈 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "midari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "水晶石美陀璃 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "hanako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "猫天宫花子 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "shiro",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "小伯白 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "帮由岐奈解围",
+          "next": {
+            "kind": "ending",
+            "id": "yukina-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "目光离不开美陀璃（みだり）",
+          "next": {
+            "kind": "ending",
+            "id": "midari-end"
+          }
+        },
+        {
+          "id": "item-3",
+          "text": "安慰花子",
+          "next": {
+            "kind": "ending",
+            "id": "hanako-end"
+          }
+        },
+        {
+          "id": "item-4",
+          "text": "和白姐姐并肩走",
+          "next": {
+            "kind": "ending",
+            "id": "shiro-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "yukina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "神挂由岐奈 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "midari",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "水晶石美陀璃 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "hanako",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-3"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "猫天宫花子 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "shiro",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-4"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "小伯白 / 选项 05 · 第 5 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "yukina-end",
+      "safeLabel": "神挂由岐奈",
+      "hiddenTitle": "神挂由岐奈",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "midari-end",
+      "safeLabel": "水晶石美陀璃",
+      "hiddenTitle": "水晶石美陀璃",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "hanako-end",
+      "safeLabel": "猫天宫花子",
+      "hiddenTitle": "猫天宫花子",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "shiro-end",
+      "safeLabel": "小伯白",
+      "hiddenTitle": "小伯白",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "yukina",
+        "midari",
+        "hanako",
+        "shiro"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。按日文 PC 原版整理。Steam 基础版缺少花子和白两线，选项也不同。前三条可自由选择，完成后再走白线。前四项有多种搭配，采用日文攻略的共用存档方案，最后一项前存档。"
+    }
+  ]
+}

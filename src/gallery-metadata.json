@@ -1017,5 +1017,22 @@
       "source": "https://bgm.tv/subject/324621",
       "checkedAt": "2026-12-22"
     }
+  },
+  "tamayura-mirai": {
+    "subjectId": 255032,
+    "title": "タマユラミライ",
+    "score": 6.9,
+    "votes": 869,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/255032",
+    "comment": "在妖怪与人类比邻而居的小镇，少年魔法师迎来了新的委托。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "Azurite",
+      "year": "2019",
+      "source": "https://bgm.tv/subject/255032",
+      "checkedAt": "2026-12-22"
+    }
   }
 }
