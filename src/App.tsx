@@ -6,10 +6,6 @@ import {
   routeDescription,
   SITE_ORIGIN,
 } from "../core/urls.mjs";
-import SavePlans from "./SavePlans";
-import StepEvidence from "./StepEvidence";
-import GuideFeedback from "./GuideFeedback";
-import RouteBrief from "./RouteBrief";
 import { reviewInfo, findGuideNodes } from "../core/guide-info.mjs";
 import { CoverSources } from "./GameCover";
 import DiscLibrary, { GameIndex } from "./DiscLibrary";
@@ -18,7 +14,7 @@ import CatalogPanel from "./CatalogPanel";
 import { pageTransition } from "./pageTransition";
 import { useInteractionMotion } from "./useInteractionMotion";
 import CinematicChrome from "./CinematicChrome";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 import {
   BookOpen,
@@ -61,6 +57,12 @@ import {
 import { guidePath } from "../core/guide.mjs";
 import { PACK_INDEX, loadAllPacks } from "./packs";
 import type { Pack, Session, Library, SavedRoute } from "./types";
+
+const SavePlans = lazy(() => import("./SavePlans"));
+const StepEvidence = lazy(() => import("./StepEvidence"));
+const GuideFeedback = lazy(() => import("./GuideFeedback"));
+const RouteBrief = lazy(() => import("./RouteBrief"));
+
 type View = "library" | "game" | "play" | "records" | "settings";
 type Navigation = {
   view: View;
@@ -1721,10 +1723,16 @@ function GuideTree({
           <span role="status">{shareMessage}</span>
         </div>
       )}
-      <RouteBrief pack={pack} routeId={routeId} onJump={jump} />
-      <SavePlans pack={pack} routeId={routeId} onJump={jump} />
+      <Suspense fallback={null}>
+        <RouteBrief pack={pack} routeId={routeId} onJump={jump} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <SavePlans pack={pack} routeId={routeId} onJump={jump} />
+      </Suspense>
       <div className="guide-feedback">
-        <GuideFeedback pack={pack} routeId={routeId} />
+        <Suspense fallback={null}>
+          <GuideFeedback pack={pack} routeId={routeId} />
+        </Suspense>
         <span>
           跳转 GitHub，需要 GitHub
           账号；提交后公开显示。仅预填攻略信息，不附带本机记录。
@@ -1861,16 +1869,20 @@ function GuideTree({
                   {bookmark === choice.id ? "阅读书签在这里" : "标记读到这里"}
                 </button>
               )}
-              <GuideFeedback
-                pack={pack}
-                routeId={routeId}
-                choiceId={choice.id}
-              />
-              <StepEvidence
-                pack={pack}
-                routeId={routeId}
-                choiceId={choice.id}
-              />
+              <Suspense fallback={null}>
+                <GuideFeedback
+                  pack={pack}
+                  routeId={routeId}
+                  choiceId={choice.id}
+                />
+              </Suspense>
+              <Suspense fallback={null}>
+                <StepEvidence
+                  pack={pack}
+                  routeId={routeId}
+                  choiceId={choice.id}
+                />
+              </Suspense>
               {choice.optionsComplete === false && (
                 <p className="small-note">
                   仅列出已核对的目标选项，请按含义对照游戏。

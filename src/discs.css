@@ -11,7 +11,8 @@
 }
 @font-face {
   font-family: "Gallery Serif";
-  src: url("/fonts/gallery-title.ttf") format("truetype");
+  src: url("/fonts/gallery-title.woff2") format("woff2"),
+    url("/fonts/gallery-title.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
