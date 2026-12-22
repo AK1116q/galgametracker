@@ -1,0 +1,1282 @@
+{
+  "schemaVersion": "0.1",
+  "id": "koichoco-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "koichoco",
+    "title": "恋爱和选举和巧克力",
+    "aliases": [
+      "恋と選挙とチョコレート",
+      "Love, Elections, and Chocolate",
+      "恋选巧",
+      "恋爱选举巧克力",
+      "恋爱与选举与巧克力"
+    ]
+  },
+  "release": {
+    "id": "koichoco-pc",
+    "label": "2010 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "2010 年日文 PC 原版首周固定千里。带跳过标记的选项只在重玩时出现。高清版和英文新版取消该限制，本攻略的前置不适用于新版。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/sprite/koichoco.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/love-elections-and-chocolate-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "chisato",
+      "safeLabel": "住吉千里",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "michiru",
+      "safeLabel": "森下未散",
+      "entryChoiceId": "step-11",
+      "requiredEndingIds": [
+        "chisato-end"
+      ]
+    },
+    {
+      "id": "isara",
+      "safeLabel": "青海衣更",
+      "entryChoiceId": "step-11",
+      "requiredEndingIds": [
+        "chisato-end"
+      ]
+    },
+    {
+      "id": "mifuyu",
+      "safeLabel": "木场美冬",
+      "entryChoiceId": "step-11",
+      "requiredEndingIds": [
+        "chisato-end"
+      ]
+    },
+    {
+      "id": "satsuki",
+      "safeLabel": "东云皋月",
+      "entryChoiceId": "step-11",
+      "requiredEndingIds": [
+        "chisato-end"
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "选项 01",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "不由得心动了",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chisato",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "住吉千里 / 选项 01 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "千里",
+          "next": {
+            "kind": "choice",
+            "id": "step-03"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chisato",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "住吉千里 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "重玩 · 遗失物",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "回去拿",
+          "next": {
+            "kind": "choice",
+            "id": "step-04"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chisato",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "住吉千里 / 重玩 · 遗失物 · 第 3 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-04"
+      }
+    },
+    {
+      "id": "step-04",
+      "locator": "重玩 · 追赶",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "追上千里",
+          "next": {
+            "kind": "choice",
+            "id": "step-05"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chisato",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "住吉千里 / 重玩 · 追赶 · 第 4 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-05"
+      }
+    },
+    {
+      "id": "step-05",
+      "locator": "重玩 · 午餐",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "去吃汉堡",
+          "next": {
+            "kind": "choice",
+            "id": "step-06"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chisato",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "住吉千里 / 重玩 · 午餐 · 第 5 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-06"
+      }
+    },
+    {
+      "id": "step-06",
+      "locator": "重玩 · 回答",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "差不多吧",
+          "next": {
+            "kind": "choice",
+            "id": "step-07"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chisato",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "住吉千里 / 重玩 · 回答 · 第 6 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-07"
+      }
+    },
+    {
+      "id": "step-07",
+      "locator": "选项 07",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "看向千里",
+          "next": {
+            "kind": "choice",
+            "id": "step-08"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chisato",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "住吉千里 / 选项 07 · 第 7 步"
+        }
+      ]
+    },
+    {
+      "id": "step-08",
+      "locator": "重玩 · 心情",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "嫉妒",
+          "next": {
+            "kind": "choice",
+            "id": "step-09"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chisato",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "住吉千里 / 重玩 · 心情 · 第 8 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-09"
+      }
+    },
+    {
+      "id": "step-09",
+      "locator": "重玩 · 感受",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "感到不舒服",
+          "next": {
+            "kind": "choice",
+            "id": "step-10"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chisato",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "住吉千里 / 重玩 · 感受 · 第 9 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "choice",
+        "id": "step-10"
+      }
+    },
+    {
+      "id": "step-10",
+      "locator": "重玩 · 紧张",
+      "prompt": "解锁后出现，未出现可跳过",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "紧张感渐渐消失",
+          "next": {
+            "kind": "ending",
+            "id": "chisato-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chisato",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "住吉千里 / 重玩 · 紧张 · 第 10 步"
+        }
+      ],
+      "skipTo": {
+        "kind": "ending",
+        "id": "chisato-end"
+      }
+    },
+    {
+      "id": "step-11",
+      "locator": "二周目",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "从头开始，确认已保留千里通关记录。",
+          "next": {
+            "kind": "choice",
+            "id": "step-12"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "michiru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "森下未散 / 二周目 · 第 1 步"
+        },
+        {
+          "routeId": "isara",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "青海衣更 / 二周目 · 第 1 步"
+        },
+        {
+          "routeId": "mifuyu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木场美冬 / 二周目 · 第 1 步"
+        },
+        {
+          "routeId": "satsuki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东云皋月 / 二周目 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-12",
+      "locator": "选项 02",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "感到不合理",
+          "next": {
+            "kind": "choice",
+            "id": "step-13"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "michiru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "森下未散 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "isara",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "青海衣更 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "mifuyu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木场美冬 / 选项 02 · 第 2 步"
+        },
+        {
+          "routeId": "satsuki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东云皋月 / 选项 02 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-13",
+      "locator": "选项 03",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "皋月",
+          "next": {
+            "kind": "choice",
+            "id": "step-14"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "michiru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "森下未散 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "isara",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "青海衣更 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "mifuyu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木场美冬 / 选项 03 · 第 3 步"
+        },
+        {
+          "routeId": "satsuki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东云皋月 / 选项 03 · 第 3 步"
+        }
+      ]
+    },
+    {
+      "id": "step-14",
+      "locator": "选项 04",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "回去拿",
+          "next": {
+            "kind": "choice",
+            "id": "step-15"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "michiru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "森下未散 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "isara",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "青海衣更 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "mifuyu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木场美冬 / 选项 04 · 第 4 步"
+        },
+        {
+          "routeId": "satsuki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东云皋月 / 选项 04 · 第 4 步"
+        }
+      ]
+    },
+    {
+      "id": "step-15",
+      "locator": "选项 05",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "再迅速回头一次",
+          "next": {
+            "kind": "choice",
+            "id": "step-16"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "michiru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "森下未散 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "isara",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "青海衣更 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "mifuyu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木场美冬 / 选项 05 · 第 5 步"
+        },
+        {
+          "routeId": "satsuki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东云皋月 / 选项 05 · 第 5 步"
+        }
+      ]
+    },
+    {
+      "id": "step-16",
+      "locator": "选项 06",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "嫌麻烦，不追了",
+          "next": {
+            "kind": "choice",
+            "id": "step-17"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "自己也追上去",
+          "next": {
+            "kind": "choice",
+            "id": "step-18"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "michiru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "森下未散 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "isara",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "青海衣更 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "mifuyu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木场美冬 / 选项 06 · 第 6 步"
+        },
+        {
+          "routeId": "satsuki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东云皋月 / 选项 06 · 第 6 步"
+        }
+      ]
+    },
+    {
+      "id": "step-17",
+      "locator": "选项 07",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "回头",
+          "next": {
+            "kind": "ending",
+            "id": "michiru-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "michiru",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "森下未散 / 选项 07 · 第 7 步"
+        }
+      ]
+    },
+    {
+      "id": "step-18",
+      "locator": "选项 07",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "去吃汉堡",
+          "next": {
+            "kind": "choice",
+            "id": "step-19"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "可能会添麻烦，还是算了",
+          "next": {
+            "kind": "choice",
+            "id": "step-24"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "isara",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "青海衣更 / 选项 07 · 第 7 步"
+        },
+        {
+          "routeId": "mifuyu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木场美冬 / 选项 07 · 第 7 步"
+        },
+        {
+          "routeId": "satsuki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东云皋月 / 选项 07 · 第 7 步"
+        }
+      ]
+    },
+    {
+      "id": "step-19",
+      "locator": "选项 08",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "我在等青海",
+          "next": {
+            "kind": "choice",
+            "id": "step-20"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "isara",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "青海衣更 / 选项 08 · 第 8 步"
+        }
+      ]
+    },
+    {
+      "id": "step-20",
+      "locator": "选项 09",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "看向未散",
+          "next": {
+            "kind": "choice",
+            "id": "step-21"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "isara",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "青海衣更 / 选项 09 · 第 9 步"
+        }
+      ]
+    },
+    {
+      "id": "step-21",
+      "locator": "选项 10",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "安心",
+          "next": {
+            "kind": "choice",
+            "id": "step-22"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "isara",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "青海衣更 / 选项 10 · 第 10 步"
+        }
+      ]
+    },
+    {
+      "id": "step-22",
+      "locator": "选项 11",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "觉得她没有明白",
+          "next": {
+            "kind": "choice",
+            "id": "step-23"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "isara",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "青海衣更 / 选项 11 · 第 11 步"
+        }
+      ]
+    },
+    {
+      "id": "step-23",
+      "locator": "选项 12",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "感到与紧张不同的心跳",
+          "next": {
+            "kind": "ending",
+            "id": "isara-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "isara",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "青海衣更 / 选项 12 · 第 12 步"
+        }
+      ]
+    },
+    {
+      "id": "step-24",
+      "locator": "选项 08",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "感觉难以接近",
+          "next": {
+            "kind": "choice",
+            "id": "step-25"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "美得令人发呆",
+          "next": {
+            "kind": "choice",
+            "id": "step-27"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mifuyu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木场美冬 / 选项 08 · 第 8 步"
+        },
+        {
+          "routeId": "satsuki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东云皋月 / 选项 08 · 第 8 步"
+        }
+      ]
+    },
+    {
+      "id": "step-25",
+      "locator": "选项 09",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "看向猴子二人组",
+          "next": {
+            "kind": "choice",
+            "id": "step-26"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mifuyu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木场美冬 / 选项 09 · 第 9 步"
+        }
+      ]
+    },
+    {
+      "id": "step-26",
+      "locator": "选项 10",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "果然很意外",
+          "next": {
+            "kind": "ending",
+            "id": "mifuyu-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "mifuyu",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "木场美冬 / 选项 10 · 第 10 步"
+        }
+      ]
+    },
+    {
+      "id": "step-27",
+      "locator": "选项 09",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "看向叶月",
+          "next": {
+            "kind": "choice",
+            "id": "step-28"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "satsuki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东云皋月 / 选项 09 · 第 9 步"
+        }
+      ]
+    },
+    {
+      "id": "step-28",
+      "locator": "选项 10",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "看起来非常可爱",
+          "next": {
+            "kind": "ending",
+            "id": "satsuki-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "satsuki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "东云皋月 / 选项 10 · 第 10 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "chisato-end",
+      "safeLabel": "住吉千里",
+      "hiddenTitle": "住吉千里",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "michiru-end",
+      "safeLabel": "森下未散",
+      "hiddenTitle": "森下未散",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "isara-end",
+      "safeLabel": "青海衣更",
+      "hiddenTitle": "青海衣更",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "mifuyu-end",
+      "safeLabel": "木场美冬",
+      "hiddenTitle": "木场美冬",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "satsuki-end",
+      "safeLabel": "东云皋月",
+      "hiddenTitle": "东云皋月",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "chisato",
+        "michiru",
+        "isara",
+        "mifuyu",
+        "satsuki"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。2010 年日文 PC 原版首周固定千里。带跳过标记的选项只在重玩时出现。高清版和英文新版取消该限制，本攻略的前置不适用于新版。"
+    }
+  ]
+}
