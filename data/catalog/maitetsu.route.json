@@ -1,0 +1,453 @@
+{
+  "schemaVersion": "0.1",
+  "id": "maitetsu-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "maitetsu",
+    "title": "爱上火车",
+    "aliases": [
+      "まいてつ",
+      "Maitetsu",
+      "爱上火车"
+    ]
+  },
+  "release": {
+    "id": "maitetsu-pc",
+    "label": "2016 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "按 2016 年原版整理，不含 Last Run!!。共通篇末选一条主线，其余支线从标题画面的「读取故事」进入。最终篇需要全部七条路线。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/lose/maitetsu.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/maitetsu-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "hachiroku",
+      "safeLabel": "八六",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "hibiki",
+      "safeLabel": "日日姬",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "paulette",
+      "safeLabel": "波莱特",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "makura",
+      "safeLabel": "真暗",
+      "entryChoiceId": "step-03",
+      "requiredEndingIds": [
+        "hachiroku-end"
+      ]
+    },
+    {
+      "id": "nagi",
+      "safeLabel": "凪与深美",
+      "entryChoiceId": "step-04",
+      "requiredEndingIds": [
+        "hachiroku-end"
+      ]
+    },
+    {
+      "id": "kisaki",
+      "safeLabel": "稀咲",
+      "entryChoiceId": "step-05",
+      "requiredEndingIds": [
+        "hibiki-end"
+      ]
+    },
+    {
+      "id": "reina",
+      "safeLabel": "玲奈",
+      "entryChoiceId": "step-06",
+      "requiredEndingIds": [
+        "paulette-end"
+      ]
+    },
+    {
+      "id": "grand",
+      "safeLabel": "最终篇",
+      "entryChoiceId": "step-07",
+      "requiredEndingIds": [
+        "hachiroku-end",
+        "hibiki-end",
+        "paulette-end",
+        "makura-end",
+        "nagi-end",
+        "kisaki-end",
+        "reina-end"
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "标题画面",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "选择「読む」进入共通路线。",
+          "next": {
+            "kind": "choice",
+            "id": "step-02"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "hachiroku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "八六 / 标题画面 · 第 1 步"
+        },
+        {
+          "routeId": "hibiki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "日日姬 / 标题画面 · 第 1 步"
+        },
+        {
+          "routeId": "paulette",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "波莱特 / 标题画面 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "共通篇末",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "参考八六的意见",
+          "next": {
+            "kind": "ending",
+            "id": "hachiroku-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "参考日日姬的意见",
+          "next": {
+            "kind": "ending",
+            "id": "hibiki-end"
+          }
+        },
+        {
+          "id": "item-3",
+          "text": "参考波莱特的意见",
+          "next": {
+            "kind": "ending",
+            "id": "paulette-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "hachiroku",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "八六 / 共通篇末 · 第 2 步"
+        },
+        {
+          "routeId": "hibiki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "日日姬 / 共通篇末 · 第 2 步"
+        },
+        {
+          "routeId": "paulette",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-3"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "波莱特 / 共通篇末 · 第 2 步"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "locator": "标题画面",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "打开「読む」，选择「真闇ルート」并读到片尾。",
+          "next": {
+            "kind": "ending",
+            "id": "makura-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "makura",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "真暗 / 标题画面 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "locator": "标题画面",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "打开「読む」，选择「凪＆ふかみルート」并读到片尾。",
+          "next": {
+            "kind": "ending",
+            "id": "nagi-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "nagi",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "凪与深美 / 标题画面 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "locator": "标题画面",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "打开「読む」，选择「稀咲ルート」并读到片尾。",
+          "next": {
+            "kind": "ending",
+            "id": "kisaki-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "kisaki",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "稀咲 / 标题画面 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "locator": "标题画面",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "打开「読む」，选择「れいなルート」并读到片尾。",
+          "next": {
+            "kind": "ending",
+            "id": "reina-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "reina",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "玲奈 / 标题画面 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-07",
+      "locator": "标题画面",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "打开「読む」，选择「グランドルート」并读到片尾。",
+          "next": {
+            "kind": "ending",
+            "id": "grand-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "grand",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "最终篇 / 标题画面 · 第 1 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "hachiroku-end",
+      "safeLabel": "八六",
+      "hiddenTitle": "八六",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "hibiki-end",
+      "safeLabel": "日日姬",
+      "hiddenTitle": "日日姬",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "paulette-end",
+      "safeLabel": "波莱特",
+      "hiddenTitle": "波莱特",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "makura-end",
+      "safeLabel": "真暗",
+      "hiddenTitle": "真暗",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "nagi-end",
+      "safeLabel": "凪与深美",
+      "hiddenTitle": "凪与深美",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "kisaki-end",
+      "safeLabel": "稀咲",
+      "hiddenTitle": "稀咲",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "reina-end",
+      "safeLabel": "玲奈",
+      "hiddenTitle": "玲奈",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "grand-end",
+      "safeLabel": "最终篇",
+      "hiddenTitle": "最终篇",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "hachiroku",
+        "hibiki",
+        "paulette",
+        "makura",
+        "nagi",
+        "kisaki",
+        "reina",
+        "grand"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。按 2016 年原版整理，不含 Last Run!!。共通篇末选一条主线，其余支线从标题画面的「读取故事」进入。最终篇需要全部七条路线。"
+    }
+  ]
+}

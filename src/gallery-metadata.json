@@ -966,5 +966,22 @@
       "source": "https://bgm.tv/subject/121488",
       "checkedAt": "2026-12-22"
     }
+  },
+  "maitetsu": {
+    "subjectId": 143128,
+    "title": "まいてつ",
+    "score": 6.8,
+    "votes": 1164,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/143128",
+    "comment": "回到故乡的双铁与铁路人偶八六，一起寻找老铁路的出路。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "Lose",
+      "year": "2016",
+      "source": "https://bgm.tv/subject/143128",
+      "checkedAt": "2026-12-22"
+    }
   }
 }
