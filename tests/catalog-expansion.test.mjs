@@ -14,7 +14,9 @@ const packs = readdirSync(directory)
   .filter((name) => name.endsWith(".route.json"))
   .map((name) => JSON.parse(readFileSync(new URL(name, directory), "utf8")))
   .filter((pack) =>
-    pack.reviews.some((review) => review.date === "2026-11-12"),
+    pack.reviews.some((review) =>
+      ["2026-11-12", "2026-12-22"].includes(review.date),
+    ),
   );
 
 for (const pack of packs) {

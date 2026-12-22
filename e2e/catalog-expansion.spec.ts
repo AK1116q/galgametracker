@@ -7,8 +7,8 @@ const works = readdirSync("data/catalog")
   .filter((name) => name.endsWith(".route.json"))
   .map((name) => JSON.parse(readFileSync(`data/catalog/${name}`, "utf8")))
   .filter((pack) =>
-    pack.reviews.some(
-      (review: { date: string }) => review.date === "2026-11-12",
+    pack.reviews.some((review: { date: string }) =>
+      ["2026-11-12", "2026-12-22"].includes(review.date),
     ),
   );
 const workCount = Object.keys(
@@ -16,7 +16,7 @@ const workCount = Object.keys(
 ).length;
 
 for (const width of [320, 375]) {
-  test(`narrow catalog footer keeps six-page navigation clear at ${width}px`, async ({
+  test(`narrow catalog footer keeps pagination clear at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 844 });
