@@ -1034,5 +1034,22 @@
       "source": "https://bgm.tv/subject/255032",
       "checkedAt": "2026-12-22"
     }
+  },
+  "amairo-chocolate": {
+    "subjectId": 290343,
+    "title": "あまいろショコラータ",
+    "score": 6.3,
+    "votes": 921,
+    "source": "https://github.com/bangumi/Archive/releases/download/archive/dump-2026-12-15.210342Z.zip",
+    "checkedAt": "2026-12-15",
+    "url": "https://bgm.tv/subject/290343",
+    "comment": "搬到新城镇的少年发现，咖啡店员头顶的耳朵似乎只有他看得见。",
+    "scope": "Bangumi 游戏条目评分（归档快照）",
+    "production": {
+      "developer": "きゃべつそふと",
+      "year": "2020",
+      "source": "https://bgm.tv/subject/290343",
+      "checkedAt": "2026-12-22"
+    }
   }
 }

@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "0.1",
+  "id": "amairo-chocolate-pc",
+  "revision": 1,
+  "synthetic": false,
+  "status": "source_checked",
+  "game": {
+    "id": "amairo-chocolate",
+    "title": "巧可甜恋",
+    "aliases": [
+      "あまいろショコラータ",
+      "Amairo Chocolate",
+      "Amairo Chocolata"
+    ]
+  },
+  "release": {
+    "id": "amairo-chocolate-pc",
+    "label": "2020 PC 原版 · 本篇",
+    "locale": "zh-CN"
+  },
+  "notes": [
+    "共通篇只有一个分歧。先读两条个人线及友情结局，再回标题画面进入追加篇。",
+    "只列推荐走法。选项按含义译为中文，措辞可能与汉化不同。省略不改变结局的画面差分。",
+    "公开攻略交叉核对，未实机通关。"
+  ],
+  "sources": [
+    {
+      "id": "seiya",
+      "kind": "public_reference",
+      "reference": "https://seiya-saiga.com/game/cabbage/amachoco.html",
+      "permission": "按 PC 版公开攻略整理菜单操作、选项含义和结局条件。"
+    },
+    {
+      "id": "nook",
+      "kind": "public_reference",
+      "reference": "https://www.nookgaming.com/amairo-chocolate-walkthrough-guide/",
+      "permission": "核对路线结构及解锁方式，版本差异见说明。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "chieri",
+      "safeLabel": "千绘莉",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "mikuri",
+      "safeLabel": "美久里（みくり）",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "friends",
+      "safeLabel": "友情结局",
+      "entryChoiceId": "step-01",
+      "requiredEndingIds": []
+    },
+    {
+      "id": "extra",
+      "safeLabel": "双人追加篇",
+      "entryChoiceId": "step-02",
+      "requiredEndingIds": [
+        "chieri-end",
+        "mikuri-end",
+        "friends-end"
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "step-01",
+      "locator": "选项 01",
+      "prompt": "选择对应含义",
+      "kind": "choice",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "和千绘莉一起",
+          "next": {
+            "kind": "ending",
+            "id": "chieri-end"
+          }
+        },
+        {
+          "id": "item-2",
+          "text": "和美久里（みくり）一起",
+          "next": {
+            "kind": "ending",
+            "id": "mikuri-end"
+          }
+        },
+        {
+          "id": "item-3",
+          "text": "和大家一起",
+          "next": {
+            "kind": "ending",
+            "id": "friends-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "chieri",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "千绘莉 / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "mikuri",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-2"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "美久里（みくり） / 选项 01 · 第 1 步"
+        },
+        {
+          "routeId": "friends",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-3"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "友情结局 / 选项 01 · 第 1 步"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "locator": "标题画面",
+      "prompt": "阅读／操作步骤",
+      "kind": "instruction",
+      "orderKnown": false,
+      "optionsComplete": false,
+      "options": [
+        {
+          "id": "item-1",
+          "text": "点新增的「ハーレム」按钮，读完双人篇。",
+          "next": {
+            "kind": "ending",
+            "id": "extra-end"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "routeId": "extra",
+          "when": {
+            "all": []
+          },
+          "recommendedOptionIds": [
+            "item-1"
+          ],
+          "sourceId": "seiya",
+          "sourceLocator": "双人追加篇 / 标题画面 · 第 1 步"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "chieri-end",
+      "safeLabel": "千绘莉",
+      "hiddenTitle": "千绘莉",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "mikuri-end",
+      "safeLabel": "美久里（みくり）",
+      "hiddenTitle": "美久里（みくり）",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "friends-end",
+      "safeLabel": "友情结局",
+      "hiddenTitle": "友情结局",
+      "spoilerLevel": 1
+    },
+    {
+      "id": "extra-end",
+      "safeLabel": "双人追加篇",
+      "hiddenTitle": "双人追加篇",
+      "spoilerLevel": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "公开资料核对（非实机）",
+      "date": "2026-12-22",
+      "routeIds": [
+        "chieri",
+        "mikuri",
+        "friends",
+        "extra"
+      ],
+      "method": "source_crosscheck",
+      "evidence": "按誠也 PC 攻略整理操作顺序，并与 NookGaming 的路线及结局说明对照。共通篇只有一个分歧。先读两条个人线及友情结局，再回标题画面进入追加篇。"
+    }
+  ]
+}
