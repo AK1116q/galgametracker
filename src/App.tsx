@@ -10,6 +10,7 @@ import { reviewInfo, findGuideNodes } from "../core/guide-info.mjs";
 import { CoverSources } from "./GameCover";
 import DiscLibrary, { GameIndex } from "./DiscLibrary";
 import Turntable from "./Turntable";
+import metadata from "./gallery-metadata.json";
 import CatalogPanel from "./CatalogPanel";
 import { pageTransition } from "./pageTransition";
 import { useInteractionMotion } from "./useInteractionMotion";
@@ -20,6 +21,7 @@ import {
   useCallback,
   useEffect,
   useImperativeHandle,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -38,6 +40,9 @@ import {
   Check,
   CheckCircle,
   CaretRight,
+  VinylRecord,
+  Playlist,
+  ArrowUp,
   DownloadSimple,
   UploadSimple,
   Clock,
@@ -335,7 +340,10 @@ export default function App() {
   useInteractionMotion();
   // Only a successfully read or saved library is safe to export.
   const [snapshot, setSnapshot] = useState<Library | null>(null);
-  const library = useMemo<Library>(() => snapshot ?? emptyLibrary(), [snapshot]);
+  const library = useMemo<Library>(
+    () => snapshot ?? emptyLibrary(),
+    [snapshot],
+  );
   const [storageProblem, setStorageProblem] = useState("");
   const [restoring, setRestoring] = useState(true);
   const storageRead = useRef(0);
@@ -361,6 +369,7 @@ export default function App() {
   const [menu, setMenu] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   const importRef = useRef<HTMLInputElement>(null);
+  const jumpToReading = useRef<() => void>(null);
   const packs = useMemo(
     () => [
       ...builtins,
@@ -464,7 +473,8 @@ export default function App() {
   }, [toast]);
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === STORAGE_KEY || event.key === null) void restoreStorage();
+      if (event.key === STORAGE_KEY || event.key === null)
+        void restoreStorage();
     };
     window.addEventListener("storage", onStorage);
     void restoreStorage();
@@ -588,7 +598,8 @@ export default function App() {
       () => {
         setNavigation(destination);
         setMenu(false);
-        window.scrollTo(0, 0);
+        if (view !== "game" || next !== "game" || !destination.target)
+          window.scrollTo(0, 0);
       },
       {
         shareDisc:
@@ -808,7 +819,18 @@ export default function App() {
     );
   }
 
-  const nav = [{ id: "library" as View, label: "我的游戏库", Icon: BookOpen }];
+  const onRecord = view === "game" && !!knownMeta;
+  const readingTarget =
+    onRecord &&
+    navigation.target &&
+    selectedPacks.some((pack) =>
+      pack.routes.some((r) => `${packKey(pack)}/${r.id}` === navigation.target),
+    );
+  const hasBookmark =
+    readingTarget &&
+    library.bookmarks?.some(
+      (b) => `${b.packKey}/${b.routeId}` === navigation.target,
+    );
   return (
     <div
       data-view={view}
@@ -822,26 +844,42 @@ export default function App() {
         <aside className={`sidebar ${menu ? "open" : ""}`} inert={entering}>
           <div className="sidebar-label">我的空间</div>
           <nav aria-label="主导航">
-            {nav.map(({ id, label, Icon }) => (
-              <button
-                key={id}
-                data-view-link={id}
-                className={`nav-item ${view === id || (id === "library" && view === "game") ? "active" : ""}`}
-                onClick={() => {
-                  if (id === "play" && !active && recent) resume(recent);
-                  else navigate(id);
-                }}
-              >
-                <Icon size={20} weight={view === id ? "fill" : "regular"} />
-                {label}
-                {id === "library" && (
+            <button
+              data-view-link="library"
+              className={onRecord ? "nav-item back-link" : "nav-item"}
+              onClick={() => navigate("library")}
+            >
+              {onRecord ? (
+                <>
+                  <ArrowLeft size={19} />
+                  返回游戏库
+                </>
+              ) : (
+                <>
+                  <BookOpen size={20} />
+                  我的游戏库
                   <span className="nav-count">
                     {allGames.filter((g) => g.id !== "demo-game").length}
                   </span>
-                )}
-              </button>
-            ))}
+                </>
+              )}
+            </button>
           </nav>
+          {onRecord && (
+            <div className="record-brand" aria-hidden="true">
+              <VinylRecord size={24} weight="fill" />
+              Galgame Archive
+            </div>
+          )}
+          {readingTarget && (
+            <button
+              className="guide-jump"
+              onClick={() => jumpToReading.current?.()}
+            >
+              {hasBookmark ? "继续阅读" : "跳到步骤"}
+              <ArrowDown size={16} />
+            </button>
+          )}
           <div className="sidebar-label second-label">整理与维护</div>
           <button
             className={`nav-item ${view === "settings" ? "active" : ""}`}
@@ -878,35 +916,36 @@ export default function App() {
         </aside>
       )}
       <div className="main-shell">
-        <header className="topbar">
-          <div className="breadcrumb">
-            <button
-              className="mobile-menu icon-button"
-              aria-label="打开导航"
-              onClick={() => setMenu(!menu)}
-            >
-              <List size={23} />
-            </button>
-            <span>攻略站</span>
-            <CaretRight size={12} />
-            <strong>
-              {
+        {view !== "game" && (
+          <header className="topbar">
+            <div className="breadcrumb">
+              <button
+                className="mobile-menu icon-button"
+                aria-label="打开导航"
+                onClick={() => setMenu(!menu)}
+              >
+                <List size={23} />
+              </button>
+              <span>攻略站</span>
+              <CaretRight size={12} />
+              <strong>
                 {
-                  library: "游戏库",
-                  game: "游戏详情",
-                  play: "路线导航",
-                  records: "游玩记录",
+                  {
+                    library: "游戏库",
+                    play: "路线导航",
+                    records: "游玩记录",
 
-                  settings: "数据与设置",
-                }[view]
-              }
-            </strong>
-          </div>
-          <span className="topbar-right">
-            <ShieldCheck size={16} />
-            游客使用
-          </span>
-        </header>
+                    settings: "数据与设置",
+                  }[view]
+                }
+              </strong>
+            </div>
+            <span className="topbar-right">
+              <ShieldCheck size={16} />
+              游客使用
+            </span>
+          </header>
+        )}
         <main
           inert={entering}
           ref={mainRef}
@@ -1109,6 +1148,7 @@ export default function App() {
               <GameView
                 key={gameId}
                 game={knownMeta.game}
+                jumpToReading={jumpToReading}
                 packs={selectedPacks}
                 loading={!problem && !gameReady}
                 chapter={navigation.chapter}
@@ -1119,7 +1159,6 @@ export default function App() {
                 library={library}
                 start={start}
                 resume={resume}
-                back={() => navigate("library")}
               />
             ) : (
               <Empty
@@ -1354,11 +1393,13 @@ export default function App() {
             </>
           )}
         </main>
-        <footer className="page-footer">
-          <span>Galgame Archive</span>
-          <span></span>
-          <span>LOCAL FIRST · v0.1</span>
-        </footer>
+        {view !== "game" && (
+          <footer className="page-footer">
+            <span>Galgame Archive</span>
+            <span></span>
+            <span>LOCAL FIRST · v0.1</span>
+          </footer>
+        )}
       </div>
       <input
         ref={importRef}
@@ -1395,6 +1436,7 @@ function chapterOf(pack: Pack) {
 function GameView({
   loading,
   game,
+  jumpToReading,
   packs,
   chapter: selectedChapter,
   toggleFavorite,
@@ -1404,9 +1446,9 @@ function GameView({
   library,
   start,
   resume,
-  back,
 }: {
   loading: boolean;
+  jumpToReading: Ref<() => void>;
   game: Pack["game"];
   packs: Pack[];
   chapter: string;
@@ -1417,13 +1459,41 @@ function GameView({
   library: Library;
   start: (p: Pack, r: string, e: string[]) => void;
   resume: (s: Session) => void;
-  back: () => void;
 }) {
   const wa2 = game.id === "white-album-2";
   const chapter = selectedChapter || (wa2 ? "" : "other");
-  const setChapter = (value: string) => select(value, "");
-  const setTarget = (value: string) => select(chapter, value);
+  const guideStart = useRef<HTMLDivElement>(null);
+  const chapterMenu = useRef<HTMLElement>(null);
+  const routeMenu = useRef<HTMLElement>(null);
+  const requestedRoute = useRef("");
+  const requestedChapter = useRef("");
   const [ready, setReady] = useState(false);
+  function showGuide() {
+    guideStart.current?.scrollIntoView();
+    guideStart.current?.focus({ preventScroll: true });
+  }
+  function setChapter(value: string) {
+    if (value === chapter && !target) return;
+    requestedChapter.current = value;
+    setReady(false);
+    select(value, "");
+  }
+  // Only follow an explicit choice. History and shared links keep their
+  // normal entry position, including the mobile reading shortcut.
+  useLayoutEffect(() => {
+    if (target && target === requestedRoute.current) {
+      showGuide();
+    } else if (
+      chapter &&
+      chapter === requestedChapter.current &&
+      matchMedia("(max-width: 840px)").matches
+    ) {
+      chapterMenu.current?.scrollIntoView();
+    }
+    requestedRoute.current = "";
+    requestedChapter.current = "";
+  }, [chapter, target]);
+  const production = metadata[game.id as keyof typeof metadata]?.production;
   const stepCounts = useMemo(
     () =>
       new Map(
@@ -1460,10 +1530,13 @@ function GameView({
     : [{ id: "other", label: "已收录攻略", note: "" }];
   const available = packs.filter((p) => chapterOf(p) === chapter);
   const invalidChapter = !!chapter && !chapters.some((c) => c.id === chapter);
-  const selected = available
-    .flatMap((pack) => pack.routes.map((route) => ({ pack, route })))
-    .find(({ pack, route }) => `${packKey(pack)}/${route.id}` === target);
-  const jumpToReading = useRef<() => void>(null);
+  const options = available.flatMap((pack) =>
+    pack.routes.map((route) => ({ pack, route })),
+  );
+  const selected = options.find(
+    ({ pack, route }) => `${packKey(pack)}/${route.id}` === target,
+  );
+
   const bookmark = library.bookmarks?.find(
     (b) => `${b.packKey}/${b.routeId}` === target,
   )?.choiceId;
@@ -1477,205 +1550,242 @@ function GameView({
           s.routeId === selected.route.id &&
           !s.completed,
       );
+  const isFavorite =
+    library.favorites?.some((f) => `${f.packKey}/${f.routeId}` === target) ??
+    false;
   return (
-    <>
-      <div className="game-navigation">
-        <button className="back-link" onClick={back}>
-          <ArrowLeft size={16} />
-          返回游戏库
-        </button>
-        {selected && (
-          <button
-            className="guide-jump"
-            onClick={() => jumpToReading.current?.()}
+    <div className="game-workspace">
+      <Turntable
+        game={game}
+        chapters={chapters}
+        chapter={chapter}
+        route={selected?.route.safeLabel}
+      />
+      <div className="game-workspace__content">
+        <div className="page-heading">
+          <h1>{game.title}</h1>
+          {production && (
+            <p className="record-credits">
+              <span>{production.developer}</span>
+              <span>{production.year}</span>
+            </p>
+          )}
+        </div>
+        {(chapters.length > 1 || invalidChapter) && (
+          <section
+            ref={chapterMenu}
+            className="chapter-picker"
+            aria-label="选择篇章"
+            data-compact={!!chapter && !invalidChapter}
           >
-            {bookmark ? "继续阅读" : "跳到步骤"}
-            <ArrowDown size={16} />
-          </button>
-        )}
-      </div>
-      <div className="game-workspace">
-        <Turntable game={game} chapters={chapters} chapter={chapter} />
-        <div className="game-workspace__content">
-          <div className="page-heading">
-            <div>
-              <h1>{game.title}</h1>
-              <p>选择篇章，再选择目标结局。</p>
-            </div>
-          </div>
-          <section className="chapter-picker" aria-label="选择篇章">
-            <h2>1. 选择篇章</h2>
+            <h2>
+              <Playlist size={21} />
+              篇章目录
+            </h2>
             <div className="chapter-options">
-              {chapters.map((c) => (
+              {chapters.map((c, i) => (
                 <button
                   key={c.id}
                   className={`chapter-button ${chapter === c.id ? "selected" : ""}`}
                   aria-pressed={chapter === c.id}
-                  onClick={() => {
-                    setChapter(c.id);
-                    setReady(false);
-                  }}
+                  onClick={() => setChapter(c.id)}
                 >
-                  <strong>{c.label}</strong>
-                  <span>{c.note}</span>
+                  <span className="track-index" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="track-copy">
+                    <strong>{c.label}</strong>
+                    {c.note && <small>{c.note}</small>}
+                  </span>
+                  <CaretRight size={18} aria-hidden="true" />
                 </button>
               ))}
             </div>
           </section>
-          {!packs.length ? (
-            loading && (
-              <p className="small-note" role="status">
-                正在加载攻略数据…
-              </p>
-            )
-          ) : invalidChapter ? (
-            <Notice>链接中的篇章不存在，请重新选择篇章。</Notice>
-          ) : target && !selected ? (
-            <Notice>此攻略版本或路线不可用，请重新选择目标结局。</Notice>
-          ) : null}
-          {chapter === "ic" && (
-            <section className="chapter-info">
-              <h2>IC 没有选项</h2>
-              <p>按顺序阅读即可。完成 IC 后进入 CC。</p>
-              <button
-                className="button secondary"
-                onClick={() => setChapter("cc")}
-              >
-                查看 CC 攻略
-              </button>
-            </section>
-          )}
-          {!!packs.length && chapter && !invalidChapter && chapter !== "ic" && (
-            <section className="target-picker">
-              <h2>2. 选择目标结局</h2>
-              <div className="chapter-options">
-                {available.flatMap((pack) =>
-                  pack.routes.map((route) => (
-                    <button
-                      key={`${packKey(pack)}/${route.id}`}
-                      aria-pressed={target === `${packKey(pack)}/${route.id}`}
-                      className={`chapter-button ${target === `${packKey(pack)}/${route.id}` ? "selected" : ""}`}
-                      onClick={() => {
-                        setTarget(`${packKey(pack)}/${route.id}`);
-                        setReady(false);
-                      }}
-                    >
+        )}
+        {!packs.length ? (
+          loading && (
+            <p className="small-note" role="status">
+              正在加载攻略数据…
+            </p>
+          )
+        ) : invalidChapter ? (
+          <Notice>链接中的篇章不存在，请重新选择篇章。</Notice>
+        ) : target && !selected ? (
+          <Notice>此攻略版本或路线不可用，请重新选择目标结局。</Notice>
+        ) : null}
+        {chapter === "ic" && (
+          <section className="chapter-info">
+            <h2>IC 没有选项</h2>
+            <p>按顺序阅读即可。完成 IC 后进入 CC。</p>
+            <button
+              className="button secondary"
+              onClick={() => setChapter("cc")}
+            >
+              查看 CC 攻略
+            </button>
+          </section>
+        )}
+        {!!packs.length && chapter && !invalidChapter && chapter !== "ic" && (
+          <section
+            className="target-picker"
+            ref={routeMenu}
+            aria-label="选择目标结局"
+            aria-describedby={
+              chapter === "coda" ? "coda-requirement" : undefined
+            }
+          >
+            <h2>
+              <Playlist size={21} />
+              攻略路线 <span>共 {options.length} 条</span>
+            </h2>
+            <div className="chapter-options">
+              {options.map(({ pack, route }, i) => {
+                const id = `${packKey(pack)}/${route.id}` as const;
+                // The Coda chapter already lists its shared prerequisite.
+                const required = route.requiredEndingIds
+                  .filter(
+                    (id) => chapter !== "coda" || id !== "setsuna-cc-completed",
+                  )
+                  .map(
+                    (ending) =>
+                      pack.endings.find((e) => e.id === ending)?.safeLabel ??
+                      ending,
+                  );
+                return (
+                  <button
+                    key={id}
+                    aria-pressed={target === id}
+                    className={`chapter-button ${target === id ? "selected" : ""}`}
+                    onClick={() => {
+                      if (target === id) {
+                        showGuide();
+                      } else {
+                        requestedRoute.current = id;
+                        select(chapter, id);
+                      }
+                    }}
+                  >
+                    <span className="track-index" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="track-copy">
                       <strong>{route.safeLabel}</strong>
-                      <span>
-                        {stepCounts.get(`${packKey(pack)}/${route.id}`)}{" "}
-                        个攻略步骤
-                      </span>
-                      <small>
-                        前置：
-                        {route.requiredEndingIds
-                          .map(
-                            (id) =>
-                              pack.endings.find((e) => e.id === id)
-                                ?.safeLabel ?? id,
-                          )
-                          .join("、") || "无"}
-                      </small>
-                    </button>
-                  )),
-                )}
-              </div>
-              <p className="small-note">
-                {chapter === "cc"
-                  ? "6 个结局。千晶 True Ending 需要先通关千晶 Normal Ending。"
-                  : chapter === "coda"
-                    ? "4 个结局。完成 CC 雪菜结局后进入 Coda。"
-                    : ""}
+                      {required.length > 0 && (
+                        <small>前置：{required.join("、")}</small>
+                      )}
+                    </span>
+                    <span className="track-steps">{stepCounts.get(id)} 步</span>
+                    <CaretRight size={17} aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
+            {chapter === "coda" && (
+              <p className="small-note" id="coda-requirement">
+                完成 CC 雪菜结局后进入 Coda。
               </p>
-            </section>
-          )}
-          {selected && (
-            <>
+            )}
+          </section>
+        )}
+        {selected && (
+          <>
+            <div
+              ref={guideStart}
+              tabIndex={-1}
+              role="group"
+              aria-label={`${selected.route.safeLabel} 攻略操作`}
+              className="record-actions"
+            >
+              <button
+                className="text-button"
+                onClick={() => {
+                  routeMenu.current?.scrollIntoView();
+                  routeMenu.current
+                    ?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')
+                    ?.focus();
+                }}
+              >
+                <ArrowUp size={16} />
+                切换路线
+              </button>
               <button
                 className="button secondary favorite-toggle"
-                aria-pressed={
-                  !!library.favorites?.some(
-                    (f) =>
-                      f.packKey === packKey(selected.pack) &&
-                      f.routeId === selected.route.id,
-                  )
-                }
+                aria-pressed={isFavorite}
                 onClick={() => toggleFavorite(selected.pack, selected.route.id)}
               >
-                <BookmarkSimple size={18} />
-                {library.favorites?.some(
-                  (f) =>
-                    f.packKey === packKey(selected.pack) &&
-                    f.routeId === selected.route.id,
-                )
-                  ? "已收藏 · 点击取消"
-                  : "收藏攻略"}
+                <BookmarkSimple
+                  size={18}
+                  weight={isFavorite ? "fill" : "regular"}
+                />
+                {isFavorite ? "已收藏 · 点击取消" : "收藏攻略"}
               </button>
-              <GuideTree
-                key={target}
-                pack={selected.pack}
-                routeId={selected.route.id}
-                bookmark={bookmark}
-                jumpToReading={jumpToReading}
-                onBookmark={(choiceId) =>
-                  bookmarkRoute(selected.pack, selected.route.id, choiceId)
-                }
-              />
-              <section className="tracking-tools">
-                <h2>记录进度（可选）</h2>
-                <p>
-                  查看攻略无需记录。开启后，可以逐次保存你在游戏中的实际选择。
-                </p>
-                {previous ? (
+            </div>
+            <GuideTree
+              key={target}
+              pack={selected.pack}
+              routeId={selected.route.id}
+              bookmark={bookmark}
+              jumpToReading={jumpToReading}
+              onBookmark={(choiceId) =>
+                bookmarkRoute(selected.pack, selected.route.id, choiceId)
+              }
+            />
+            <section className="tracking-tools">
+              <h2>记录进度（可选）</h2>
+              <p>
+                查看攻略无需记录。开启后，可以逐次保存你在游戏中的实际选择。
+              </p>
+              {previous ? (
+                <button
+                  className="button secondary"
+                  onClick={() => resume(previous)}
+                >
+                  继续已有记录
+                </button>
+              ) : (
+                <>
+                  {selected.route.requiredEndingIds.length > 0 && (
+                    <label className="check-label">
+                      <input
+                        type="checkbox"
+                        checked={ready}
+                        onChange={(e) => setReady(e.target.checked)}
+                      />
+                      我已完成：
+                      {selected.route.requiredEndingIds
+                        .map(
+                          (id) =>
+                            selected.pack.endings.find((e) => e.id === id)
+                              ?.safeLabel ?? id,
+                        )
+                        .join("、")}
+                    </label>
+                  )}
                   <button
                     className="button secondary"
-                    onClick={() => resume(previous)}
+                    disabled={
+                      selected.pack.status === "withdrawn" ||
+                      (selected.route.requiredEndingIds.length > 0 && !ready)
+                    }
+                    onClick={() =>
+                      start(
+                        selected.pack,
+                        selected.route.id,
+                        selected.route.requiredEndingIds,
+                      )
+                    }
                   >
-                    继续已有记录
+                    开始记录进度
                   </button>
-                ) : (
-                  <>
-                    {selected.route.requiredEndingIds.length > 0 && (
-                      <label className="check-label">
-                        <input
-                          type="checkbox"
-                          checked={ready}
-                          onChange={(e) => setReady(e.target.checked)}
-                        />
-                        我已完成：
-                        {selected.route.requiredEndingIds
-                          .map(
-                            (id) =>
-                              selected.pack.endings.find((e) => e.id === id)
-                                ?.safeLabel ?? id,
-                          )
-                          .join("、")}
-                      </label>
-                    )}
-                    <button
-                      className="button secondary"
-                      disabled={
-                        selected.pack.status === "withdrawn" ||
-                        (selected.route.requiredEndingIds.length > 0 && !ready)
-                      }
-                      onClick={() =>
-                        start(
-                          selected.pack,
-                          selected.route.id,
-                          selected.route.requiredEndingIds,
-                        )
-                      }
-                    >
-                      开始记录进度
-                    </button>
-                  </>
-                )}
-              </section>
-              <SourceDetails pack={selected.pack} />
-            </>
-          )}
-        </div>
+                </>
+              )}
+            </section>
+            <SourceDetails pack={selected.pack} />
+          </>
+        )}
       </div>
-    </>
+    </div>
   );
 }
 

@@ -60,7 +60,11 @@ test("failed cover requests still allow pagination, guide opening and returning"
   await shelfReady(page);
   await expect(page.locator(".disc-library")).toHaveAttribute("data-page", "2");
   await page.locator(".disc-stage").press("Enter");
-  await expect(page.locator(".game-workspace h1")).toBeVisible();
+  const title = page.locator(".game-workspace h1");
+  await expect(title).toBeVisible();
+  const label = page.locator(".turntable .disc-print strong");
+  await expect(label).toBeVisible();
+  await expect(label).toHaveText(await title.innerText());
   await page.getByRole("button", { name: "返回游戏库", exact: true }).click();
   await shelfReady(page);
   expect(errors).toEqual([]);

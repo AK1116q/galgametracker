@@ -45,3 +45,4 @@ import "./editorial.css";
 import "./gallery.css";
 
 import "./turntable.css";
+import "./record-page.css";

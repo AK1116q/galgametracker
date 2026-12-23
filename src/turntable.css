@@ -1,257 +1,371 @@
-.app-shell[data-view="game"] main {
-  width: 94%;
-  max-width: 2200px;
-}
-.game-workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(32px, 4vw, 88px);
-  align-items: start;
-  padding-top: 8px;
-}
-.game-workspace__content {
-  min-width: 0;
-  padding-top: 20px;
-}
-.game-workspace__content .page-heading {
-  margin-top: 0;
-}
-.game-workspace__content .page-heading h1 {
-  font-size: clamp(38px, 3.4vw, 68px);
-  line-height: 1.2;
-}
-.game-workspace__content .chapter-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-.game-workspace__content .chapter-button {
+/* The record, metal edge and arm share a 600 x 492 deck. Only the
+   platter turns. The reflections and tonearm stay under the same light. */
+.turntable {
+  container-type: inline-size;
   width: 100%;
   min-width: 0;
-}
-.turntable {
   position: sticky;
-  top: 96px;
-  min-width: 0;
   align-self: start;
 }
 .turntable__deck {
   position: relative;
-  width: 100%;
-  aspect-ratio: 500 / 480;
+  aspect-ratio: 600 / 492;
+  isolation: isolate;
+  border-radius: 4% / 4.9%;
+  background:
+    linear-gradient(115deg, #fff8, transparent 40%, #3b2a3612 86%, #fff2),
+    #dcdad9;
+  box-shadow:
+    inset 0 0 0 1px #b0aaae,
+    inset 0 0 0 3px #ffffff8a,
+    inset 0 -5px 7px #6f666a36,
+    0 0.7cqw 0 #b3afb2,
+    0 1.1cqw 0 #979297,
+    0 1.4cqw 0 #79767e,
+    0 1.6cqw 0 #38333b,
+    0 2.5cqw 3cqw -0.7cqw #2920364f,
+    0 6cqw 9cqw -2cqw #38294e33;
 }
-.turntable__platter {
+.turntable__deck::before {
+  content: "";
   position: absolute;
-  left: 3%;
-  top: 10%;
-  width: 82%;
+  inset: 0.4%;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 1px,
+    #ffffff28 1.2px,
+    #312a3a0a 1.8px,
+    transparent 2.6px
+  );
+}
+.turntable__deck::after {
+  content: "";
+  position: absolute;
+  height: 1cqw;
+  bottom: -2.5cqw;
+  left: 7%;
+  width: 11%;
+  background: #343035;
+  border-radius: 0 0 1cqw 1cqw;
+  box-shadow: 75cqw 0 #343035;
+}
+.turntable__rim,
+.turntable__platter,
+.turntable__grooves,
+.turntable__spindle {
+  position: absolute;
+  left: 41%;
+  top: 49%;
+  translate: -50% -50%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #d8d0df;
+}
+.turntable__rim {
+  width: 73%;
+  background: conic-gradient(
+    from -35deg,
+    #66666a,
+    #fafafa,
+    #77737a,
+    #aaa8ad,
+    #373539,
+    #d1d0d2,
+    #fff,
+    #66666a
+  );
   box-shadow:
-    0 3px 0 #978c9f,
-    0 10px 22px #30283f16;
-  animation: record-turn 40s linear infinite;
-  animation-play-state: paused;
+    inset 0 0 0 1px #474446,
+    0 0 0 0.35cqw #262529,
+    0 0 0 0.7cqw #0002,
+    0 0.7cqw 0 #29272a,
+    0 1.2cqw 2cqw #17122261;
+}
+.turntable__rim::after {
+  content: "";
+  position: absolute;
+  inset: 0.35cqw;
+  border-radius: 50%;
+  border: 0.21cqw solid #2a282b;
+  background: repeating-conic-gradient(
+    #343237 0 1deg,
+    transparent 1.05deg 1.8deg
+  );
+}
+.turntable__platter,
+.turntable__grooves {
+  width: 70%;
+}
+.turntable__platter {
+  background: #16151b;
+  animation: record-turn 46s linear infinite paused;
 }
 .turntable[data-spinning="true"] .turntable__platter {
   animation-play-state: running;
 }
+.turntable__platter .disc-face {
+  background: #141318;
+  box-shadow: inset 0 0 0 1px #000;
+  mask-image: none;
+}
+.turntable__platter .disc-face :is(img, .disc-print) {
+  inset: 22%;
+  width: 56%;
+  height: 56%;
+  filter: none;
+  box-shadow:
+    0 0 0 1px #111,
+    0 0 0 0.25cqw #e1ddec44,
+    0 0 0 0.85cqw #08080b;
+}
+.turntable__platter :is(.disc-print small, .disc-sheen, .disc-hub) {
+  display: none;
+}
+/* Leave a printed label beneath the art for slow, missing or offline covers. */
+.turntable__platter .disc-face img {
+  z-index: 1;
+}
+.turntable__platter .disc-print {
+  padding: 10% 0 0;
+  justify-content: start;
+  background: linear-gradient(135deg, #fff7ee, #c6b8d8);
+  color: var(--dark);
+}
+.turntable__platter .disc-print > span {
+  font-size: 1.7cqw;
+}
 .turntable__platter .disc-print strong {
-  font-size: clamp(18px, 2.3vw, 30px);
+  position: absolute;
+  top: 57%;
+  max-width: 70%;
+  margin: 0;
+  font-size: 3.1cqw;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 .turntable__grooves {
-  position: absolute;
-  inset: 2%;
-  border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle,
-    transparent 0 5px,
-    #fff2 5.5px 6px,
-    #1111 6.5px 7px
-  );
-  mask-image: radial-gradient(
-    circle,
-    transparent 26%,
-    #000 27% 98%,
-    transparent 99%
-  );
   pointer-events: none;
+  background:
+    radial-gradient(
+      circle closest-side,
+      transparent 0 63%,
+      #0009 63.4% 64.5%,
+      transparent 65% 75%,
+      #0009 75.4% 76.3%,
+      transparent 77% 87%,
+      #0009 87.5% 88.4%,
+      transparent 89% 96.8%,
+      #07060a 97.4% 98%,
+      #ffffff20 98.2%,
+      #000 100%
+    ),
+    conic-gradient(
+      from -20deg,
+      #040407,
+      #16151c 28deg,
+      #47464b 55deg,
+      #1e1e23 69deg,
+      #09090c 88deg,
+      #1f1f23 115deg,
+      #101014 132deg,
+      #29282c 155deg,
+      #09090c 181deg,
+      #19191e 205deg,
+      #48484d 231deg,
+      #1a1a20 248deg,
+      #0b0a10 268deg,
+      #15141a 303deg,
+      #34343a 320deg,
+      #0b0a0e 348deg,
+      #040407
+    );
+  mask-image: radial-gradient(
+    circle closest-side,
+    transparent 0 57.5%,
+    #000 58%
+  );
 }
 .turntable__spindle {
-  position: absolute;
-  left: 43%;
-  top: 51.7%;
-  width: 2%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: linear-gradient(120deg, #fff, #82768c);
-  box-shadow: 1px 2px 2px #0003;
+  width: 3%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    white,
+    #b2b3b9 42%,
+    #69696c 70%,
+    #c2c0c3
+  );
+  box-shadow:
+    0 0 0 0.34cqw #141117,
+    0 0 0 0.48cqw #fff9,
+    0.3cqw 0.5cqw 0.7cqw #0005;
 }
 .turntable__arm {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
   pointer-events: none;
 }
+.turntable__arm .bearing {
+  filter: drop-shadow(2px 3px 3px #241f2e55);
+}
 .turntable__swing {
-  transform-origin: 430px 70px;
-  transform: rotate(var(--arm-angle));
+  transform-origin: 510px 118px;
+  /* Map the chapter sweep into the playable band outside the label. */
+  transform: rotate(calc(var(--arm-angle) * 0.66 + 4.75deg));
   transition: transform 550ms 140ms cubic-bezier(0.45, 0, 0.25, 1);
 }
+.turntable[data-chapter="parked"] .turntable__swing {
+  transform: rotate(-8deg);
+}
 .turntable__lift {
-  transform-origin: 430px 70px;
+  transform-origin: 510px 118px;
+  filter: drop-shadow(4px 6px 3px #17131f70);
   animation: arm-lift 850ms ease both;
 }
-.turntable__caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 6px 3% 0;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
-  font-size: 18px;
-}
-.turntable__caption > div {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-}
-.turntable__number {
-  font: 400 34px/1 var(--serif);
-}
-.turntable__caption button {
-  border: 1px solid var(--line);
+.turntable__switch {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: max(44px, 8.5%);
+  aspect-ratio: 1;
+  left: 10%;
+  top: 87%;
+  translate: -50% -50%;
   background: transparent;
-  width: 44px;
-  height: 44px;
+  border: none;
+  padding: 0;
   border-radius: 50%;
+  color: #343138;
   cursor: pointer;
 }
-.turntable__legend {
-  display: block;
-  margin: 0 3%;
-  color: var(--muted);
-  font-size: 14px;
-  letter-spacing: 0.06em;
+.turntable__switch::before {
+  content: "";
+  position: absolute;
+  width: 8.3cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff, #e1e0e1 50%, #aba9af);
+  box-shadow:
+    inset 0 0 0 0.26cqw #f8f6f5,
+    0 0 0 0.45cqw #69666e,
+    0 0.4cqw 0 0.38cqw #37353d,
+    0 0.8cqw 1.1cqw #08002055;
 }
-
-.app-shell[data-view="game"] .topbar {
-  width: 94%;
-  max-width: 2200px;
-  font-size: 16px;
+.turntable__switch svg {
+  position: relative;
+  width: 3.4cqw;
+  height: 3.4cqw;
 }
-.game-workspace__content .page-heading {
-  margin-bottom: 36px;
+.turntable__switch:hover {
+  color: var(--accent);
 }
-.game-workspace__content .page-heading p {
-  font-size: 18px;
-  line-height: 1.7;
+.turntable__switch:active {
+  top: 87.3%;
 }
-.game-workspace__content .chapter-picker > h2,
-.game-workspace__content .target-picker > h2 {
-  font-size: 24px;
-  margin-bottom: 20px;
+.turntable__stamp {
+  position: absolute;
+  left: 80%;
+  top: 84%;
+  display: flex;
+  align-items: center;
+  gap: 1.45cqw;
+  font:
+    600 1.85cqw/1.3 Arial,
+    sans-serif;
+  letter-spacing: 0.09em;
+  color: #5d585d;
+  text-shadow: 0 1px #fffb;
 }
-.game-workspace__content .chapter-picker .chapter-options {
-  grid-template-columns: 1fr;
+.turntable__stamp i {
+  width: 1.4cqw;
+  height: 1.4cqw;
+  background: #877572;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 2px #241426bb,
+    0 1px 1px #fff;
 }
-.game-workspace__content .chapter-button {
-  padding: 20px 24px;
-  text-align: left;
-  line-height: 1.65;
+.turntable[data-spinning="true"] .turntable__stamp i {
+  background: #ff8556;
+  box-shadow:
+    inset 0 0 2px #9d3106,
+    0 0 0 1px #6a6365,
+    0 0 1cqw #ff6410;
 }
-.game-workspace__content .chapter-button strong {
-  font-size: 22px;
-  line-height: 1.45;
-}
-.game-workspace__content .chapter-button span {
-  font-size: 17px;
-  line-height: 1.7;
-}
-.game-workspace__content .chapter-button small {
+.turntable__caption {
+  margin-top: clamp(32px, 8cqw, 56px);
+  color: var(--accent);
   font-size: 15px;
-  line-height: 1.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
 }
-.game-workspace__content .small-note {
-  font-size: 16px;
-  line-height: 1.8;
+.turntable__meter {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
 }
-@media (min-width: 1600px) {
-  .game-workspace__content .chapter-picker .chapter-options {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.turntable__meter i {
+  background: currentColor;
+  width: 2px;
+  height: 40%;
+  border-radius: 2px;
+}
+.turntable__meter i:nth-child(2n) {
+  height: 75%;
+  animation-delay: -0.4s;
+}
+.turntable__meter i:nth-child(3) {
+  height: 100%;
+  animation-delay: -0.8s;
+}
+.turntable[data-spinning="true"] .turntable__meter i {
+  animation-name: meter;
+  animation-duration: 1.1s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes meter {
+  to {
+    transform: scaleY(0.35);
   }
 }
-
 @keyframes record-turn {
   to {
     transform: rotate(360deg);
   }
 }
 @keyframes arm-lift {
-  0%,
-  100% {
-    transform: scale(1);
-  }
   22%,
   72% {
-    transform: translateY(-5px) scale(1.035);
-  }
-}
-@media (max-width: 1000px) {
-  .game-workspace {
-    grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1fr);
-    gap: 24px;
-  }
-  .game-workspace__content .chapter-options {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 700px) {
-  .app-shell[data-view="game"] main,
-  .app-shell[data-view="game"] .topbar {
-    width: 90%;
-  }
-  .game-workspace__content .chapter-button {
-    padding: 18px 20px;
-  }
-  .game-workspace {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    padding-top: 0;
-  }
-  .turntable {
-    position: relative;
-    top: auto;
-    width: min(420px, 100%);
-    align-self: center;
-  }
-  .turntable__caption {
-    padding: 8px 0;
-  }
-  .turntable__legend {
-    display: none;
-  }
-  .game-workspace__content {
-    width: 100%;
-    padding-top: 0;
-  }
-  .game-workspace__content .chapter-options {
-    grid-template-columns: 1fr;
+    transform: translateY(-4px) scale(1.018);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .turntable__platter,
-  .turntable__lift {
+  .turntable__lift,
+  .turntable__meter i {
     animation: none;
   }
   .turntable__swing {
     transition: none;
   }
-  .turntable__caption button {
+  .turntable__switch {
+    display: none;
+  }
+  .turntable__stamp {
+    left: 7%;
+    top: 88%;
+  }
+  .turntable__stamp i {
     display: none;
   }
 }
